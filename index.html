@@ -660,7 +660,9 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
       var bd=t==4?'box-shadow:inset 0 0 0 2px #fff;':'';
       cells+='<div style="width:'+cell+'px;height:'+cell+'px;background:'+bg+';'+bd+'"></div>';
     }
-    return '<div style="flex:none"><div style="display:grid;grid-template-columns:repeat('+dia+','+cell+'px);gap:1px">'+cells+'</div><div style="margin-top:4px;font-size:11px;line-height:1.6;color:rgba(246,232,210,.75)">藍 施放範圍<br>紅 命中範圍<br>綠 落點<br>黃框 自身</div></div>';
+    var has=function(t){return Object.keys(map).some(function(k){return map[k]===t;});};
+    var legend=[has(1)?'藍 施放範圍':'',has(3)?'紅 命中範圍':'',has(2)?'綠 落點':'',has(4)?'黃 自身':''].filter(Boolean).join('<br>');
+    return '<div style="flex:none"><div style="display:grid;grid-template-columns:repeat('+dia+','+cell+'px);gap:1px">'+cells+'</div><div style="margin-top:4px;font-size:11px;line-height:1.6;color:rgba(246,232,210,.75)">'+legend+'</div></div>';
   }
   function renderSkill(key){
     var parts=key.split(':'),partner=PARTNERS[parts[0]];
