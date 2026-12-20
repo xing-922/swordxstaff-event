@@ -324,7 +324,7 @@ img{display:block;max-width:100%}
     <p class="desc" id="popDesc"></p>
     <p class="usage" id="popUsage"></p>
     <div class="extra" id="popExtra" style="display:none"></div>
-    <p class="hint">點外面關閉</p>
+    <p class="hint">點外面或按返回關閉</p>
   </div>
 </div>
 
@@ -434,13 +434,51 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
   }
   document.getElementById('payGift229').innerHTML=payGiftHtml(DATA.payGift229);
   document.getElementById('payGift2291').innerHTML=payGiftHtml(DATA.payGift2291);
-  // 切頁
-  function go(name){
+  // 切頁＋手機返回逐層處理：彈窗開著先關彈窗，子頁先回主畫面，主畫面才離開
+  var curView='home',popOpen=false,curPopId=null,histOK=true,navLock=false;
+  var scrollPos={};
+  var mask=document.getElementById('popMask');
+  function histPush(s){if(!histOK)return;try{history.pushState(s,'');}catch(e){histOK=false;}}
+  function histReplace(s){if(!histOK)return;try{history.replaceState(s,'');}catch(e){histOK=false;}}
+  try{history.scrollRestoration='manual';}catch(e){}
+  histReplace({v:'home',pop:null});
+  function showView(name,restore){
+    if(name===curView)return;
+    scrollPos[curView]=window.scrollY;
+    curView=name;
     document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
     var t=document.getElementById('view-'+name);
-    if(t){t.classList.add('active');window.scrollTo(0,0);}
+    if(t)t.classList.add('active');
+    window.scrollTo(0,restore?(scrollPos[name]||0):0);
   }
-  document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){go(b.getAttribute('data-go'));});});
+  function histBack(){
+    if(navLock)return;
+    navLock=true;
+    setTimeout(function(){navLock=false;},600);
+    history.back();
+  }
+  document.querySelectorAll('[data-go]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var name=b.getAttribute('data-go');
+      if(name==='home'){
+        if(histOK&&curView!=='home')histBack();
+        else showView('home',true);
+        return;
+      }
+      showView(name,false);
+      histPush({v:name,pop:null});
+    });
+  });
+  window.addEventListener('popstate',function(e){
+    navLock=false;
+    var s=e.state||{v:'home',pop:null};
+    showView(s.v||'home',true);
+    if(s.pop){
+      if(!popOpen||curPopId!==s.pop){renderItem(s.pop);popOpen=true;curPopId=s.pop;mask.classList.add('open');}
+    }else if(popOpen){
+      popOpen=false;curPopId=null;mask.classList.remove('open');
+    }
+  });
   // 道具說明彈窗
   var RELICS={
     '61026':{tag:'奇蹟古遺物',rows:[['等級屬性','基礎攻擊百分比'],['升星屬性','光元素抗性'],['最高星階','6 星'],['輪盤取得','每次 ×1，每池最多 4 個']]},
@@ -450,8 +488,7 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
   };
   var RANDOM_STICKERS={'3739':[3722,3726,3730,3736],'3738':[3723,3725,3727,3728,3731,3732,3734,3735]};
   var QNAME={1:'普通',2:'稀有',3:'史詩',4:'傳說',5:'奇蹟'};
-  var mask=document.getElementById('popMask');
-  function openItem(id){
+  function renderItem(id){
     var it=ITEMS[id];if(!it)return;
     var q=it[1]||3;
     document.getElementById('popSlot').className='slot lg q'+q;
@@ -480,9 +517,18 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
       extra.innerHTML='';extra.style.display='none';
     }
     document.getElementById('popCard').style.borderColor=['','#5da33c','#5a9ae6','#9b4dca','#e58443','#dca603'][q];
-    mask.classList.add('open');
   }
-  function closeItem(){mask.classList.remove('open');}
+  function openItem(id){
+    if(!ITEMS[id])return;
+    renderItem(id);
+    if(popOpen){curPopId=id;histReplace({v:curView,pop:id});}
+    else{popOpen=true;curPopId=id;mask.classList.add('open');histPush({v:curView,pop:id});}
+  }
+  function closeItem(){
+    if(!popOpen)return;
+    if(histOK)histBack();
+    else{popOpen=false;curPopId=null;mask.classList.remove('open');}
+  }
   document.addEventListener('click',function(e){
     var t=e.target.closest?e.target.closest('[data-item]'):null;
     if(t){openItem(t.getAttribute('data-item'));}
