@@ -523,6 +523,7 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
     }
   })();
   // 道具說明彈窗
+  var PARTNERS={"1850": {"name": "御坂美琴", "attr": "速度% +42%／爆擊率 +4%／傷害加成 +4%", "skills": [["戰技", "雷擊之槍", "在自身3格範圍內選擇1個地塊，對其1格範圍內的所有敵方目標造成1次光元素傷害，並有100%基礎機率附加電磁標記，效果持續2回合。"], ["戰技", "超電磁砲", "對身前1×8格範圍內的所有敵方目標造成1次光元素傷害。"], ["被動", "電擊使", "每次施放戰技對敵方目標造成傷害時，若目標生命低於50%，則對其1格範圍內的所有敵方目標額外造成1次光元素傷害。"]]}, "1851": {"name": "白井黑子", "attr": "防禦% +38%／格擋率 +4%／傷害抵抗 +4%", "skills": [["戰技", "金屬箭矢", "對自身4格範圍內的1個敵方目標造成3次物理傷害，並有15%基礎機率附加風紀委員的壓制，效果持續2回合。"], ["戰技", "空間移動", "傳送至自身5格範圍內的任意空地，對自身3格範圍內的所有敵方目標造成1次物理傷害，並有50%基礎機率附加風紀委員的壓制，效果持續2回合，同時將命中的敵方目標拉至自身周圍。"], ["被動", "風紀委員", "帶有風紀委員的壓制的敵方目標對自身造成的傷害降低。"]]}, "1852": {"name": "食蜂操祈", "attr": "生命% +42%／爆擊抵抗 +2%／治療加成 +2%／傷害抵抗 +4%", "skills": [["戰技", "精神衝擊", "在自身3格範圍內選擇1個地塊，對其1格方形範圍內的所有敵方目標造成1次光元素傷害。"], ["戰技", "心理掌握", "對自身5格範圍內的1個敵方目標造成1次光元素傷害，並有100%機率附加狂亂，效果持續1回合。"], ["被動", "常盤台的女王", "每次施放戰技對敵方目標造成傷害時，有50%基礎機率隨機附加1個負面效果（虛弱2、破甲2、減速2），效果持續2回合。"]]}};
   var RELICS={
     '61026':{tag:'奇蹟古遺物',rows:[['等級屬性','基礎攻擊百分比'],['升星屬性','光元素抗性'],['最高星階','6 星'],['輪盤取得','每次 ×1，每池最多 4 個']]},
     '61027':{tag:'奇蹟古遺物',rows:[['等級屬性','速度'],['升星屬性','光元素抗性'],['最高星階','6 星'],['輪盤取得','每次 ×1，每池最多 4 個']]},
@@ -547,7 +548,15 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
     var u=document.getElementById('popUsage');
     u.textContent=it[3]||'';u.style.display=it[3]?'block':'none';
     var extra=document.getElementById('popExtra');
-    if(relic){
+    var partner=PARTNERS[id];
+    if(partner){
+      extra.innerHTML='<div class="et">夥伴「'+partner.name+'」好感度 100 級屬性</div><div class="erow"><span>'+partner.attr+'</span></div>'
+        +'<div class="et">通訊獎勵</div>'
+        +[20,40,60].map(function(lv){return '<div class="erow"><span>好感度 '+lv+' 級</span><b>結緣繩 ×3</b></div>';}).join('')
+        +'<div class="et">技能</div>'
+        +partner.skills.map(function(sk){return '<div class="erow"><span><b>'+sk[0]+'・'+sk[1]+'</b><br>'+sk[2]+'</span></div>';}).join('');
+      extra.style.display='block';
+    }else if(relic){
       extra.innerHTML='<div class="et">古遺物屬性</div>'+relic.rows.map(function(r){return '<div class="erow"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join('');
       extra.style.display='block';
     }else if(RANDOM_STICKERS[id]){
