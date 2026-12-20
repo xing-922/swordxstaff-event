@@ -1126,23 +1126,26 @@ const FASHION=[{"name":"機械之心","start":"2026-12-07","end":"2026-12-20","i
  list.innerHTML='';
  const items=[...FASHION.map(f=>({start:f.start,f})),...collabs.map(c=>({start:c.start,el:c.el}))].sort((a,b)=>a.start.localeCompare(b.start));
  const today=new Date(); const pad=n=>String(n).padStart(2,'0'); const t=today.getFullYear()+'-'+pad(today.getMonth()+1)+'-'+pad(today.getDate());
+ const stateOf=(start,end,label)=>today<new Date(start+'T08:00:00')?label+'預告':(today>new Date(end+'T23:59:59')?'已結束':label+'開催中');
  let current=null;
  items.forEach(it=>{
    const d=document.createElement('div');d.className='timeline-date';d.dataset.type=it.f?'fashion':'collab';d.textContent=it.start.replaceAll('-','/');list.appendChild(d);
    let card;
    if(it.el){card=it.el;const cimg=card.querySelector('img');if(cimg){card.style.backgroundImage='url("'+cimg.src+'")';cimg.remove();}card.classList.add('timeline-bg');}
    else{card=document.createElement('button');card.className='collab-card fashion-card timeline-bg';card.style.backgroundImage='url("'+it.f.img+'")';
-     const state=t>it.f.end?'已結束':(t>=it.f.start?'時裝開催中':'時裝預告');
+     const state=stateOf(it.f.start,it.f.end,'時裝');
      card.innerHTML='<span><h3>'+it.f.name+'</h3><p class="date-range"><span class="dr-start">'+it.f.start.replaceAll('-','/')+' 08:00</span><span class="dr-end">～ '+it.f.end.replaceAll('-','/')+' 23:59</span></p><span class="tag">'+state+'</span></span>';
      card.onclick=()=>openFashion(it.f);}
    card.dataset.type=it.f?'fashion':'collab';
    list.appendChild(card);
    const end=it.f?it.f.end:(it.start==='2026-12-23'?'2027-01-12':'2027-04-21');d.dataset.ended=card.dataset.ended=t>end?'1':'0';
+   if(it.el){const tag=card.querySelector('.tag');if(tag)tag.textContent=stateOf(it.start,end,'聯動');}
    if(!current && t<=end) current=d;
  });
  const fashionBox=document.getElementById('filter-fashion'),collabBox=document.getElementById('filter-collab'),pastBox=document.getElementById('filter-past'),emptyNote=document.getElementById('event-filter-empty');
  const applyFilter=()=>{const show={fashion:fashionBox.checked,collab:collabBox.checked};let visible=0;list.querySelectorAll('[data-type]').forEach(el=>{const on=show[el.dataset.type]&&!(pastBox&&pastBox.checked&&el.dataset.ended==='1');el.style.display=on?'':'none';if(on&&el.classList.contains('collab-card'))visible++;});if(emptyNote){emptyNote.hidden=visible>0;emptyNote.textContent=(!show.fashion&&!show.collab)?'時裝和合作都沒勾選':'沒有符合的活動';}};
  if(fashionBox&&collabBox){fashionBox.addEventListener('change',applyFilter);collabBox.addEventListener('change',applyFilter);if(pastBox)pastBox.addEventListener('change',applyFilter);applyFilter();}
+ document.querySelectorAll('.title .collab').forEach((el,i)=>{el.textContent=i===0?stateOf('2026-12-23','2027-01-12','聯動'):stateOf('2027-04-01','2027-04-21','聯動');});
  if(current && (!location.hash||location.hash==='#main')) setTimeout(()=>current.scrollIntoView({block:'start'}),50);
  const modal=document.createElement('div');modal.className='fashion-modal';modal.innerHTML='<div class="fashion-box"></div>';
  let fashionOpen=false,curFashion=null;
