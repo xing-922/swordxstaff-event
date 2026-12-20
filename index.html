@@ -465,10 +465,9 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
   var curView='main',popOpen=false,curPopId=null,histOK=true,navLock=false;
   var scrollPos={};
   var mask=document.getElementById('popMask');
-  function histPush(s){if(!histOK)return;try{history.pushState(s,'');}catch(e){histOK=false;}}
-  function histReplace(s){if(!histOK)return;try{history.replaceState(s,'');}catch(e){histOK=false;}}
+  function histPush(s){if(!histOK)return;try{history.pushState(s,'','#'+s.v);}catch(e){histOK=false;}}
+  function histReplace(s){if(!histOK)return;try{history.replaceState(s,'','#'+s.v);}catch(e){histOK=false;}}
   try{history.scrollRestoration='manual';}catch(e){}
-  histReplace({v:'main',pop:null});
   function showView(name,restore){
     if(name===curView)return;
     scrollPos[curView]=window.scrollY;
@@ -503,7 +502,8 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
   });
   window.addEventListener('popstate',function(e){
     navLock=false;
-    var s=e.state||{v:'main',pop:null};
+    var hv=(location.hash||'').replace('#','');
+    var s=e.state||{v:document.getElementById('view-'+hv)?hv:'main',pop:null};
     showView(s.v||'main',true);
     if(s.pop){
       if(!popOpen||curPopId!==s.pop){renderItem(s.pop);popOpen=true;curPopId=s.pop;mask.classList.add('open');}
@@ -511,6 +511,17 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
       popOpen=false;curPopId=null;mask.classList.remove('open');
     }
   });
+  // 重整還原：用 hash 記住目前頁面，停在重整前那頁；同時補齊返回堆疊（主頁→電磁砲介面→子頁）
+  (function(){
+    var hv=(location.hash||'').replace('#','');
+    var target=document.getElementById('view-'+hv)?hv:'main';
+    histReplace({v:'main',pop:null});
+    if(target!=='main'){
+      histPush({v:'home',pop:null});
+      if(target!=='home')histPush({v:target,pop:null});
+      showView(target,false);
+    }
+  })();
   // 道具說明彈窗
   var RELICS={
     '61026':{tag:'奇蹟古遺物',rows:[['等級屬性','基礎攻擊百分比'],['升星屬性','光元素抗性'],['最高星階','6 星'],['輪盤取得','每次 ×1，每池最多 4 個']]},
