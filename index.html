@@ -207,7 +207,7 @@ img{display:block;max-width:100%}
 .collab-card h3{margin:0;font-size:18px}.collab-card p{margin:3px 0;font-size:12px;color:#8a5a2b}
 .collab-card .tag{display:inline-block;background:#ff8a1e;color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:2px 9px}
 .collab-card.soon{opacity:.55;cursor:default}.collab-card.soon .tag{background:#b9a48c}
-.event-filter{display:flex;gap:8px;padding:10px 14px 8px;position:sticky;top:0;z-index:30;background:#fff6e8}
+.event-filter{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px 8px;position:sticky;top:0;z-index:30;background:#fff6e8}
 .event-filter label{display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:6px 14px;border-radius:999px;border:2px solid;font-size:14px;font-weight:900;cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
 .event-filter input{width:18px;height:18px;margin:0;cursor:pointer}
 .event-filter .filter-fashion{background:#dbeafe;border-color:#93c5fd;color:#1e3a8a}
@@ -215,6 +215,9 @@ img{display:block;max-width:100%}
 .event-filter .filter-collab{background:#ffedd5;border-color:#fdba74;color:#9a3412}
 .event-filter .filter-collab input{accent-color:#ea580c}
 .event-filter label:has(input:not(:checked)){opacity:.45;filter:grayscale(.4)}
+.event-filter .filter-past{background:#e7e5e4;border-color:#a8a29e;color:#44403c}
+.event-filter .filter-past input{accent-color:#57534e}
+.event-filter .filter-past:has(input:not(:checked)){opacity:1;filter:none}
 .timeline-date{scroll-margin-top:62px}
 .event-filter-empty{margin:18px 14px;color:#8a5a2b;font-size:13px;font-weight:700;text-align:center}
 
@@ -275,6 +278,7 @@ img{display:block;max-width:100%}
   <div class="event-filter" aria-label="活動篩選">
     <label class="filter-fashion"><input type="checkbox" id="filter-fashion" checked><span>時裝</span></label>
     <label class="filter-collab"><input type="checkbox" id="filter-collab" checked><span>合作</span></label>
+    <label class="filter-past"><input type="checkbox" id="filter-past"><span>過往活動不顯示</span></label>
   </div>
   <p class="event-filter-empty" id="event-filter-empty" hidden>時裝和合作都沒勾選</p>
   <nav class="collab-list" aria-label="活動列表">
@@ -1133,12 +1137,12 @@ const FASHION=[{"name":"機械之心","start":"2026-12-07","end":"2026-12-20","i
      card.onclick=()=>openFashion(it.f);}
    card.dataset.type=it.f?'fashion':'collab';
    list.appendChild(card);
-   const end=it.f?it.f.end:(it.start==='2026-12-23'?'2027-01-12':'2027-04-21');
+   const end=it.f?it.f.end:(it.start==='2026-12-23'?'2027-01-12':'2027-04-21');d.dataset.ended=card.dataset.ended=t>end?'1':'0';
    if(!current && t<=end) current=d;
  });
- const fashionBox=document.getElementById('filter-fashion'),collabBox=document.getElementById('filter-collab'),emptyNote=document.getElementById('event-filter-empty');
- const applyFilter=()=>{const show={fashion:fashionBox.checked,collab:collabBox.checked};list.querySelectorAll('[data-type]').forEach(el=>{el.style.display=show[el.dataset.type]?'':'none';});if(emptyNote)emptyNote.hidden=show.fashion||show.collab;};
- if(fashionBox&&collabBox){fashionBox.addEventListener('change',applyFilter);collabBox.addEventListener('change',applyFilter);applyFilter();}
+ const fashionBox=document.getElementById('filter-fashion'),collabBox=document.getElementById('filter-collab'),pastBox=document.getElementById('filter-past'),emptyNote=document.getElementById('event-filter-empty');
+ const applyFilter=()=>{const show={fashion:fashionBox.checked,collab:collabBox.checked};let visible=0;list.querySelectorAll('[data-type]').forEach(el=>{const on=show[el.dataset.type]&&!(pastBox&&pastBox.checked&&el.dataset.ended==='1');el.style.display=on?'':'none';if(on&&el.classList.contains('collab-card'))visible++;});if(emptyNote){emptyNote.hidden=visible>0;emptyNote.textContent=(!show.fashion&&!show.collab)?'時裝和合作都沒勾選':'沒有符合的活動';}};
+ if(fashionBox&&collabBox){fashionBox.addEventListener('change',applyFilter);collabBox.addEventListener('change',applyFilter);if(pastBox)pastBox.addEventListener('change',applyFilter);applyFilter();}
  if(current && (!location.hash||location.hash==='#main')) setTimeout(()=>current.scrollIntoView({block:'start'}),50);
  const modal=document.createElement('div');modal.className='fashion-modal';modal.innerHTML='<div class="fashion-box"></div>';
  let fashionOpen=false,curFashion=null;
