@@ -1141,8 +1141,13 @@ const FASHION=[{"name":"機械之心","start":"2026-12-07","end":"2026-12-20","i
  if(fashionBox&&collabBox){fashionBox.addEventListener('change',applyFilter);collabBox.addEventListener('change',applyFilter);applyFilter();}
  if(current && (!location.hash||location.hash==='#main')) setTimeout(()=>current.scrollIntoView({block:'start'}),50);
  const modal=document.createElement('div');modal.className='fashion-modal';modal.innerHTML='<div class="fashion-box"></div>';
- modal.onclick=e=>{if(e.target===modal)modal.classList.remove('open')};document.body.appendChild(modal);
- window.openFashion=f=>{modal.querySelector('.fashion-box').innerHTML='<h3>'+f.name+'</h3><p>'+f.start.replaceAll('-','/')+' ～ '+f.end.replaceAll('-','/')+'・時裝預覽</p>'+f.groups.map(g=>'<div class="fashion-group"><h4>'+g[0]+'</h4><div class="fashion-grid">'+g[1].map(it=>'<div class="fashion-item"><span class="slot q4 lg"><img loading="lazy" decoding="async" src="'+it[2]+'" alt="'+it[0]+'"></span><div class="fn">'+it[0]+'</div><div class="fc">'+it[1]+'</div></div>').join('')+'</div></div>').join('');modal.classList.add('open');};
+ let fashionOpen=false,curFashion=null;
+ const renderFashion=f=>{modal.querySelector('.fashion-box').innerHTML='<h3>'+f.name+'</h3><p>'+f.start.replaceAll('-','/')+' ～ '+f.end.replaceAll('-','/')+'・時裝預覽</p>'+f.groups.map(g=>'<div class="fashion-group"><h4>'+g[0]+'</h4><div class="fashion-grid">'+g[1].map(it=>'<div class="fashion-item"><span class="slot q4 lg"><img loading="lazy" decoding="async" src="'+it[2]+'" alt="'+it[0]+'"></span><div class="fn">'+it[0]+'</div><div class="fc">'+it[1]+'</div></div>').join('')+'</div></div>').join('');};
+ const closeFashion=()=>{if(!fashionOpen)return;if(history.state&&history.state.fashion)history.back();else{fashionOpen=false;curFashion=null;modal.classList.remove('open');}};
+ modal.onclick=e=>{if(e.target===modal)closeFashion()};document.body.appendChild(modal);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFashion()});
+ window.addEventListener('popstate',e=>{const name=e.state&&e.state.fashion;if(name){const f=FASHION.find(x=>x.name===name);if(f){if(!fashionOpen||curFashion!==name)renderFashion(f);fashionOpen=true;curFashion=name;modal.classList.add('open');}}else if(fashionOpen){fashionOpen=false;curFashion=null;modal.classList.remove('open');}});
+ window.openFashion=f=>{renderFashion(f);modal.classList.add('open');if(fashionOpen&&curFashion===f.name)return;try{if(fashionOpen)history.replaceState({v:'main',fashion:f.name},'','#main');else history.pushState({v:'main',fashion:f.name},'','#main');}catch(e){}fashionOpen=true;curFashion=f.name;};
 })();
 </script>
 </body>
