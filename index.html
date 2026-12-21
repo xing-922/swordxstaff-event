@@ -949,17 +949,36 @@ img{display:block;max-width:100%}
 </div>
 
 <script>
-/* 圖庫懶載入：進聯動子頁才載 assets.js，首頁不下載 */
-window.__loadAssets=function(){
-  if(typeof ASSETS!=='undefined')return Promise.resolve();
-  if(window.__assetsPromise)return window.__assetsPromise;
-  window.__assetsPromise=new Promise(function(resolve,reject){
-    var sc=document.createElement('script');sc.src='assets.js';
-    sc.onload=function(){if(typeof ASSETS!=='undefined')resolve();else{delete window.__assetsPromise;reject(new Error('assets data missing'));}};
-    sc.onerror=function(){delete window.__assetsPromise;reject(new Error('assets load failed'));};
-    document.head.appendChild(sc);
+/* 圖庫分包懶載入：點開哪個活動只載該包＋共用圖示，不一次載全部 */
+window.ASSETS=window.ASSETS||{};
+window.__assetGroup=function(name){
+  if(!name||name==='main')return null;
+  if(name.indexOf('bocchi')===0)return 'bocchi';
+  if(/^(halloween|lucky-bag|thanksgiving|year-end|adventure-encounter|maid-cafe)/.test(name))return 'events';
+  return 'railgun';
+};
+window.__loadAssets=function(group){
+  group=group||'railgun';
+  window.__assetPromises=window.__assetPromises||{};
+  function one(file){
+    if(window.__assetPromises[file])return window.__assetPromises[file];
+    window.__assetPromises[file]=new Promise(function(resolve,reject){
+      var sc=document.createElement('script');sc.src=file;
+      sc.onload=function(){resolve();};
+      sc.onerror=function(){delete window.__assetPromises[file];reject(new Error(file+' load failed'));};
+      document.head.appendChild(sc);
+    });
+    return window.__assetPromises[file];
+  }
+  return Promise.all([one('assets-icons.js'),one('assets-'+group+'.js')]);
+};
+window.__fillAssets=function(root){
+  if(window.ASSETS['inline/scene-bg.webp'])document.documentElement.style.setProperty('--scene-bg','url("'+window.ASSETS['inline/scene-bg.webp']+'")');
+  (root||document).querySelectorAll('[data-asset]').forEach(function(el){
+    var v=window.ASSETS[el.getAttribute('data-asset')];if(!v)return;
+    el.dataset.lsrc=v;el.style.visibility='';
+    if(el.tagName==='IMG'){var r=el.getBoundingClientRect();if(r.bottom>-800&&r.top<innerHeight+800)el.src=v;}
   });
-  return window.__assetsPromise;
 };
 </script>
 <script>
@@ -973,10 +992,18 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
     return '<button class="slot'+(sm?' sm':'')+' q'+r[3]+'" data-item="'+r[0]+'" aria-label="'+esc(itemName(r[0],r[1]))+'說明"><img loading="lazy" decoding="async" data-lsrc="'+assetSrc('assets/icons/'+r[0]+'.webp')+'" alt=""><span class="cnt">×'+r[2]+'</span></button>';
   }
   function slots(list,sm){return list.map(function(r){return slot(r,sm);}).join('');}
-  var __rendered=false;
-  var __renderPending=false;
-  function __ensureRender(){if(__rendered||__renderPending)return;__renderPending=true;window.__loadAssets().then(function(){__rendered=true;__renderPending=false;__renderAll();}).catch(function(){__renderPending=false;});}
-  function __renderAll(){
+  var __rendered={},__renderPending={};
+  function R(id,cnt){var it=ITEMS[id];return [id,it?it[0]:'',cnt||1,it?it[1]:3];}
+  function __ensureRender(name){
+    var g=window.__assetGroup(name);if(!g||__rendered[g]||__renderPending[g])return;
+    __renderPending[g]=true;
+    window.__loadAssets(g).then(function(){
+      __renderPending[g]=false;__rendered[g]=true;
+      ({railgun:__renderRailgun,bocchi:__renderBocchi,events:__renderEvents})[g]();
+      window.__fillAssets(document);
+    }).catch(function(){__renderPending[g]=false;});
+  }
+  function __renderRailgun(){
   // 簽到
   document.getElementById('signGrid').innerHTML=DATA.sign.map(function(d){
     var r=d.rewards[0];
@@ -1090,8 +1117,8 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
   if(__tk&&__tk.dataset.lsrc)document.querySelectorAll('.view:not([id^="view-bocchi"]) .slot[data-item="23"] img').forEach(function(i){i.dataset.lsrc=__tk.dataset.lsrc;if(i.getAttribute('src'))i.src=__tk.dataset.lsrc;});
 
   // ---- 孤獨搖滾 ----
-  if(ASSETS['inline/scene-bg.webp'])document.documentElement.style.setProperty('--scene-bg','url("'+ASSETS['inline/scene-bg.webp']+'")');document.querySelectorAll('[data-asset]').forEach(function(el){var v=ASSETS[el.getAttribute('data-asset')];if(v){el.dataset.lsrc=v;el.style.visibility='';if(el.tagName==='IMG'){var r=el.getBoundingClientRect();if(r.bottom>-800&&r.top<innerHeight+800)el.src=v;}}else{el.style.visibility='hidden';}});
-  function R(id,cnt){var it=ITEMS[id];return [id,it?it[0]:'',cnt||1,it?it[1]:3];}
+  }
+  function __renderBocchi(){
   function bocchiRows(list){
     return list.map(function(r){
       return '<div class="row"><div class="grow"><div class="t">'+r[0]+'</div>'+(r[1]?'<div class="s">'+r[1]+'</div>':'')+'</div>'+(r[2]?'<div class="rewards">'+slots(r[2],true)+'</div>':'')+(r[3]?'<span class="v">'+r[3]+'</span>':'')+'</div>';
@@ -1248,7 +1275,8 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
   document.getElementById('bocchiLiveRows').innerHTML=bocchiLive
   +'<div class="row total"><div class="grow"><div class="t">人氣獎勵合計</div></div><span class="v">盲盒幣 10 枚・搖滾幣 1,500</span></div>';
 
-  // ---- 自家活動 ----
+  }
+  function __renderEvents(){
   function evRows(list){
     return list.map(function(r){
       return '<div class="row">'+(r[2]?slot(R(r[2],r[3]||1),true):'')+'<div class="grow"><div class="t">'+r[0]+'</div>'+(r[1]?'<div class="s">'+r[1]+'</div>':'')+'</div>'+(r[4]?'<span class="v">'+r[4]+'</span>':'')+'</div>';
@@ -1400,7 +1428,7 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
   function histReplace(s){if(!histOK)return;try{history.replaceState(s,'','#'+s.v);}catch(e){histOK=false;}}
   try{history.scrollRestoration='manual';}catch(e){}
   function showView(name,restore){
-    if(name!==curView&&name!=='main')__ensureRender();
+    if(name!==curView&&name!=='main')__ensureRender(name);
     if(name===curView)return;
     scrollPos[curView]=window.scrollY;
     curView=name;document.body.classList.toggle('on-main',name==='main');
@@ -1630,7 +1658,7 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
   }
   function openItem(id){
     if(!ITEMS[id])return;
-    if(typeof ASSETS==='undefined'){window.__loadAssets().then(function(){openItem(id);}).catch(function(){});return;}
+    if(!ASSETS['assets/icons/'+id+'.webp']){window.__loadAssets(window.__assetGroup(curView)||'railgun').then(function(){window.__fillAssets(document);openItem(id);}).catch(function(){});return;}
     renderItem(id);
     if(popOpen){curPopId=id;histReplace({v:curView,pop:id});}
     else{popOpen=true;curPopId=id;mask.classList.add('open');histPush({v:curView,pop:id});}
@@ -1745,8 +1773,8 @@ const FASHION=[{"name":"機械之心","start":"2026-12-07","end":"2026-12-20","i
 <script>
 /* 圖片懶載入＋釋放：進畫面附近才給 src 解碼，離遠/切頁/關彈窗就清掉 src 釋放解碼記憶體 */
 (function(){
-  var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)activate(e.target);});},{rootMargin:'800px 0px'});
-  var far=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)deactivate(e.target);});},{rootMargin:'2000px 0px'});
+  var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)activate(e.target);});},{rootMargin:'300px 0px'});
+  var far=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)deactivate(e.target);});},{rootMargin:'900px 0px'});
   function activate(el){
     if(el.tagName==='IMG'){var cur=el.getAttribute('src');if(el.dataset.lsrc&&(!cur||cur==='data:,'))el.src=el.dataset.lsrc;}
     else if(el.dataset.bg&&!el.style.backgroundImage)el.style.backgroundImage='url("'+el.dataset.bg+'")';
