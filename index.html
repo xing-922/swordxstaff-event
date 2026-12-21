@@ -294,6 +294,7 @@ img{display:block;max-width:100%}
 .fpv-back{background:#26221e;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:900;cursor:pointer;flex:none}
 .fpv-buy{flex:1;text-align:center;background:#b9b2a6;color:#fff;border-radius:999px;padding:11px 8px;font-size:13.5px;font-weight:900;letter-spacing:.5px}
 .collab-card{content-visibility:auto;contain-intrinsic-size:auto 76px}
+.entry .art{width:88px!important;object-fit:contain;object-position:right bottom}.entry .art.wide{width:118px!important}.entry.wide .art{width:132px!important}.view-bocchi .entry .art,.view-bocchi .entry.wide .art{width:56px!important}.sub-head .npc{width:128px!important;object-fit:contain;object-position:right bottom}.scene .chars{width:300px!important;object-fit:contain;object-position:right bottom}
 </style>
 </head>
 <body class="on-main">
@@ -760,6 +761,9 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
   }
   document.getElementById('payGift229').innerHTML=payGiftHtml(DATA.payGift229);
   document.getElementById('payGift2291').innerHTML=payGiftHtml(DATA.payGift2291);
+  /* 輪盤券圖：電磁砲與孤獨搖滾同 id 不同圖，電磁砲區改用票券條那張 */
+  var __tk=document.querySelector('img[data-dupimg="3"]');
+  if(__tk&&__tk.dataset.lsrc)document.querySelectorAll('.view:not([id^="view-bocchi"]) .slot[data-item="23"] img').forEach(function(i){i.dataset.lsrc=__tk.dataset.lsrc;if(i.getAttribute('src'))i.src=__tk.dataset.lsrc;});
 
   // ---- 孤獨搖滾 ----
   document.querySelectorAll('[data-asset]').forEach(function(el){var v=ASSETS[el.getAttribute('data-asset')];if(v)el.dataset.lsrc=v;});
@@ -1261,7 +1265,7 @@ const FASHION=[{"name":"機械之心","start":"2026-12-07","end":"2026-12-20","i
   var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)activate(e.target);});},{rootMargin:'800px 0px'});
   var far=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)deactivate(e.target);});},{rootMargin:'2000px 0px'});
   function activate(el){
-    if(el.tagName==='IMG'){if(el.dataset.lsrc&&!el.getAttribute('src'))el.src=el.dataset.lsrc;}
+    if(el.tagName==='IMG'){var cur=el.getAttribute('src');if(el.dataset.lsrc&&(!cur||cur==='data:,'))el.src=el.dataset.lsrc;}
     else if(el.dataset.bg&&!el.style.backgroundImage)el.style.backgroundImage='url("'+el.dataset.bg+'")';
   }
   function deactivate(el){
