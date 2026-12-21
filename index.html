@@ -304,46 +304,51 @@ img{display:block;max-width:100%}
 .event-card h3{color:#14532d}.event-card p{color:#3f6212}
 .event-card .tag{background:#16a34a!important;color:#fff!important}
 .event-card>img{background:#bbf7d0;border-radius:12px}
-.scene.event-scene{background:linear-gradient(180deg,#14532d,#166534 55%,#15803d)}
-.scene.event-scene .bgfill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 28%}
-.scene.event-scene .title{color:#fff;text-shadow:0 2px 0 rgba(20,83,45,.65),0 4px 14px rgba(20,83,45,.55)}
-.scene.event-scene .collab{background:#16a34a;color:#fff}
-.scene.event-scene .time{background:#052e16;border-radius:999px;padding:7px 14px}
-.view-event .ticket-bar{background:linear-gradient(90deg,#16a34a,#22c55e)}
-.view-event .entry{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border-color:#86efac}
-.view-event .entry:before{background:linear-gradient(90deg,#16a34a,#4ade80,#bbf7d0)}
-.view-event .entry h3{color:#14532d}
-.view-event .entry p{color:#3f6212}
-.view-event .entry .tag{background:#16a34a}
+.scene.event-scene{background:linear-gradient(180deg,#7a3a08,#b35c12 55%,#e07b24)}
+.scene.event-scene .bgblur{position:absolute;inset:-24px;width:calc(100% + 48px);height:calc(100% + 48px);object-fit:cover;object-position:center 30%;filter:blur(22px) brightness(.82) saturate(1.15)}
+.scene.event-scene .bgfill{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:right center}
+.scene.event-scene .bgfill.wide{object-fit:cover;object-position:0% center}
+@media(min-width:640px){.scene.event-scene .bgfill.wide{object-position:center 42%}}
+.scene.event-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(74,38,4,.42),rgba(74,38,4,.08) 55%,transparent 75%);pointer-events:none}
+.scene.event-scene .title,.scene.event-scene .time{z-index:2}
+.scene.event-scene .title{color:#fff;text-shadow:0 2px 0 rgba(122,58,8,.65),0 4px 14px rgba(122,58,8,.55)}
+.scene.event-scene .collab{background:#ff7a1a;color:#fff}
+.scene.event-scene .time{background:rgba(74,38,4,.88);border-radius:999px;padding:7px 14px}
+.view-event .ticket-bar{background:linear-gradient(90deg,#ff8a1e,#ffb03a)}
+.view-event .entry{background:linear-gradient(135deg,#ffe9c4,#ffd9a0);border-color:#ffc98a}
+.view-event .entry:before{background:linear-gradient(90deg,#ff8a1e,#ffb03a,#ffe3c2)}
+.view-event .entry h3{color:#7a3a08}
+.view-event .entry p{color:#96602c}
+.view-event .entry .tag{background:#ff7a1a}
 .view-event .entry .art,.view-event .entry.wide .art{height:56px;width:56px;object-fit:contain;right:7px;bottom:7px}
 .view-event .entry .txt,.view-event .entry.wide .txt{max-width:calc(100% - 68px)}
-.view-event .panel{border-color:#bbf7d0}
-.view-event .panel h3{color:#14532d}
-.view-event .panel h3:before{background:linear-gradient(180deg,#4ade80,#16a34a)}
-.view-event .lead{color:#365314}
-.view-event .lead b{color:#15803d}
-.view-event .back{background:#16a34a}
-.view-event .sub-head{background:linear-gradient(135deg,#dcfce7,#f0fdf4);min-height:112px}
+.view-event .panel{border-color:#ffd9a8}
+.view-event .panel h3{color:#7a3a08}
+.view-event .panel h3:before{background:linear-gradient(180deg,#ffb03a,#ff7a1a)}
+.view-event .lead{color:#8a5a2b}
+.view-event .lead b{color:#e05e00}
+.view-event .back{background:#ff7a1a}
+.view-event .sub-head{background:linear-gradient(135deg,#ffe9c4,#fff6e8);min-height:112px}
 .view-event .sub-head .bg{width:150px;height:112px;margin-left:auto;object-fit:contain;object-position:right center}
-.view-event .sub-head h2{color:#14532d}
-.view-event .row{border-color:#bbf7d0;background:#f0fdf4}
-.view-event .row .t{color:#14532d}
-.view-event .row .v{color:#15803d}
-.view-event .row.total{background:linear-gradient(90deg,#16a34a,#22c55e)}
+.view-event .sub-head h2{color:#7a3a08}
+.view-event .row{border-color:#ffd9a8;background:#fff6e8}
+.view-event .row .t{color:#7a3a08}
+.view-event .row .v{color:#e05e00}
+.view-event .row.total{background:linear-gradient(90deg,#ff8a1e,#ffb03a)}
 .view-event .row.total .t,.view-event .row.total .v{color:#fff}
-.view-event .sign-cell{background:linear-gradient(160deg,#f0fdf4,#dcfce7);border-color:#86efac}
+.view-event .sign-cell{background:linear-gradient(160deg,#fff6e8,#ffe9c4);border-color:#ffc98a}
 .view-event .sign-cell.gold{background:linear-gradient(160deg,#fff6c9,#ffd23e);border-color:#f0a500}
-.view-event .sign-cell .d{color:#15803d}
-.view-event .sign-cell .c{color:#15803d}
-.view-event .shop-cell{border-color:#bbf7d0;background:#f0fdf4}
-.view-event .shop-cell .pricebar{background:linear-gradient(90deg,#16a34a,#22c55e)}
-.view-event .pool{border-color:#bbf7d0;background:#f0fdf4}
-.view-event .pool .who{color:#14532d}
-.view-event .pack{border-color:#bbf7d0;background:#f0fdf4}
-.view-event .pack .nt{color:#15803d}
-.view-event .note{color:#3f6212}
+.view-event .sign-cell .d{color:#e05e00}
+.view-event .sign-cell .c{color:#e05e00}
+.view-event .shop-cell{border-color:#ffd9a8;background:#fff6e8}
+.view-event .shop-cell .pricebar{background:linear-gradient(90deg,#ff8a1e,#ffb03a)}
+.view-event .pool{border-color:#ffd9a8;background:#fff6e8}
+.view-event .pool .who{color:#7a3a08}
+.view-event .pack{border-color:#ffd9a8;background:#fff6e8}
+.view-event .pack .nt{color:#e05e00}
+.view-event .note{color:#96602c}
 .collab-card.timeline-bg.event-card:before{background:linear-gradient(90deg,rgba(220,252,231,0) 0 72px,rgba(220,252,231,.92) 98px,#dcfce7 118px)}
-.scene.event-scene .bgfill{object-position:center 28%}
+.scene
 .view-event .entry .art{height:64px!important}
 </style>
 </head>
@@ -363,8 +368,9 @@ img{display:block;max-width:100%}
   <nav class="collab-list" aria-label="活動列表">
     <button class="collab-card" data-go="a-certain-scientific-railgun" data-start="2026-12-23" data-end="2027-01-12" data-type="collab" data-label="聯動"><img loading="lazy" decoding="async" data-dupimg="1" data-thumb="a-certain-scientific-railgun" data-lsrc="data:," alt="御坂美琴與食蜂操祈"><span><h3>科學超電磁砲</h3><p class="date-range"><span class="dr-start">2026/12/23 08:00</span><span class="dr-end">～ 2027/01/12 23:59</span></p><span class="tag">聯動開催中</span></span></button>
     <button class="collab-card" data-go="bocchi-the-rock" data-start="2027-04-01" data-end="2027-04-21" data-type="collab" data-label="聯動"><img loading="lazy" decoding="async" data-asset="assets/bocchi-card.webp" data-dupimg="2" data-thumb="bocchi-the-rock" data-lsrc="data:," alt="後藤一里"><span><h3>孤獨搖滾！</h3><p class="date-range"><span class="dr-start">2027/04/01 08:00</span><span class="dr-end">～ 2027/04/21 23:59</span></p><span class="tag">聯動預告</span></span></button>
+    <button class="collab-card" data-go="slime" data-start="2026-12-01" data-end="2026-12-11" data-type="collab" data-label="聯動"><img loading="lazy" decoding="async" data-thumb="slime" data-lsrc="data:," alt="利姆路"><span><h3>關於我轉生變成史萊姆這檔事</h3><p class="date-range"><span class="dr-start">2026/12/01 08:00</span><span class="dr-end">～ 2026/12/11 23:59</span></p><span class="tag">聯動預告</span></span></button>
     <button class="collab-card event-card" data-go="halloween" data-start="2026-10-25" data-end="2026-11-14" data-type="event" data-label="活動"><img loading="lazy" decoding="async" data-asset="assets/furniture-4902.webp" data-thumb="halloween" data-lsrc="data:," alt=""><span><h3>萬聖節</h3><p class="date-range"><span class="dr-start">2026/10/25</span><span class="dr-end">～ 2026/11/14</span></p><span class="tag">活動預告</span></span></button>
-    <button class="collab-card event-card" data-go="lucky-bag" data-start="2026-11-19" data-end="2026-11-25" data-type="event" data-label="活動"><img loading="lazy" decoding="async" data-asset="assets/icons/6869.webp" data-thumb="lucky-bag" data-lsrc="data:," alt=""><span><h3>福袋</h3><p class="date-range"><span class="dr-start">2026/11/19</span><span class="dr-end">～ 2026/11/25</span></p><span class="tag">活動預告</span></span></button>
+    <button class="collab-card event-card" data-go="lucky-bag" data-start="2026-11-19" data-end="2026-11-25" data-type="event" data-label="活動"><img loading="lazy" decoding="async" data-asset="assets/icons/6869.webp" data-thumb="lucky-bag" data-lsrc="data:," alt=""><span><h3>森森的福袋</h3><p class="date-range"><span class="dr-start">2026/11/19</span><span class="dr-end">～ 2026/11/25</span></p><span class="tag">活動預告</span></span></button>
     <button class="collab-card event-card" data-go="thanksgiving" data-start="2026-11-26" data-end="2026-12-17" data-type="event" data-label="活動"><img loading="lazy" decoding="async" data-asset="assets/icons/6869.webp" data-thumb="thanksgiving" data-lsrc="data:," alt=""><span><h3>感恩回饋季</h3><p class="date-range"><span class="dr-start">2026/11/26</span><span class="dr-end">～ 2026/12/17</span></p><span class="tag">活動預告</span></span></button>
     <button class="collab-card event-card" data-go="year-end" data-start="2026-12-01" data-end="2027-01-13" data-type="event" data-label="活動"><img loading="lazy" decoding="async" data-asset="assets/icons/2.webp" data-thumb="year-end" data-lsrc="data:," alt=""><span><h3>歲末慶典</h3><p class="date-range"><span class="dr-start">2026/12/01</span><span class="dr-end">～ 2027/01/13</span></p><span class="tag">活動預告</span></span></button>
     <button class="collab-card event-card" data-go="adventure-encounter" data-start="2027-01-19" data-end="2027-01-25" data-type="event" data-label="活動"><img loading="lazy" decoding="async" data-asset="assets/icons/303.webp" data-thumb="adventure-encounter" data-lsrc="data:," alt=""><span><h3>冒險奇遇</h3><p class="date-range"><span class="dr-start">2027/01/19</span><span class="dr-end">～ 2027/01/25</span></p><span class="tag">活動預告</span></span></button>
@@ -488,7 +494,7 @@ img{display:block;max-width:100%}
 </section>
 
 <section class="view" id="view-appearance">
-  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-dupimg="7" data-asset="inline/0e655a834b39.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="a-certain-scientific-railgun">‹ 返回</button><h2>幻裝禮包</h2></div></div>
+  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-dupimg="7" data-asset="inline/0e655a834b39.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="a-certain-scientific-railgun">‹ 返回</button><h2>禮包</h2></div></div>
   <div class="body">
     <p class="lead">兩套聯動幻裝禮包，各 <b>NT$33</b>、限購 1 次。</p>
     <div class="appearance-btns"><img loading="lazy" decoding="async" data-asset="inline/07bbaac2a11a.webp" data-lsrc="data:," alt="女性幻裝"><img loading="lazy" decoding="async" data-asset="inline/53fc182c6d56.webp" data-lsrc="data:," alt="男性幻裝"></div>
@@ -661,19 +667,19 @@ img{display:block;max-width:100%}
 
 <main class="view view-event" id="view-halloween">
   <section class="scene event-scene">
-    <img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-halloween.webp" data-lsrc="data:," alt="">
+    <img loading="lazy" decoding="async" class="bgblur" data-asset="assets/main-halloween.webp" data-lsrc="data:," alt=""><img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-halloween.webp" data-lsrc="data:," alt="">
     <div class="title"><span class="collab" data-state-start="2026-10-25" data-state-end="2026-11-14" data-state-label="活動">活動預告</span><h1>萬聖節</h1><p>簽到、商店、劇情、戰令與輪盤</p></div>
     <button class="back" data-go="main" style="position:absolute;left:12px;top:12px;z-index:3">‹ 活動列表</button><span class="time">2026/10/25 ～ 2026/11/14</span>
   </section>
-  <div class="ticket-bar"><div><div class="big">簽到 14 天・商店 20 件・戰令 70 級</div></div></div>
+  <div class="ticket-bar"><button class="slot q4" data-item="23" aria-label="輪盤抽獎券說明"><img loading="lazy" decoding="async" data-asset="assets/icons/23.webp" data-lsrc="data:," alt=""></button><div><div class="big">輪盤抽獎券 62 張</div><div class="small">免費 54 張＋搗蛋糖果買 8 張</div></div></div>
   <nav class="entries" aria-label="萬聖節活動入口">
     <button class="entry" data-go="halloween-signin"><span class="txt"><h3>簽到</h3><p>簽到 14 天，含怪奇永夜，第 14 天繃繃南瓜</p><span class="tag">14 天獎勵</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4902.webp" data-lsrc="data:," alt=""></button>
     <button class="entry" data-go="halloween-shop"><span class="txt"><h3>商店</h3><p>用搗蛋糖果兌換，共 20 件商品</p><span class="tag">20 件商品</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4264.webp" data-lsrc="data:," alt=""></button>
     <button class="entry" data-go="halloween-story"><span class="txt"><h3>劇情</h3><p>劇情關卡共 5 關</p><span class="tag">共 5 關</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4263.webp" data-lsrc="data:," alt=""></button>
     <button class="entry" data-go="halloween-pass"><span class="txt"><h3>戰令</h3><p>戰令 70 級，50 級南瓜小鋪／詭樹怪談</p><span class="tag">70 級獎勵</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4265.webp" data-lsrc="data:," alt=""></button>
     <button class="entry" data-go="halloween-wheel"><span class="txt"><h3>輪盤</h3><p>大獎佩蘿手帳／搗蛋籃子，保底 60 抽</p><span class="tag">保底 60 抽</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/23.webp" data-lsrc="data:," alt=""></button>
-    <button class="entry" data-go="halloween-packs"><span class="txt"><h3>禮包</h3><p>家具禮包 19 階＋幻裝禮包怪奇巡遊</p><span class="tag">19 階</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4257.webp" data-lsrc="data:," alt=""></button>
-    <button class="entry wide" data-go="halloween-outfit"><span class="txt"><h3>家具／幻裝</h3><p>萬聖家具取得方式＋狼幻裝、怪奇巡遊</p><span class="tag">家具 14 件</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4264.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="halloween-packs"><span class="txt"><h3>禮包</h3><p>家具禮包 19 階、結緣／輪盤／限時禮包與幻裝禮包</p><span class="tag">19 階</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4257.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry wide" data-go="halloween-outfit"><span class="txt"><h3>家具／幻裝／幻獸</h3><p>萬聖家具 14 件、狼幻裝、怪奇巡遊與幻獸繃繃南瓜</p><span class="tag">家具 14 件</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4264.webp" data-lsrc="data:," alt=""></button>
   </nav>
   <p class="note">活動日期：2026 年 10 月 25 日 ～ 11 月 14 日（台服）。點道具圖示可以看道具說明與家具預覽。</p>
 </main>
@@ -682,15 +688,15 @@ img{display:block;max-width:100%}
   <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/furniture-4902.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="halloween">‹ 返回</button><h2>簽到</h2></div></div>
   <div class="body">
     <p class="lead">活動期間簽到共 <b>14 天</b>，獎勵含<b>怪奇永夜</b>，第 14 天是<b>繃繃南瓜</b>。</p>
-    <div class="panel"><h3>重點獎勵</h3><div class="rows" id="halloweenSignRows"></div></div>
+    <div class="panel"><h3>簽到獎勵（14 天逐日）</h3><div class="rows" id="halloweenSignRows"></div></div>
   </div>
 </section>
 
 <section class="view view-event" id="view-halloween-shop">
   <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/furniture-4264.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="halloween">‹ 返回</button><h2>商店</h2></div></div>
   <div class="body">
-    <p class="lead">用<b>搗蛋糖果</b>兌換，共 <b>20 件</b>商品。重點有家具<b>搗蛋驚喜</b>、<b>狼幻裝</b>，以及免費券、結緣之契各 2。</p>
-    <div class="panel"><h3>重點商品</h3><div class="rows" id="halloweenShopRows"></div></div>
+    <p class="lead">用<b>搗蛋糖果</b>兌換，共 <b>20 件</b>商品，限量商品全買需 <b>10,030 糖</b>（羅拉不限購除外）。輪盤抽獎券免費 2 張、100 糖買 8 張。</p>
+    <div class="panel"><h3>商店商品（20 件）</h3><div class="rows" id="halloweenShopRows"></div></div>
   </div>
 </section>
 
@@ -706,7 +712,7 @@ img{display:block;max-width:100%}
   <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/furniture-4265.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="halloween">‹ 返回</button><h2>戰令</h2></div></div>
   <div class="body">
     <p class="lead">戰令共 <b>70 級</b>。50 級普通獎勵是家具<b>南瓜小鋪</b>，進階獎勵是家具<b>詭樹怪談</b>。</p>
-    <div class="panel"><h3>50 級獎勵</h3><div class="rows" id="halloweenPassRows"></div></div>
+    <div class="panel"><h3>戰令獎勵合計</h3><div class="rows" id="halloweenPassRows"></div></div>
   </div>
 </section>
 
@@ -715,39 +721,44 @@ img{display:block;max-width:100%}
   <div class="body">
     <p class="lead">輪盤大獎是<b>佩蘿手帳</b>與<b>搗蛋籃子</b>，<b>保底 60 抽</b>。</p>
     <div class="panel"><h3>輪盤獎品</h3><div class="rows" id="halloweenWheelRows"></div></div>
+    <div class="panel"><h3>輪盤抽獎券來源（不花現金 62 張）</h3><div class="rows" id="halloweenTicketRows"></div></div>
   </div>
 </section>
 
 <section class="view view-event" id="view-halloween-packs">
   <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/furniture-4257.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="halloween">‹ 返回</button><h2>禮包</h2></div></div>
   <div class="body">
-    <p class="lead">家具禮包共 <b>19 階</b>，含下列 10 件家具；另有幻裝禮包<b>怪奇巡遊</b>。</p>
-    <div class="panel"><h3>家具禮包（19 階）</h3><div class="rewards" id="halloweenPackFurniture"></div></div>
+    <p class="lead">家具禮包共 <b>19 階</b>：奇數階免費家具／家園幻彩共 10 件，偶數階付費禮包 9 檔全買 <b>NT$7,770</b>。</p>
+    <div class="panel"><h3>家具禮包（19 階逐階）</h3><div class="rows" id="halloweenPackFurniture"></div></div>
+    <div class="panel"><h3>結緣禮包（6 檔）</h3><div class="rows" id="halloweenBondPacks"></div></div>
+    <div class="panel"><h3>輪盤禮包（6 檔，11/01 起）</h3><div class="rows" id="halloweenWheelPacks"></div></div>
+    <div class="panel"><h3>限時禮包（7 天）</h3><div class="rows" id="halloweenLimitedPacks"></div></div>
     <div class="panel"><h3>幻裝禮包</h3><div class="rows" id="halloweenPackRows"></div></div>
   </div>
 </section>
 
 <section class="view view-event" id="view-halloween-outfit">
-  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/furniture-4264.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="halloween">‹ 返回</button><h2>家具／幻裝</h2></div></div>
+  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/furniture-4264.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="halloween">‹ 返回</button><h2>家具／幻裝／幻獸</h2></div></div>
   <div class="body">
     <p class="lead">點家具圖示可以看家具預覽。</p>
     <div class="panel"><h3>萬聖家具取得方式（14 件）</h3><div class="rows" id="halloweenFurnitureRows"></div></div>
     <div class="panel"><h3>幻裝</h3><div class="rows" id="halloweenOutfitRows"></div></div>
+    <div class="panel"><h3>幻獸</h3><div class="rows" id="halloweenPetRows"></div></div>
   </div>
 </section>
 
 <main class="view view-event" id="view-lucky-bag">
   <section class="scene event-scene">
-    <img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-lucky-bag.webp" style="object-position:center 72%" data-lsrc="data:," alt="">
-    <div class="title"><span class="collab" data-state-start="2026-11-19" data-state-end="2026-11-25" data-state-label="活動">活動預告</span><h1>福袋</h1><p>簽到與禮包</p></div>
+    <img loading="lazy" decoding="async" class="bgblur" data-asset="assets/main-lucky-bag.webp" data-lsrc="data:," alt=""><img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-lucky-bag.webp" data-lsrc="data:," alt="">
+    <div class="title"><span class="collab" data-state-start="2026-11-19" data-state-end="2026-11-25" data-state-label="活動">活動預告</span><h1>森森的福袋</h1><p>簽到與禮包</p></div>
     <button class="back" data-go="main" style="position:absolute;left:12px;top:12px;z-index:3">‹ 活動列表</button><span class="time">2026/11/19 ～ 2026/11/25</span>
   </section>
-  <div class="ticket-bar"><div><div class="big">簽到 7 天・禮包 2 檔</div></div></div>
+  <div class="ticket-bar"><div><div class="big">星之願 5＋星之契 5</div><div class="small">簽到第 7 天・免費晨星 30</div></div></div>
   <nav class="entries" aria-label="福袋活動入口">
     <button class="entry" data-go="lucky-bag-signin"><span class="txt"><h3>簽到</h3><p>簽到 7 天，魔力羊毛、史詩女神牌等</p><span class="tag">7 天獎勵</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/1540.webp" data-lsrc="data:," alt=""></button>
     <button class="entry" data-go="lucky-bag-packs"><span class="txt"><h3>禮包</h3><p>禮包 2 檔，高檔含自選奇蹟古遺物箱</p><span class="tag">共 2 檔</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/6869.webp" data-lsrc="data:," alt=""></button>
   </nav>
-  <p class="note">活動日期：2026 年 11 月 19 日 ～ 11 月 25 日（台服）。活動正式名稱查不到，頁面暫以「福袋」整理，不當作正式名。</p>
+  <p class="note">活動日期：2026 年 11 月 19 日 ～ 11 月 25 日（台服）。</p>
 </main>
 
 <section class="view view-event" id="view-lucky-bag-signin">
@@ -768,27 +779,28 @@ img{display:block;max-width:100%}
 
 <main class="view view-event" id="view-thanksgiving">
   <section class="scene event-scene">
-    <img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-thanksgiving.webp" data-lsrc="data:," alt="">
+    <img loading="lazy" decoding="async" class="bgfill wide" data-asset="assets/main-thanksgiving.webp" data-lsrc="data:," alt="">
     <div class="title"><span class="collab" data-state-start="2026-11-26" data-state-end="2026-12-17" data-state-label="活動">活動預告</span><h1>感恩回饋季</h1><p>網頁活動</p></div>
     <button class="back" data-go="main" style="position:absolute;left:12px;top:12px;z-index:3">‹ 活動列表</button><span class="time">2026/11/26 ～ 2026/12/17</span>
   </section>
-  <div class="ticket-bar"><div><div class="big">完成任務抽限定周邊・全完成星之願 ×5</div></div></div>
+  <div class="ticket-bar"><div><div class="big">全完成星之願 ×5・晨星 30</div></div></div>
   <div class="body">
-    <p class="lead">網頁活動，完成指定任務可抽<b>感恩慶典限定周邊趴趴玩偶盲盒</b>，完成所有任務必得<b>星之願 ×5</b>。獎品含限定趴趴玩偶盲盒／整盒與代金券。網頁端任務清單與抽獎機率查不到。</p>
+    <p class="lead">網頁活動，完成指定任務可抽<b>感恩慶典限定周邊趴趴玩偶盲盒</b>，完成所有任務必得<b>星之願 ×5</b>。獎品含限定趴趴玩偶盲盒／整盒、代金券 ×4,999 與代金券 ×499。網頁端任務清單與抽獎機率查不到。</p>
     <div class="panel"><h3>獎勵</h3><div class="rows" id="thanksgivingRows"></div></div>
+    <div class="panel"><h3>禮包</h3><div class="rows" id="thanksgivingPackRows"></div></div>
   </div>
   <p class="note">活動日期：2026 年 11 月 26 日 10:00 ～ 12 月 17 日（台服）。</p>
 </main>
 
 <main class="view view-event" id="view-year-end">
   <section class="scene event-scene">
-    <img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-year-end.webp" data-lsrc="data:," alt="">
+    <img loading="lazy" decoding="async" class="bgblur" data-asset="assets/main-year-end.webp" data-lsrc="data:," alt=""><img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-year-end.webp" data-lsrc="data:," alt="">
     <div class="title"><span class="collab" data-state-start="2026-12-01" data-state-end="2027-01-13" data-state-label="活動">活動預告</span><h1>歲末慶典</h1><p>存錢罐與雙倍產出</p></div>
     <button class="back" data-go="main" style="position:absolute;left:12px;top:12px;z-index:3">‹ 活動列表</button><span class="time">2026/12/01 ～ 2027/01/13</span>
   </section>
-  <div class="ticket-bar"><div><div class="big">存錢罐・雙倍產出三階段</div></div></div>
+  <div class="ticket-bar"><div><div class="big">存錢罐任務晨星 1,800＋跨年 888</div><div class="small">另有每日複製存入與升級隨機晨星</div></div></div>
   <nav class="entries" aria-label="歲末慶典活動入口">
-    <button class="entry" data-go="year-end-piggy"><span class="txt"><h3>存錢罐</h3><p>每日存入，2027 年 1 月 1 日取出</p><span class="tag">晨星 888</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/2.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="year-end-piggy"><span class="txt"><h3>存錢罐</h3><p>每日存入，2027 年 1 月 1 日取出</p><span class="tag">任務 1,800＋跨年 888</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/2.webp" data-lsrc="data:," alt=""></button>
     <button class="entry" data-go="year-end-double"><span class="txt"><h3>雙倍產出</h3><p>分三階段開放</p><span class="tag">共三階段</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/110.webp" data-lsrc="data:," alt=""></button>
   </nav>
   <p class="note">活動日期：2026 年 12 月 1 日 ～ 2027 年 1 月 13 日（台服）。雙倍產出第三階段到 2027 年 1 月 14 日，日期依盤點列出。</p>
@@ -797,7 +809,7 @@ img{display:block;max-width:100%}
 <section class="view view-event" id="view-year-end-piggy">
   <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/icons/2.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="year-end">‹ 返回</button><h2>存錢罐</h2></div></div>
   <div class="body">
-    <p class="lead">每日存入 <b>50</b>，連續存入 <b>7 次</b>可獲 <b>2 倍</b>，另有額外 <b>100</b>；<b>2027 年 1 月 1 日</b>取出。</p>
+    <p class="lead">存錢罐任務 28 個合計晨星 <b>1,800</b>，跨年再領 <b>888</b> 與<b>你好2027</b>；另有每日活動晨星複製存入與升級隨機晨星，金額依進度、表內無固定總數。</p>
     <div class="panel"><h3>存錢罐規則</h3><div class="rows" id="yearEndPiggyRows"></div></div>
     <div class="panel"><h3>獎勵</h3><div class="rows" id="yearEndPiggyRewards"></div></div>
   </div>
@@ -813,18 +825,18 @@ img{display:block;max-width:100%}
 
 <main class="view view-event" id="view-adventure-encounter">
   <section class="scene event-scene">
-    <img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-adventure-encounter.webp" data-lsrc="data:," alt="">
+    <img loading="lazy" decoding="async" class="bgblur" data-asset="assets/main-adventure-encounter.webp" data-lsrc="data:," alt=""><img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-adventure-encounter.webp" data-lsrc="data:," alt="">
     <div class="title"><span class="collab" data-state-start="2027-01-19" data-state-end="2027-01-25" data-state-label="活動">活動預告</span><h1>冒險奇遇</h1><p>簽到、拼圖、任務與禮包</p></div>
     <button class="back" data-go="main" style="position:absolute;left:12px;top:12px;z-index:3">‹ 活動列表</button><span class="time">2027/01/19 ～ 2027/01/25</span>
   </section>
-  <div class="ticket-bar"><div><div class="big">簽到 5 天・拼圖 6 格・任務 9 個</div></div></div>
+  <div class="ticket-bar"><button class="slot q3" data-item="42" aria-label="冒險獎券說明"><img loading="lazy" decoding="async" data-asset="assets/icons/42.webp" data-lsrc="data:," alt=""></button><div><div class="big">冒險獎券 85 張</div><div class="small">每日任務 35＋累計任務 50</div></div></div>
   <nav class="entries" aria-label="冒險奇遇活動入口">
     <button class="entry" data-go="adventure-encounter-signin"><span class="txt"><h3>簽到</h3><p>簽到共 5 天</p><span class="tag">5 天獎勵</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/303.webp" data-lsrc="data:," alt=""></button>
     <button class="entry" data-go="adventure-encounter-puzzle"><span class="txt"><h3>拼圖</h3><p>拼圖 6 格，獎勵傳說女神牌 10</p><span class="tag">傳說女神牌 ×10</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/303.webp" data-lsrc="data:," alt=""></button>
-    <button class="entry" data-go="adventure-encounter-tasks"><span class="txt"><h3>任務</h3><p>任務 9 個，獎勵冒險獎券</p><span class="tag">共 9 個</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/112.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="adventure-encounter-tasks"><span class="txt"><h3>任務</h3><p>每日＋累計任務，冒險獎券共 85 張</p><span class="tag">獎券 85 張</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/112.webp" data-lsrc="data:," alt=""></button>
     <button class="entry" data-go="adventure-encounter-packs"><span class="txt"><h3>禮包</h3><p>禮包共 2 檔</p><span class="tag">共 2 檔</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/6869.webp" data-lsrc="data:," alt=""></button>
   </nav>
-  <p class="note">活動日期：2027 年 1 月 19 日 ～ 1 月 25 日（台服）。未列出的獎勵內容以遊戲內為準；</p>
+  <p class="note">活動日期：2027 年 1 月 19 日 ～ 1 月 25 日（台服）。</p>
 </main>
 
 <section class="view view-event" id="view-adventure-encounter-signin">
@@ -848,6 +860,7 @@ img{display:block;max-width:100%}
   <div class="body">
     <p class="lead">任務共 <b>9 個</b>，獎勵<b>冒險獎券</b>。</p>
     <div class="panel"><h3>任務獎勵</h3><div class="rows" id="adventureTaskRows"></div></div>
+    <div class="panel"><h3>挖寶獎池（5 層）</h3><div class="rows" id="adventureDigRows"></div></div>
   </div>
 </section>
 
@@ -861,17 +874,17 @@ img{display:block;max-width:100%}
 
 <main class="view view-event" id="view-maid-cafe">
   <section class="scene event-scene">
-    <img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-maid-cafe.webp" data-lsrc="data:," alt="">
+    <img loading="lazy" decoding="async" class="bgblur" data-asset="assets/main-maid-cafe.webp" data-lsrc="data:," alt=""><img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-maid-cafe.webp" data-lsrc="data:," alt="">
     <div class="title"><span class="collab" data-state-start="2027-03-03" data-state-end="2027-03-23" data-state-label="活動">活動預告</span><h1>落櫻咖啡廳</h1><p>簽到、商店、輪盤與小遊戲</p></div>
     <button class="back" data-go="main" style="position:absolute;left:12px;top:12px;z-index:3">‹ 活動列表</button><span class="time">2027/03/03 ～ 2027/03/23</span>
   </section>
-  <div class="ticket-bar"><div><div class="big">簽到 14 天・商店 14 件・輪盤保底 60 抽</div></div></div>
+  <div class="ticket-bar"><button class="slot q4" data-item="23" aria-label="輪盤抽獎券說明"><img loading="lazy" decoding="async" data-asset="assets/icons/23.webp" data-lsrc="data:," alt=""></button><div><div class="big">輪盤抽獎券 62 張</div><div class="small">免費 54 張＋飲品券買 8 張</div></div></div>
   <nav class="entries" aria-label="女僕咖啡廳活動入口">
     <button class="entry" data-go="maid-cafe-signin"><span class="txt"><h3>簽到</h3><p>簽到 14 天，第 7 天落櫻小車、第 14 天券 10</p><span class="tag">14 天獎勵</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4266.webp" data-lsrc="data:," alt=""></button>
     <button class="entry" data-go="maid-cafe-shop"><span class="txt"><h3>商店</h3><p>用飲品券兌換，共 14 件商品</p><span class="tag">14 件商品</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/1124.webp" data-lsrc="data:," alt=""></button>
     <button class="entry" data-go="maid-cafe-wheel"><span class="txt"><h3>輪盤</h3><p>大獎花山鈴手帳／紫櫻花飾，保底 60 抽</p><span class="tag">保底 60 抽</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/23.webp" data-lsrc="data:," alt=""></button>
-    <button class="entry" data-go="maid-cafe-game"><span class="txt"><h3>小遊戲</h3><p>活動小遊戲</p><span class="tag">小遊戲</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/1133.webp" data-lsrc="data:," alt=""></button>
-    <button class="entry wide" data-go="maid-cafe-packs"><span class="txt"><h3>幻裝禮包</h3><p>甜夢侍者／營業時刻</p><span class="tag">共 2 套</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4266.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="maid-cafe-game"><span class="txt"><h3>小遊戲</h3><p>甜點消消樂、櫻夢記憶拼圖與活動任務</p><span class="tag">券 42 張</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/1133.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry wide" data-go="maid-cafe-packs"><span class="txt"><h3>禮包</h3><p>三組禮包、輪盤禮包與幻裝禮包甜夢侍者／營業時刻</p><span class="tag">三組＋6 檔</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/furniture-4266.webp" data-lsrc="data:," alt=""></button>
   </nav>
   <p class="note">活動日期：2027 年 3 月 3 日 ～ 3 月 23 日（台服）。</p>
 </main>
@@ -887,7 +900,7 @@ img{display:block;max-width:100%}
 <section class="view view-event" id="view-maid-cafe-shop">
   <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/icons/1124.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="maid-cafe">‹ 返回</button><h2>商店</h2></div></div>
   <div class="body">
-    <p class="lead">用<b>飲品券</b>兌換，共 <b>14 件</b>商品。</p>
+    <p class="lead">用<b>飲品券</b>兌換，共 <b>14 件</b>商品，限量商品全買需 <b>15,250 飲品券</b>（羅拉不限購除外）。</p>
     <div class="panel"><h3>商店</h3><div class="rows" id="maidShopRows"></div></div>
   </div>
 </section>
@@ -896,23 +909,119 @@ img{display:block;max-width:100%}
   <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/icons/23.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="maid-cafe">‹ 返回</button><h2>輪盤</h2></div></div>
   <div class="body">
     <p class="lead">輪盤大獎是<b>花山鈴手帳</b>與<b>紫櫻花飾</b>，<b>保底 60 抽</b>。</p>
-    <div class="panel"><h3>大獎</h3><div class="rows" id="maidWheelRows"></div></div>
+    <div class="panel"><h3>輪盤獎品</h3><div class="rows" id="maidWheelRows"></div></div>
+    <div class="panel"><h3>輪盤抽獎券來源（不花現金 62 張）</h3><div class="rows" id="maidTicketRows"></div></div>
   </div>
 </section>
 
 <section class="view view-event" id="view-maid-cafe-game">
   <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/icons/1133.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="maid-cafe">‹ 返回</button><h2>小遊戲</h2></div></div>
   <div class="body">
-    <p class="lead">活動期間有<b>小遊戲</b>。</p>
-    <div class="panel"><h3>小遊戲</h3><div class="rows" id="maidGameRows"></div></div>
+    <p class="lead"><b>甜點消消樂</b>與<b>櫻夢記憶拼圖</b>給輪盤抽獎券與飲品券，活動任務給飲品券。</p>
+    <div class="panel"><h3>小遊戲與任務</h3><div class="rows" id="maidGameRows"></div></div>
   </div>
 </section>
 
 <section class="view view-event" id="view-maid-cafe-packs">
   <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/furniture-4266.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="maid-cafe">‹ 返回</button><h2>幻裝禮包</h2></div></div>
   <div class="body">
-    <p class="lead">幻裝禮包有<b>甜夢侍者</b>與<b>營業時刻</b>。禮包內容查不到，</p>
-    <div class="panel"><h3>幻裝禮包</h3><div class="rows" id="maidPackRows"></div></div>
+    <p class="lead">三組禮包每週一組（免費包合計晨星 600），另有輪盤禮包 6 檔與幻裝禮包<b>甜夢侍者</b>／<b>營業時刻</b>。</p>
+    <div class="panel"><h3>三組禮包</h3><div class="rows" id="maidPackRows"></div></div>
+    <div class="panel"><h3>輪盤禮包（6 檔，03/10 起）</h3><div class="rows" id="maidWheelPacks"></div></div>
+    <div class="panel"><h3>幻裝禮包</h3><div class="rows" id="maidOutfitPacks"></div></div>
+  </div>
+</section>
+
+<main class="view" id="view-slime">
+  <section class="scene event-scene">
+    <img loading="lazy" decoding="async" class="bgblur" data-asset="assets/main-slime.webp" data-lsrc="data:," alt=""><img loading="lazy" decoding="async" class="bgfill" data-asset="assets/main-slime.webp" data-lsrc="data:," alt="">
+    <div class="title"><span class="collab" data-state-start="2026-12-01" data-state-end="2026-12-11" data-state-label="聯動">聯動預告</span><h1>關於我轉生變成<br>史萊姆這檔事</h1><p>坦派斯特的夥伴們來了</p></div>
+    <button class="back" data-go="main" style="position:absolute;left:12px;top:12px;z-index:3">‹ 活動列表</button><span class="time">2026/12/01 08:00 ～ 2026/12/11 23:59</span>
+  </section>
+  <div class="ticket-bar"><button class="slot q4" data-item="23" aria-label="轉盤抽獎券說明"><img loading="lazy" decoding="async" data-asset="assets/icons/23.webp" data-lsrc="data:," alt=""></button><div><div class="big">轉盤抽獎券 62 張</div><div class="small">免費 52 張＋魔力結晶買 10 張</div></div></div>
+  <div class="ticket-bar" style="margin-top:8px"><button class="slot q4" data-item="24" aria-label="盲盒幣說明"><img loading="lazy" decoding="async" data-asset="assets/icons/24.webp" data-lsrc="data:," alt=""></button><div><div class="big">盲盒幣 20 枚</div><div class="small">免費 10 枚＋魔力結晶買 10 枚</div></div></div>
+  <nav class="entries" aria-label="史萊姆聯動入口">
+    <button class="entry" data-go="slime-signin"><span class="txt"><h3>盟主的贈禮</h3><p>簽到 7 天，第 7 天紅丸</p><span class="tag">7 天獎勵</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/1478.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="slime-adventure"><span class="txt"><h3>史萊姆大冒險</h3><p>劇情＋挑戰 20 關，每關券 2 張</p><span class="tag">共 40 張</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/23.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="slime-shop"><span class="txt"><h3>坦派斯特交易所</h3><p>用魔力結晶兌換，共 17 件商品</p><span class="tag">17 件商品</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/3034.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="slime-wheel"><span class="txt"><h3>魔力輪盤</h3><p>利姆路／蜜莉姆／朱菜手帳，保底 60 抽</p><span class="tag">保底 60 抽</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/1475.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="slime-blindbox"><span class="txt"><h3>盲盒</h3><p>四池幻裝，12/07 起，10 抽保底</p><span class="tag">共四池</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/24.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="slime-tasks"><span class="txt"><h3>照片修復・跳躍・魔物討伐</h3><p>拼圖、跳躍小遊戲與 Boss</p><span class="tag">盲盒幣 10 枚</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/3034.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="slime-packs"><span class="txt"><h3>禮包</h3><p>輪盤／盲盒禮包、幻裝禮包與家具造型</p><span class="tag">共 12 檔</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/4243.webp" data-lsrc="data:," alt=""></button>
+    <button class="entry" data-go="slime-appearance"><span class="txt"><h3>幻裝／貼圖／家具造型</h3><p>幻裝 20 件、貼圖 16 張、史萊姆雕像</p><span class="tag">20 件幻裝</span></span><img loading="lazy" decoding="async" class="art" data-asset="assets/icons/35969.webp" data-lsrc="data:," alt=""></button>
+  </nav>
+  <div class="body">
+    <div class="panel"><h3>聯動夥伴</h3><div class="railgun-partners" style="grid-template-columns:repeat(4,1fr)" id="slimePartners"></div></div>
+  </div>
+  <p class="note">活動日期：2026 年 12 月 1 日 08:00 ～ 12 月 11 日 23:59（台服）；盲盒與跳躍小遊戲 12 月 7 日起。點道具圖示可以看道具說明，夥伴點開看手帳、好感與技能。</p>
+</main>
+
+<section class="view" id="view-slime-signin">
+  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/slime-sign-bg.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="slime">‹ 返回</button><h2>盟主的贈禮</h2></div></div>
+  <div class="body">
+    <p class="lead">簽到共 <b>7 天</b>，第 7 天送<b>紅丸的手帳</b>，另有幻裝 3 件。</p>
+    <div class="panel"><h3>簽到獎勵（7 天逐日）</h3><div class="rows" id="slimeSignRows"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-slime-adventure">
+  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/slime-adventure-bg.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="slime">‹ 返回</button><h2>史萊姆大冒險</h2></div></div>
+  <div class="body">
+    <p class="lead">劇情 10 關＋挑戰 10 關，每關<b>轉盤抽獎券 ×2＋魔力結晶 ×100</b>，每天開 2 關。</p>
+    <div class="panel"><h3>關卡獎勵</h3><div class="rows" id="slimeStageRows"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-slime-shop">
+  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/slime-shop-bg.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="slime">‹ 返回</button><h2>坦派斯特交易所</h2></div></div>
+  <div class="body">
+    <p class="lead">用<b>魔力結晶</b>兌換，共 <b>17 件</b>商品，限量商品全買需 <b>9,040 結晶</b>（羅拉不限購除外）。沒有免費商品。</p>
+    <div class="panel"><h3>商店商品（17 件）</h3><div class="rows" id="slimeShopRows"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-slime-wheel">
+  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/slime-wheel-bg.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="slime">‹ 返回</button><h2>魔力輪盤</h2></div></div>
+  <div class="body">
+    <p class="lead">大獎是<b>利姆路／蜜莉姆／朱菜的手帳</b>，<b>保底 60 抽</b>；貼圖每 10 抽保底。</p>
+    <div class="panel"><h3>輪盤獎品</h3><div class="rows" id="slimeWheelRows"></div></div>
+    <div class="panel"><h3>轉盤抽獎券來源（不花現金 62 張）</h3><div class="rows" id="slimeTicketRows"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-slime-blindbox">
+  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/slime-blind-bg1.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="slime">‹ 返回</button><h2>盲盒</h2></div></div>
+  <div class="body">
+    <p class="lead">盲盒共 <b>四池</b>，12 月 7 日起，每池 <b>10 抽保底</b>大獎幻裝。</p>
+    <div class="panel"><h3>四池大獎</h3><div class="rows" id="slimeBlindRows"></div></div>
+    <div class="panel"><h3>盲盒幣來源（不花現金 20 枚）</h3><div class="rows" id="slimeCoinRows"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-slime-tasks">
+  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/slime-puzzle-bg.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="slime">‹ 返回</button><h2>照片修復・跳躍・魔物討伐</h2></div></div>
+  <div class="body">
+    <div class="panel"><h3>照片修復（拼圖）</h3><div class="rows" id="slimePuzzleRows"></div></div>
+    <div class="panel"><h3>跳躍小遊戲（12/07 起）</h3><div class="rows" id="slimeJumpRows"></div></div>
+    <div class="panel"><h3>魔物討伐（Boss）</h3><div class="rows" id="slimeBossRows"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-slime-packs">
+  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/slime-packs-bg.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="slime">‹ 返回</button><h2>禮包</h2></div></div>
+  <div class="body">
+    <div class="panel"><h3>輪盤禮包（6 檔）</h3><div class="rows" id="slimeWheelPacks"></div></div>
+    <div class="panel"><h3>盲盒禮包（6 檔，12/07 起）</h3><div class="rows" id="slimeBlindPacks"></div></div>
+    <div class="panel"><h3>幻裝禮包／家具造型（網頁販售）</h3><div class="rows" id="slimeOutfitPacks"></div></div>
+  </div>
+</section>
+
+<section class="view" id="view-slime-appearance">
+  <div class="sub-head"><img loading="lazy" decoding="async" class="bg" data-asset="assets/slime-appearance-bg.webp" data-lsrc="data:," alt=""><div class="bar"><button class="back" data-go="slime">‹ 返回</button><h2>幻裝／貼圖／家具造型</h2></div></div>
+  <div class="body">
+    <div class="panel"><h3>幻裝（20 件）</h3><div class="rows" id="slimeAppearanceRows"></div></div>
+    <div class="panel"><h3>貼圖（16 張）</h3><div id="slimeEmojiGroups"></div></div>
+    <div class="panel"><h3>家具造型（網頁販售）</h3><div class="rows" id="slimeFurnitureRows"></div></div>
   </div>
 </section>
 
@@ -954,6 +1063,7 @@ window.ASSETS=window.ASSETS||{};
 window.__assetGroup=function(name){
   if(!name||name==='main')return null;
   if(name.indexOf('bocchi')===0)return 'bocchi';
+  if(name.indexOf('slime')===0)return 'slime';
   if(/^(halloween|lucky-bag|thanksgiving|year-end|adventure-encounter|maid-cafe)/.test(name))return 'events';
   return 'railgun';
 };
@@ -986,6 +1096,8 @@ window.__fillAssets=function(root){
 <script>
 var DATA={"sign": [{"day": 1, "special": false, "rewards": [[302, "史詩女神牌", 10, 3]]}, {"day": 2, "special": false, "rewards": [[107, "結緣繩", 1, 4]]}, {"day": 3, "special": false, "rewards": [[110, "星之願", 1, 4]]}, {"day": 4, "special": false, "rewards": [[431, "曦壤羽雞", 1, 3]]}, {"day": 5, "special": false, "rewards": [[110, "星之願", 1, 4]]}, {"day": 6, "special": false, "rewards": [[1123, "羽毛筆", 1, 3]]}, {"day": 7, "special": true, "rewards": [[1851, "白井黑子的手帳", 1, 4]]}, {"day": 8, "special": false, "rewards": [[1551, "亮銅蛋", 2, 3]]}, {"day": 9, "special": false, "rewards": [[1104, "《叢林童話》", 3, 2]]}, {"day": 10, "special": false, "rewards": [[110, "星之願", 1, 4]]}, {"day": 11, "special": false, "rewards": [[1113, "晶瑩玉佩", 1, 3]]}, {"day": 12, "special": false, "rewards": [[107, "結緣繩", 1, 4]]}, {"day": 13, "special": false, "rewards": [[110, "星之願", 1, 4]]}, {"day": 14, "special": true, "rewards": [[39897, "黑子趴趴玩偶", 1, 3]]}], "stages": [{"id": 1, "type": 0, "unlock": 0, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 2, "type": 0, "unlock": 0, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 3, "type": 0, "unlock": 24, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 4, "type": 0, "unlock": 24, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 5, "type": 0, "unlock": 48, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 6, "type": 0, "unlock": 48, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 7, "type": 1, "unlock": 120, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 8, "type": 1, "unlock": 120, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 9, "type": 1, "unlock": 144, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 10, "type": 1, "unlock": 144, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 11, "type": 1, "unlock": 168, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}, {"id": 12, "type": 1, "unlock": 168, "rewards": [[23, "輪盤抽獎券", 1, 4], [3049, "遊戲廳代幣", 50, 3]]}], "shop": [{"item": 23, "name": "輪盤抽獎券", "count": 1, "price": 0, "stock": 2, "q": 4}, {"item": 23, "name": "輪盤抽獎券", "count": 1, "price": 100, "stock": 8, "q": 4}, {"item": 39894, "name": "風紀委員", "count": 1, "price": 600, "stock": 1, "q": 3}, {"item": 39895, "name": "女王", "count": 1, "price": 600, "stock": 1, "q": 3}, {"item": 3724, "name": "御坂美琴_太好了", "count": 1, "price": 200, "stock": 1, "q": 3}, {"item": 3729, "name": "白井黑子_尷尬", "count": 1, "price": 200, "stock": 1, "q": 3}, {"item": 3733, "name": "食蜂操祈_再見", "count": 1, "price": 200, "stock": 1, "q": 3}, {"item": 3737, "name": "御坂妹妹_無言", "count": 1, "price": 200, "stock": 1, "q": 3}, {"item": 430, "name": "堅毅羽雞", "count": 1, "price": 160, "stock": 3, "q": 2}, {"item": 1112, "name": "金元寶", "count": 1, "price": 150, "stock": 6, "q": 3}, {"item": 1551, "name": "亮銅蛋", "count": 3, "price": 120, "stock": 6, "q": 3}, {"item": 1105, "name": "《不再為羅拉煩惱》", "count": 2, "price": 60, "stock": 6, "q": 2}, {"item": 1540, "name": "魔力羊毛", "count": 5, "price": 50, "stock": 10, "q": 2}, {"item": 1, "name": "羅拉", "count": 1000, "price": 20, "stock": -1, "q": 1}], "pass": [{"lv": 1, "normal": [[2, "晨星", 30, 3]], "adv": [[15, "耀星", 680, 4], [2, "晨星", 150, 3]]}, {"lv": 2, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[115, "命運果實", 2, 3], [2, "晨星", 60, 3]]}, {"lv": 3, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[41301, "精鍛石", 120, 2], [2, "晨星", 60, 3]]}, {"lv": 4, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[100, "鐵礦錘", 6, 2], [2, "晨星", 60, 3]]}, {"lv": 5, "normal": [[41301, "精鍛石", 30, 2]], "adv": [[2, "晨星", 500, 3], [41301, "精鍛石", 150, 2]]}, {"lv": 6, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[115, "命運果實", 2, 3], [2, "晨星", 60, 3]]}, {"lv": 7, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[301, "稀有女神牌", 15, 2], [2, "晨星", 60, 3]]}, {"lv": 8, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[101, "金礦鎬", 6, 2], [2, "晨星", 60, 3]]}, {"lv": 9, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[1550, "土雞蛋", 10, 2], [325, "黃金甲蟲", 1, 3]]}, {"lv": 10, "normal": [[302, "史詩女神牌", 10, 3]], "adv": [[303, "傳說女神牌", 10, 4], [410, "堅韌之芽", 1, 2]]}, {"lv": 11, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[115, "命運果實", 2, 3], [2, "晨星", 60, 3]]}, {"lv": 12, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[41301, "精鍛石", 120, 2], [2, "晨星", 60, 3]]}, {"lv": 13, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[102, "陳舊拳套", 6, 2], [2, "晨星", 60, 3]]}, {"lv": 14, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[301, "稀有女神牌", 15, 2], [2, "晨星", 60, 3]]}, {"lv": 15, "normal": [[2, "晨星", 30, 3]], "adv": [[107, "結緣繩", 3, 4], [420, "磐石綿羊", 1, 2]]}, {"lv": 16, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[115, "命運果實", 2, 3], [2, "晨星", 60, 3]]}, {"lv": 17, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[301, "稀有女神牌", 15, 2], [2, "晨星", 60, 3]]}, {"lv": 18, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[103, "砂礦鏟", 6, 2], [2, "晨星", 60, 3]]}, {"lv": 19, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[1530, "清新精油", 10, 2], [2, "晨星", 60, 3]]}, {"lv": 20, "normal": [[302, "史詩女神牌", 10, 3]], "adv": [[303, "傳說女神牌", 10, 4], [112, "幸運獎券", 1, 4]]}, {"lv": 21, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[115, "命運果實", 2, 3], [2, "晨星", 60, 3]]}, {"lv": 22, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[41301, "精鍛石", 120, 2], [2, "晨星", 60, 3]]}, {"lv": 23, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[100, "鐵礦錘", 6, 2], [2, "晨星", 60, 3]]}, {"lv": 24, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[301, "稀有女神牌", 15, 2], [325, "黃金甲蟲", 1, 3]]}, {"lv": 25, "normal": [[2, "晨星", 30, 3]], "adv": [[107, "結緣繩", 3, 4], [430, "堅毅羽雞", 1, 2]]}, {"lv": 26, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[115, "命運果實", 2, 3], [2, "晨星", 60, 3]]}, {"lv": 27, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[301, "稀有女神牌", 15, 2], [2, "晨星", 60, 3]]}, {"lv": 28, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[101, "金礦鎬", 6, 2], [2, "晨星", 60, 3]]}, {"lv": 29, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[1540, "魔力羊毛", 10, 2], [2, "晨星", 60, 3]]}, {"lv": 30, "normal": [[302, "史詩女神牌", 10, 3]], "adv": [[303, "傳說女神牌", 10, 4], [2, "晨星", 150, 3]]}, {"lv": 31, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[115, "命運果實", 2, 3], [2, "晨星", 60, 3]]}, {"lv": 32, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[41301, "精鍛石", 120, 2], [2, "晨星", 60, 3]]}, {"lv": 33, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[102, "陳舊拳套", 6, 2], [2, "晨星", 60, 3]]}, {"lv": 34, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[301, "稀有女神牌", 15, 2], [2, "晨星", 60, 3]]}, {"lv": 35, "normal": [[41301, "精鍛石", 30, 2]], "adv": [[107, "結緣繩", 3, 4], [410, "堅韌之芽", 1, 2]]}, {"lv": 36, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[115, "命運果實", 2, 3], [2, "晨星", 60, 3]]}, {"lv": 37, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[301, "稀有女神牌", 15, 2], [2, "晨星", 60, 3]]}, {"lv": 38, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[103, "砂礦鏟", 6, 2], [2, "晨星", 60, 3]]}, {"lv": 39, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[1550, "土雞蛋", 10, 2], [325, "黃金甲蟲", 1, 3]]}, {"lv": 40, "normal": [[110, "星之願", 2, 4]], "adv": [[118, "星之契", 5, 4], [420, "磐石綿羊", 1, 2]]}, {"lv": 41, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[115, "命運果實", 2, 3], [2, "晨星", 60, 3]]}, {"lv": 42, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[117, "委託卷軸", 1, 3], [2, "晨星", 60, 3]]}, {"lv": 43, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[100, "鐵礦錘", 6, 2], [2, "晨星", 60, 3]]}, {"lv": 44, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[1530, "清新精油", 10, 2], [2, "晨星", 60, 3]]}, {"lv": 45, "normal": [[2, "晨星", 30, 3]], "adv": [[120, "時間結晶", 1, 4], [430, "堅毅羽雞", 1, 2]]}, {"lv": 46, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[115, "命運果實", 2, 3], [2, "晨星", 60, 3]]}, {"lv": 47, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[301, "稀有女神牌", 15, 2], [2, "晨星", 60, 3]]}, {"lv": 48, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[101, "金礦鎬", 6, 2], [2, "晨星", 60, 3]]}, {"lv": 49, "normal": [[3049, "遊戲廳代幣", 50, 3]], "adv": [[1540, "魔力羊毛", 10, 2], [2, "晨星", 60, 3]]}, {"lv": 50, "normal": [[39902, "呱太氣球", 1, 3]], "adv": [[39888, "呱太（身體）", 1, 4], [39891, "呱太（頭）", 1, 4], [303, "傳說女神牌", 30, 4]]}], "wheel": {"mikotoBig": [[1850, "御坂美琴的手帳", 1, 4], [61027, "呱太鑰匙圈", 1, 5]], "misakiBig": [[1852, "食蜂操祈的手帳", 1, 4], [61026, "遙控器", 1, 5]], "sticker": [[3739, "隨機貼圖", 1, 4], [3738, "隨機貼圖", 1, 3]], "normal": [[110, "星之願", 3, 4], [303, "傳說女神牌", 5, 4], [107, "結緣繩", 2, 4], [53002, "隨機傳說禮物", 1, 4], [117, "委託卷軸", 1, 3], [302, "史詩女神牌", 10, 3], [53001, "隨機史詩禮物", 1, 3], [1105, "《不再為羅拉煩惱》", 1, 2], [1115, "金葉子", 1, 2], [301, "稀有女神牌", 5, 2], [1135, "鳶尾", 1, 2]]}, "step": [{"score": 200000, "rewards": [[3049, "遊戲廳代幣", 100, 3]]}, {"score": 400000, "rewards": [[23, "輪盤抽獎券", 1, 4]]}, {"score": 600000, "rewards": [[110, "星之願", 1, 4]]}, {"score": 800000, "rewards": [[302, "史詩女神牌", 5, 3]]}, {"score": 1000000, "rewards": [[3049, "遊戲廳代幣", 100, 3]]}, {"score": 1200000, "rewards": [[23, "輪盤抽獎券", 1, 4]]}, {"score": 1400000, "rewards": [[110, "星之願", 1, 4]]}, {"score": 1600000, "rewards": [[302, "史詩女神牌", 5, 3]]}, {"score": 1800000, "rewards": [[3049, "遊戲廳代幣", 100, 3]]}, {"score": 2000000, "rewards": [[23, "輪盤抽獎券", 1, 4]]}, {"score": 2200000, "rewards": [[110, "星之願", 1, 4]]}, {"score": 2400000, "rewards": [[302, "史詩女神牌", 5, 3]]}, {"score": 2600000, "rewards": [[3049, "遊戲廳代幣", 100, 3]]}, {"score": 2800000, "rewards": [[23, "輪盤抽獎券", 1, 4]]}, {"score": 3000000, "rewards": [[110, "星之願", 1, 4]]}, {"score": 3200000, "rewards": [[302, "史詩女神牌", 5, 3]]}, {"score": 3400000, "rewards": [[3049, "遊戲廳代幣", 100, 3]]}, {"score": 3600000, "rewards": [[302, "史詩女神牌", 5, 3]]}, {"score": 3800000, "rewards": [[110, "星之願", 1, 4]]}, {"score": 4000000, "rewards": [[302, "史詩女神牌", 5, 3]]}], "stepSpecial": [{"score": 2000000, "rewards": [[39901, "御坂妹妹的護目鏡", 1, 3]]}], "bossAward": {"day1to8": [[[302, "史詩女神牌", 5, 3], [3049, "遊戲廳代幣", 50, 3]], [[110, "星之願", 1, 4], [3049, "遊戲廳代幣", 50, 3]], [[107, "結緣繩", 1, 4], [23, "輪盤抽獎券", 1, 4]]], "day9to14": [[3049, "遊戲廳代幣", 100, 3]]}, "packs": [{"nt": 33, "limit": 1, "rewards": [[15, "耀星", 60, 4], [23, "輪盤抽獎券", 2, 4], [112, "幸運獎券", 1, 4]]}, {"nt": 170, "limit": 1, "rewards": [[15, "耀星", 300, 4], [23, "輪盤抽獎券", 6, 4], [53001, "隨機史詩禮物", 5, 3], [53000, "隨機稀有禮物", 10, 2]]}, {"nt": 330, "limit": 2, "rewards": [[15, "耀星", 680, 4], [23, "輪盤抽獎券", 12, 4], [302, "史詩女神牌", 70, 3], [301, "稀有女神牌", 120, 2]]}, {"nt": 490, "limit": 2, "rewards": [[15, "耀星", 980, 4], [23, "輪盤抽獎券", 18, 4], [107, "結緣繩", 12, 4]]}, {"nt": 690, "limit": 3, "rewards": [[15, "耀星", 1280, 4], [23, "輪盤抽獎券", 25, 4], [118, "星之契", 20, 4]]}, {"nt": 990, "limit": 11, "rewards": [[15, "耀星", 1980, 4], [23, "輪盤抽獎券", 40, 4], [303, "傳說女神牌", 40, 4]]}], "payGift229": [{"lv": 1, "nt": 0, "rewards": [[62217, "風紀委員的袖章", 1, 3]]}, {"lv": 2, "nt": 33, "rewards": [[15, "耀星", 60, 4], [112, "幸運獎券", 1, 4], [115, "命運果實", 2, 3]]}, {"lv": 3, "nt": 0, "rewards": [[64217, "風紀委員的袖章碎片", 30, 3]]}, {"lv": 4, "nt": 70, "rewards": [[15, "耀星", 120, 4], [110, "星之願", 6, 4], [102, "陳舊拳套", 3, 2]]}, {"lv": 5, "nt": 0, "rewards": [[64217, "風紀委員的袖章碎片", 30, 3]]}, {"lv": 6, "nt": 90, "rewards": [[15, "耀星", 180, 4], [302, "史詩女神牌", 60, 3], [103, "砂礦鏟", 5, 2]]}, {"lv": 7, "nt": 0, "rewards": [[64217, "風紀委員的袖章碎片", 30, 3]]}, {"lv": 8, "nt": 170, "rewards": [[15, "耀星", 300, 4], [120, "時間結晶", 1, 4], [107, "結緣繩", 8, 4]]}, {"lv": 9, "nt": 0, "rewards": [[64217, "風紀委員的袖章碎片", 30, 3]]}, {"lv": 10, "nt": 170, "rewards": [[15, "耀星", 300, 4], [118, "星之契", 3, 4], [110, "星之願", 15, 4]]}, {"lv": 11, "nt": 0, "rewards": [[64217, "風紀委員的袖章碎片", 30, 3]]}, {"lv": 12, "nt": 170, "rewards": [[15, "耀星", 300, 4], [422, "月華綿羊", 1, 4], [421, "暖絨綿羊", 2, 3]]}, {"lv": 13, "nt": 0, "rewards": [[64217, "風紀委員的袖章碎片", 30, 3]]}], "payGift2291": [{"lv": 1, "nt": 0, "rewards": [[110, "星之願", 3, 4]]}, {"lv": 2, "nt": 33, "rewards": [[15, "耀星", 60, 4], [1133, "櫻花", 2, 3], [1134, "暖陽", 5, 2]]}, {"lv": 3, "nt": 0, "rewards": [[39899, "初春趴趴玩偶", 1, 4]]}, {"lv": 4, "nt": 70, "rewards": [[15, "耀星", 120, 4], [107, "結緣繩", 4, 4], [101, "金礦鎬", 5, 2]]}, {"lv": 5, "nt": 0, "rewards": [[118, "星之契", 3, 4]]}, {"lv": 6, "nt": 90, "rewards": [[15, "耀星", 180, 4], [110, "星之願", 8, 4], [118, "星之契", 3, 4]]}, {"lv": 7, "nt": 0, "rewards": [[39896, "美琴趴趴玩偶", 1, 4]]}, {"lv": 8, "nt": 170, "rewards": [[15, "耀星", 300, 4], [53002, "隨機傳說禮物", 2, 4], [53001, "隨機史詩禮物", 5, 3]]}, {"lv": 9, "nt": 0, "rewards": [[118, "星之契", 3, 4]]}, {"lv": 10, "nt": 170, "rewards": [[15, "耀星", 300, 4], [120, "時間結晶", 1, 4], [107, "結緣繩", 8, 4]]}, {"lv": 11, "nt": 0, "rewards": [[39898, "淚子趴趴玩偶", 1, 4]]}, {"lv": 12, "nt": 330, "rewards": [[15, "耀星", 680, 4], [110, "星之願", 30, 4], [102, "陳舊拳套", 6, 2]]}, {"lv": 13, "nt": 0, "rewards": [[6542, "隨機傳說古遺物箱", 1, 4]]}, {"lv": 14, "nt": 330, "rewards": [[15, "耀星", 680, 4], [303, "傳說女神牌", 40, 4], [301, "稀有女神牌", 200, 2]]}, {"lv": 15, "nt": 0, "rewards": [[39900, "操祈趴趴玩偶", 1, 4]]}, {"lv": 16, "nt": 490, "rewards": [[15, "耀星", 980, 4], [110, "星之願", 30, 4], [118, "星之契", 6, 4]]}, {"lv": 17, "nt": 0, "rewards": [[4, "技能碎片兌換券", 1, 4]]}, {"lv": 18, "nt": 990, "rewards": [[15, "耀星", 1980, 4], [107, "結緣繩", 30, 4], [6950, "自選普通幻獸材料箱", 6, 2]]}, {"lv": 19, "nt": 0, "rewards": [[25, "結緣水晶", 3, 4]]}, {"lv": 20, "nt": 1700, "rewards": [[15, "耀星", 3280, 4], [304, "奇蹟女神牌", 60, 5], [301, "稀有女神牌", 80, 2]]}, {"lv": 21, "nt": 0, "rewards": [[6869, "自選奇蹟古遺物箱", 1, 5]]}]};
 var ITEMS={"67": ["怪奇蠟燭", 2, "", ""],"106": ["結緣之契", 4, "", ""],"411": ["希望之蕾", 3, "", ""],"1493": ["佩蘿的手帳", 4, "", ""],"1499": ["落櫻・花山鈴的手帳", 4, "", ""],"1531": ["凝神精油", 3, "", ""],"1541": ["亮銅羊毛", 3, "", ""],"1622": ["繃繃南瓜", 4, "", ""],"3044": ["搗蛋糖果", 3, "", ""],"3045": ["隨機怪奇炮彈", 4, "", ""],"3046": ["飲品券", 3, "", ""],"42": ["冒險獎券", 3, "", ""],"35746": ["月影狼嚎", 3, "", ""],"35747": ["月影狼嚎", 3, "", ""],"35748": ["夜巡狼耳", 3, "", ""],"35749": ["灰狼假面", 3, "", ""],"35750": ["暮野狼首", 3, "", ""],"35753": ["貓耳髮箍", 3, "", ""],"35754": ["落櫻物語", 3, "", ""],"35755": ["你好2027", 3, "", ""],"36048": ["怪奇巡遊", 4, "", ""],"36148": ["怪奇巡遊", 4, "", ""],"36049": ["甜夢侍者", 4, "", ""],"36149": ["甜夢侍者", 4, "", ""],"3714": ["大力招財貓・心動", 3, "", ""],"61419": ["搗蛋籃子", 5, "", ""],"61120": ["紫櫻花飾", 5, "", ""],"61819": ["杯中櫻", 4, "", ""],"1122": ["精緻睡枕", 3, "", ""],"1131": ["緋色薔薇", 4, "", ""],"1132": ["曼陀羅", 3, "", ""],"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻著杖與劍的圖案。", "可用於裝備強化、晉級或在商店購買道具。"], "2": ["晨星", 3, "閃爍著微光的魔力之星，承載著凡人的希冀和嚮往。", "商店內購買特定道具的貨幣，可使用耀星等比例兌換。"], "4": ["技能碎片兌換券", 4, "能夠實現心願的神奇卡券。", "可用於在神像處兌換技能碎片。"], "15": ["耀星", 4, "閃耀著絢麗色彩的魔力之星，寄託著神明的祝福。", "可用於兌換晨星或購買部分道具。"], "23": ["輪盤抽獎券", 4, "使用後可參與輪盤抽獎，有機會獲得稀有道具、限定夥伴或珍貴資源。試試手氣吧，冒險者！", "可用於活動輪盤獎池內抽獎。"], "25": ["結緣水晶", 4, "被命運之樹的枝葉包裹的瑰麗水晶，凝結著冒險者和幻獸的夢幻羈絆。", "可在命運之樹的結緣商店處兌換獎勵。"], "100": ["鐵礦錘", 2, "一把平凡普通的鐵錘，品質非常糟糕，使用一次後就可能報廢了。", "可用於開採素材祕境·鐵石礦洞中的鐵礦。"], "101": ["金礦鎬", 2, "一把平凡普通的礦鎬，品質非常糟糕，使用一次後就可能報廢了。", "可用於開採素材祕境·黃金礦洞中的金礦。"], "102": ["陳舊拳套", 2, "一雙平凡普通的拳套，品質非常糟糕，使用一次後就可能報廢了。", "可用於擊破素材祕境·怪物洞窟中的魔物。"], "103": ["砂礦鏟", 2, "一把平凡普通的鏟子，品質非常糟糕，使用一次後就可能報廢了。", "可用於開採素材祕境·砂石礦洞中的砂礦。"], "107": ["結緣繩", 4, "在命運之樹上掛上結緣繩，能夠與幻獸締結並肩作戰之緣。", "可用於命運之樹結緣，召喚幻獸。"], "110": ["星之願", 4, "傳說女神在創世之初，將蘊含著無限可能的星星灑落寰宇。若是能找到這樣的流星之石……在宛若流星劃過天空的一瞬，冒險者將被賜予守護世界的力量。", "可用於神像祈願，獲得技能。"], "112": ["幸運獎券", 4, "特殊材質的幸運卡片，古老的轉盤將該卡片吸收後，可隨機轉換為收錄在盤面上的一種獎勵並贈與冒險者。", "可用於轉動在地圖內的命運大轉盤的神奇獎券。"], "115": ["命運果實", 3, "產自命運之樹的果實，會化為光芒指引冒險者的前路，促成命運的相會。", "在大地圖中探尋並獲得的神祕獎勵。\n探尋命運出產的資源如未及時收取，將於一段時間後自動消失。"], "117": ["委託卷軸", 3, "勤勞且強大的冒險者是很搶手的！該去額外完成誰的委託呢？", "每日提交次數耗盡後，可提供額外的提交次數。"], "118": ["星之契", 4, "被女神賜福，象徵著命運之契約的流星，其光芒將會指引冒險者開拓前行，突破阻礙，獲得超越宿命的希望。", "可用於神像祈願，獲得目前職業的技能。"], "120": ["時間結晶", 4, "一個古老的多面體結晶，擁有獲得額外時間的神祕力量。", "使用後將以家園小推車和木床等級為基礎，提供2小時產量的所有資源。"], "301": ["稀有女神牌", 2, "用於在時光扭蛋機中抽獎，集齊10張可進行1次稀有品質的扭蛋。", ""], "302": ["史詩女神牌", 3, "用於在時光扭蛋機中抽獎，集齊10張可進行1次史詩品質的扭蛋。", ""], "303": ["傳說女神牌", 4, "用於在時光扭蛋機中抽獎，集齊10張可進行1次傳說品質的扭蛋。", ""], "304": ["奇蹟女神牌", 5, "用於在時光扭蛋機中抽獎，集齊10張可進行1次奇蹟品質的扭蛋。", ""], "325": ["黃金甲蟲", 3, "黃金甲蟲代表著幸運與女神的眷顧，同時也是女神使者最喜歡的貢品。只要將其奉上，聰明的大耳狐便會幫你破解謎題。", "使用後可跳過解謎過程。"], "410": ["堅韌之芽", 2, "一株看似平凡的花苗，葉片厚實，莖稈堅韌，即使在貧瘠的土地上也能頑強生長。", "在公會花園內種植後可以出產精油，用於幻獸天賦強化。"], "420": ["磐石綿羊", 2, "一隻羊毛如鐵灰色岩石般的綿羊，體型敦實，步履穩健。羊毛堅韌耐磨，即使在惡劣的環境中也能保持溫暖。", "在公會羊圈內放養後可以出產羊毛，用於幻獸天賦強化。"], "421": ["暖絨綿羊", 3, "一隻羊毛泛著溫暖銅色的綿羊，羊毛柔軟舒適，性情溫順，彷彿能撫慰人心。", "在公會羊圈內放養後可以出產羊毛，用於幻獸天賦強化。"], "422": ["月華綿羊", 4, "一隻羊毛如月光般柔順的綿羊，羊毛細膩光滑，行動優雅，彷彿能融入夜色之中。", "在公會羊圈內放養後可以出產羊毛，用於幻獸天賦強化。"], "430": ["堅毅羽雞", 2, "一隻羽毛如鐵鏽般色澤的雞，體型健壯，步履堅定，即使在野外也能頑強存活。", "在公會雞舍內飼養後可以出產雞蛋，用於幻獸天賦強化。"], "431": ["曦壤羽雞", 3, "一隻羽毛泛著古銅光澤的雞，精力充沛，啼聲清脆，彷彿能喚醒沉睡的黎明。", "在公會雞舍內飼養後可以出產雞蛋，用於幻獸天賦強化。"], "1104": ["《叢林童話》", 2, "豺狼人提醒您，千萬不要獨自外出尋找叢林公主……適合送給熱愛閱讀的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1105": ["《不再為羅拉煩惱》", 2, "賺羅拉太難啦，本書致力於教你花掉手中的羅拉！適合送給熱愛閱讀的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1112": ["金元寶", 3, "貴金屬打造的高價值資源，適合送給注重禮品價值的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1113": ["晶瑩玉佩", 3, "溫潤而有光澤的玉石，適合送給注重禮品價值的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1115": ["金葉子", 2, "一小片純金製成的樹葉，適合送給注重禮品價值的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1123": ["羽毛筆", 3, "精美的羽毛筆，能夠書寫出優美的文字，適合送給注重禮品實用性的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1133": ["櫻花", 3, "淒美的櫻花花束，適合送給喜歡鮮花的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1134": ["暖陽", 2, "燦爛的暖陽，適合送給喜歡鮮花的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1135": ["鳶尾", 2, "淡雅的鳶尾花束，適合送給喜歡鮮花的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1530": ["清新精油", 2, "一瓶散發著淡淡清香的植物精油，由堅韌之芽提煉而成。", "用於解鎖輔助型幻獸的能力。"], "1540": ["魔力羊毛", 2, "一捆散發著微弱魔法能量的羊毛，雖然品質普通，但蘊含著些許魔力。", "用於解鎖輸出型幻獸的能力。"], "1550": ["土雞蛋", 2, "一顆樸實無華的土雞蛋，蛋殼上沾著些許泥土，散發著淡淡的田園氣息。", "用於解鎖守護型幻獸的能力。"], "1551": ["亮銅蛋", 3, "一顆蛋殼泛著古銅色光澤的雞蛋，在陽光下熠熠生輝。", "用於解鎖守護型幻獸的能力。"], "1850": ["御坂美琴的手帳", 4, "記錄了御坂美琴記憶的手帳。使用後可把御坂美琴加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「御坂美琴」。"], "1851": ["白井黑子的手帳", 4, "記錄了白井黑子記憶的手帳。使用後可把白井黑子加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「白井黑子」。"], "1852": ["食蜂操祈的手帳", 4, "記錄了食蜂操祈記憶的手帳。使用後可把食蜂操祈加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「食蜂操祈」"], "3049": ["遊戲廳代幣", 3, "學園都市遊戲廳的代幣，那清脆的代幣碰撞聲總讓人期待著下一局遊戲會有好運降臨。", "可用於在限時活動商店中兌換道具。\n活動結束後將自動回收該道具，請記得及時使用。"], "3724": ["御坂美琴_太好了", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「御坂美琴_太好了」。"], "3729": ["白井黑子_尷尬", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「白井黑子_尷尬」。"], "3733": ["食蜂操祈_再見", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「食蜂操祈_再見」。"], "3737": ["御坂妹妹_無言", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「御坂妹妹_無言」。"], "3722": ["御坂美琴_嗶哩嗶哩", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「御坂美琴_嗶哩嗶哩」。"], "3723": ["御坂美琴_打招呼", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「御坂美琴_打招呼」。"], "3725": ["御坂美琴_害羞", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「御坂美琴_害羞」。"], "3726": ["白井黑子_暈眩", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「白井黑子_暈眩」。"], "3727": ["白井黑子_糟了", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「白井黑子_糟了」。"], "3728": ["白井黑子_興奮", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「白井黑子_興奮」。"], "3730": ["食蜂操祈_Wink", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「食蜂操祈_Wink」。"], "3731": ["食蜂操祈_嘻嘻", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「食蜂操祈_嘻嘻」。"], "3732": ["食蜂操祈_好累", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「食蜂操祈_好累」。"], "3734": ["佐天淚子_裝酷", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「佐天淚子_裝酷」。"], "3735": ["初春飾利_哭哭", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「初春飾利_哭哭」。"], "3736": ["御坂妹妹_偷窺", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「御坂妹妹_偷窺」。"], "3738": ["隨機貼圖", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "可獲得隨機一個未獲得的史詩聯動貼圖。"], "3739": ["隨機貼圖", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "可獲得隨機一個未獲得的傳說聯動貼圖。"], "6542": ["隨機傳說古遺物箱", 4, "打開後，獲得隨機1個已開放扭蛋系列傳說古遺物。", ""], "6869": ["自選奇蹟古遺物箱", 5, "打開後可自選獲得1件已開啟扭蛋系列中的奇蹟古遺物。", ""], "6950": ["自選普通幻獸材料箱", 2, "打開後可自選獲得任意1種普通幻獸材料。", ""], "39888": ["呱太（身體）", 4, "這可是高雅的品味，才不准你說幼稚呢！", "服飾幻裝，可在角色幻裝介面進行穿戴，替換服飾形象。"], "39889": ["充滿骨氣的No.7", 4, "為什麼這件外套不會滑下來？這還用問嗎？當然是靠骨氣啦！", "服飾幻裝，可在角色幻裝介面進行穿戴，替換服飾形象。"], "39890": ["常盤台制服", 4, "連放假也規定必須穿著呢。", "服飾幻裝，可在角色幻裝介面進行穿戴，替換服飾形象。"], "39891": ["呱太（頭）", 4, "圓滾滾的呱太頭套，它帶來的療癒感遠勝於其防禦力呢。", "髮型幻裝，可在角色幻裝介面進行穿戴，替換髮型外觀。"], "39892": ["原石", 4, "無論面對什麼樣的敵人，都要拿出骨氣！", "髮型幻裝，可在角色幻裝介面進行穿戴，替換髮型外觀。"], "39893": ["超電磁砲", 4, "只要一枚硬幣，就能貫穿黑暗。", "髮型幻裝，可在角色幻裝介面進行穿戴，替換髮型外觀。"], "39894": ["風紀委員", 3, "對於那些擾亂風紀之人，定當予以相應的懲處。", "髮型幻裝，可在角色幻裝介面進行穿戴，替換髮型外觀。"], "39895": ["女王", 3, "女王的優雅，根本不需要特地證明☆", "髮型幻裝，可在角色幻裝介面進行穿戴，替換髮型外觀。"], "39896": ["美琴趴趴玩偶", 4, "這種時候就交給我吧！", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "39897": ["黑子趴趴玩偶", 3, "我是風紀委員！正在執行公務，還請配合！", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "39898": ["淚子趴趴玩偶", 4, "聽我說！聽說這附近有個不得了的都市傳說哦！", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "39899": ["初春趴趴玩偶", 4, "情報整理完畢！隨時可以開始行動", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "39900": ["操祈趴趴玩偶", 4, "你心裡在想什麼，我都一清二楚喔☆", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "39901": ["御坂妹妹的護目鏡", 3, "情報同步完畢。即刻開始作戰，御坂報告道。", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "39902": ["呱太氣球", 3, "沒人能拒絕一個跟在身後的呱太，尤其是某位No.3。", "背飾幻裝，可在角色幻裝介面進行穿戴。"], "41301": ["精鍛石", 2, "高階裝備分解後得到的稀有金屬礦石，金屬紅的色澤中閃爍著一抹金光。", "可用於進行裝備強化。"], "53000": ["隨機稀有禮物", 2, "打開後可獲得1個隨機種類的稀有品質禮物道具。", ""], "53001": ["隨機史詩禮物", 3, "打開後可獲得1個隨機種類的史詩品質禮物道具。", ""], "53002": ["隨機傳說禮物", 4, "打開後可獲得1個隨機種類的傳說品質禮物道具。", ""], "61026": ["遙控器", 5, "", ""], "61027": ["呱太鑰匙圈", 5, "", ""], "62217": ["風紀委員的袖章", 3, "", ""], "64217": ["風紀委員的袖章碎片", 3, "", ""], "1552": ["輝銀蛋", 4, "一顆蛋殼如月光般皎潔的雞蛋，散發著柔和的光芒。", "用於解鎖守護型幻獸的能力。"], "1103": ["《坎斯汀大主廚》", 3, "帶你領略屬於這個世界的美味，適合送給熱愛閱讀的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1102": ["《熱血英雄》", 3, "英雄的旅途，令人熱血沸騰！坎斯汀經典暢銷書，適合送給熱愛閱讀的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1114": ["銀製杯盞", 2, "銀製的杯盞，看起來能賣個好價錢，適合送給注重禮品價值的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1484": ["後藤一里的手帳", 4, "記錄了後藤一里記憶的手帳。使用後可把後藤一里加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「後藤一里」。"], "1485": ["伊地知虹夏的手帳", 4, "記錄了伊地知虹夏記憶的手帳。使用後可把伊地知虹夏加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「伊地知虹夏」。"], "1486": ["山田涼的手帳", 4, "記錄了山田涼記憶的手帳。使用後可把山田涼加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「山田涼」。"], "1487": ["喜多郁代的手帳", 4, "記錄了喜多郁代記憶的手帳。使用後可把喜多郁代加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「喜多郁代」。"], "3036": ["搖滾幣", 3, "演出現場發放的紀念幣，存夠了就去換點好東西吧！", "可用於在限時活動商店中兌換道具。\n活動結束後將自動回收該道具，請記得及時使用。"], "24": ["盲盒幣", 4, "在打開盒子前，盲盒中包含了整個世界的所有可能性。", "可用於盲盒機抽取盲盒。"], "1110": ["閃耀鑽石", 4, "閃閃發光的鑽石，價值十分昂貴。適合送給注重禮品價值的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1124": ["茶杯", 2, "普通實用的茶杯，適合送給注重禮品實用性的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1125": ["毛巾", 2, "疊好的新毛巾，簡單實用，適合送給注重禮品實用性的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1130": ["紫羅蘭", 4, "優雅的紫羅蘭花束，適合送給喜歡鮮花的夥伴。", "用於贈予夥伴的禮物，贈送後可增加好感。"], "3660": ["後藤一里_我不行了！", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「後藤一里_我不行了！」。"], "3661": ["後藤一里_高興", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「後藤一里_高興」。"], "3662": ["後藤一里_給我按讚！", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「後藤一里_給我按讚！」。"], "3663": ["後藤一里_怎麼這樣", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「後藤一里_怎麼這樣」。"], "3664": ["伊地知虹夏_啊！！！", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「伊地知虹夏_啊！！！」。"], "3665": ["伊地知虹夏_咦？！", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「伊地知虹夏_咦？！」。"], "3666": ["伊地知虹夏_偷瞄…", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「伊地知虹夏_偷瞄…」。"], "3667": ["伊地知虹夏_火大", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「伊地知虹夏_火大」。"], "3668": ["山田涼_狼吞虎嚥", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「山田涼_狼吞虎嚥」。"], "3669": ["山田涼_吃草", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「山田涼_吃草」。"], "3670": ["山田涼_祈禱", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「山田涼_祈禱」。"], "3671": ["山田涼_零用錢", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「山田涼_零用錢」。"], "3672": ["喜多郁代_誒嘿～", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「喜多郁代_誒嘿～」。"], "3673": ["喜多郁代_不好！", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「喜多郁代_不好！」。"], "3674": ["喜多郁代_等一下！", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「喜多郁代_等一下！」。"], "3675": ["喜多郁代_期待！", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「喜多郁代_期待！」。"], "39800": ["給我按讚（身體）", 4, "只要一腳，就能踢倒一座大樓！", "服飾幻裝，可在角色幻裝介面進行穿戴，替換服飾形象。"], "39801": ["粉色運動服", 4, "百搭運動服，寬鬆耐用。", "服飾幻裝，可在角色幻裝介面進行穿戴，替換服飾形象。"], "39802": ["團結BandT恤", 3, "樂團制服，既是標誌，也是回憶。", "服飾幻裝，可在角色幻裝介面進行穿戴，替換服飾形象。"], "39803": ["後藤一里的運動服", 4, "百搭運動服，寬鬆耐用。", "服飾幻裝，可在角色幻裝介面進行穿戴，替換服飾形象。"], "39804": ["團結BandT恤", 3, "樂團制服，既是標誌，也是回憶。", "服飾幻裝，可在角色幻裝介面進行穿戴，替換服飾形象。"], "39805": ["夢想紙板劍", 3, "看起來很有氣勢，拿起來卻意外地輕。就算不擅長戰鬥，也能擺出主角的架勢。", "主武器·劍幻裝，可在角色幻裝介面進行穿戴，替換主武器外觀。"], "39806": ["夢想紙板杖", 3, "用演出後台剩下的紙板做成。造型怎麼樣先不說，貼紙可是認真挑過的。", "主武器·杖幻裝，可在角色幻裝介面進行穿戴，替換主武器外觀。"], "39807": ["給我按讚（頭）", 4, "嗷呜～快給我按讚啦！", "髮型幻裝，可在角色幻裝介面進行穿戴，替換髮型外觀。"], "39808": ["蘑菇頭", 4, "說到玩樂團的人就會想到蘑菇頭。", "髮型幻裝，可在角色幻裝介面進行穿戴，替換髮型外觀。"], "39809": ["吉他英雄", 4, "防禦提升。", "鼓點演奏"], "39810": ["野槌蛇波奇", 3, "我只是一隻野槌蛇，請不要在意我……", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "39811": ["一里趴趴玩偶", 4, "無論面對再熱情的應援，都能牢牢趴在頭上。", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "39812": ["虹夏趴趴玩偶", 4, "無論面對再熱情的應援，都能牢牢趴在頭上。", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "39813": ["涼趴趴玩偶", 4, "無論面對再熱情的應援，都能牢牢趴在頭上。", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "39814": ["郁代趴趴玩偶", 4, "無論面對再熱情的應援，都能牢牢趴在頭上。", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "3676": ["隨機貼圖", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "可獲得隨機一個未獲得的史詩聯動貼圖。"], "3677": ["隨機貼圖", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "可獲得隨機一個未獲得的傳說聯動貼圖。"], "35988": ["（繁中名查不到）", 4, "台服與 sea 繁中語言表查不到此道具的繁中名；item 表簡中名為「琴包」，不猜測譯名。", "幻裝禮包「吉他英雄」內容之一，男女皆可。"], "4267": ["某座公園的自動販賣機", 4, "如果發現出故障了，可以從45度角踢一腳試試。", "家園家具·行動雜貨車幻彩，可在家園裝潢介面進行更換，替換行動雜貨車外觀。"], "4257": ["月夜酣眠", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4258": ["秘藥奇想", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4259": ["暮夜之宴", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4260": ["巫師魔爐", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4261": ["怪奇寶匣", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4262": ["月影遠望", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4263": ["詭樹怪談", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4264": ["搗蛋驚喜", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4265": ["南瓜小鋪", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4266": ["落櫻小車", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4502": ["夜幕之途", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4604": ["暮夜古堡", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4705": ["暮夜內飾", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4805": ["月下詭影", 4, "", "家園家具／裝潢造型，點圖可看預覽。"], "4902": ["怪奇永夜", 4, "", "家園家具／裝潢造型，點圖可看預覽。"]};
+Object.assign(ITEMS,{"36848": ["燭影絨髮", 4, "髮梢染上南瓜燈的暖色，在夜風中輕輕搖曳。", "髮型幻裝（男性），可在角色幻裝介面進行穿戴，替換髮型外觀。"], "36948": ["燭影絨髮", 4, "髮梢染上南瓜燈的暖色，在夜風中輕輕搖曳。", "髮型幻裝（女性），可在角色幻裝介面進行穿戴，替換髮型外觀。"], "36248": ["詭宅夜語", 4, "", "主武器・劍幻裝，可在角色幻裝介面進行穿戴，替換主武器外觀。"], "36348": ["星燭魔杖", 4, "", "主武器・杖幻裝，可在角色幻裝介面進行穿戴，替換主武器外觀。"], "36448": ["幽堡鐘鳴", 4, "", "副武器・盾牌幻裝，可在角色幻裝介面進行穿戴，替換副武器外觀。"], "36548": ["怪誕狂歡", 4, "", "副武器・拳套幻裝，可在角色幻裝介面進行穿戴，替換副武器外觀。"], "36648": ["糖果滿載", 4, "", "副武器・法書幻裝，可在角色幻裝介面進行穿戴，替換副武器外觀。"], "36748": ["蝠翼鬼燈", 4, "", "副武器・法球幻裝，可在角色幻裝介面進行穿戴，替換副武器外觀。"], "36849": ["藍莓糖霜", 4, "", "髮型幻裝（男性），可在角色幻裝介面進行穿戴，替換髮型外觀。"], "36949": ["藍莓糖霜", 4, "", "髮型幻裝（女性），可在角色幻裝介面進行穿戴，替換髮型外觀。"], "37049": ["元氣訊號", 4, "偵測到客人的心動訊號！甜度拉滿，萌力出擊！", "頭飾幻裝（男性），可在角色幻裝介面進行穿戴。"], "37149": ["元氣訊號", 4, "偵測到客人的心動訊號！甜度拉滿，萌力出擊！", "頭飾幻裝（女性），可在角色幻裝介面進行穿戴。"], "36249": ["奶油抹刀", 4, "", "主武器・劍幻裝，可在角色幻裝介面進行穿戴，替換主武器外觀。"], "36349": ["甜點時刻", 4, "", "主武器・杖幻裝，可在角色幻裝介面進行穿戴，替換主武器外觀。"], "36449": ["今日招牌", 4, "", "副武器・盾牌幻裝，可在角色幻裝介面進行穿戴，替換副武器外觀。"], "36549": ["萌萌粉拳", 4, "", "副武器・拳套幻裝，可在角色幻裝介面進行穿戴，替換副武器外觀。"], "36649": ["點單記板", 4, "", "副武器・法書幻裝，可在角色幻裝介面進行穿戴，替換副武器外觀。"], "36749": ["莓果蛋糕", 4, "", "副武器・法球幻裝，可在角色幻裝介面進行穿戴，替換副武器外觀。"], "61224": ["落櫻咖啡機", 5, "", "奇蹟古遺物"], "62017": ["《杖劍傳說》", 3, "", "史詩古遺物"], "61519": ["莓莓玩偶", 4, "", "傳說古遺物"], "39062": ["狩獵童謠", 3, "", "主武器・劍幻裝，佩蘿好感 100 級檔案獎勵。"], "39162": ["紫櫻慕斯", 3, "", "副武器幻裝，落櫻・花山鈴好感 80 級檔案獎勵。"], "39063": ["半甜落櫻", 3, "", "主武器・劍幻裝，落櫻・花山鈴好感 100 級檔案獎勵。"], "3744": ["大力招財貓", 3, "", "存錢罐升級 1 階表情卡組。"], "3745": ["大力招財貓", 3, "", "存錢罐升級 2 階表情卡組。"], "3746": ["大力招財貓", 3, "", "存錢罐升級 3 階表情卡組。"], "311": ["女神元素牌", 3, "", ""], "6951": ["自選中級幻獸材料箱", 3, "打開後可自選獲得任意1種中級幻獸材料。", ""], "722": ["隨機傳說古遺物碎片", 4, "", ""], "723": ["隨機奇蹟古遺物碎片", 5, "", ""], "742": ["隨機傳說技能碎片", 4, "", ""], "57": ["體力", 3, "", ""], "1100": ["《女神祕聞錄》", 3, "", "用於贈予夥伴的禮物，贈送後可增加好感。"], "1101": ["《尋仙記》", 3, "", "用於贈予夥伴的禮物，贈送後可增加好感。"], "304": ["奇蹟女神牌", 5, "用於在時光扭蛋機中抽獎，集齊10張可進行1次奇蹟品質的扭蛋。", ""], "42": ["冒險獎券", 3, "", "可用於冒險奇遇挖寶獎池抽獎。"], "322": ["魔能鑽頭", 4, "", ""], "1722": ["繃繃南瓜碎片", 4, "", "可用於合成／進階幻獸繃繃南瓜。"], "53100": ["隨機史詩幻獸", 3, "", ""], "53200": ["隨機史詩幻獸拼圖", 3, "", ""], "53323": ["隨機稀有材料", 2, "", ""], "53324": ["隨機史詩材料", 3, "", ""], "3034": ["魔力結晶", 3, "魔力凝聚成的凝膠狀物質。", "可用於在限時活動商店中兌換道具。活動結束後將自動回收。"], "4243": ["史萊姆雕像", 4, "坦派斯特之主君臨於此，為勇士賜福。", "家園家具·神像幻彩，可在家園裝潢介面進行更換，替換神像外觀。"], "3640": ["隨機貼圖", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "可獲得隨機一個未獲得的史詩聯動貼圖。"], "3641": ["隨機貼圖", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "可獲得隨機一個未獲得的傳說聯動貼圖。"], "35968": ["國王的禮服", 3, "", "服飾幻裝，可在角色幻裝介面進行穿戴。"], "35986": ["吾王在上", 3, "", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "35987": ["抗魔面具", 3, "", "臉飾幻裝，可在角色幻裝介面進行穿戴。"], "35981": ["國王的髮型", 3, "", "髮型幻裝，可在角色幻裝介面進行穿戴。"], "35973": ["利姆路的劍", 3, "", "主武器・劍幻裝，可在角色幻裝介面進行穿戴。"], "35975": ["水渦槍", 3, "", "主武器・杖幻裝，可在角色幻裝介面進行穿戴。"], "35982": ["利姆路的髮型", 4, "", "髮型幻裝，可在角色幻裝介面進行穿戴。"], "35969": ["魔王", 4, "", "服飾幻裝，可在角色幻裝介面進行穿戴。"], "35984": ["蜜莉姆的髮型", 4, "", "髮型幻裝，可在角色幻裝介面進行穿戴。"], "35971": ["破壞的暴君", 4, "", "服飾幻裝，可在角色幻裝介面進行穿戴。"], "35974": ["魔劍·天魔", 4, "", "主武器・劍幻裝，可在角色幻裝介面進行穿戴。"], "35978": ["龍爪拳套", 4, "", "副武器・拳套幻裝，可在角色幻裝介面進行穿戴。"], "35977": ["龍紋盾", 4, "", "副武器・盾牌幻裝，可在角色幻裝介面進行穿戴。"], "35976": ["巫女之杖", 4, "", "主武器・杖幻裝，可在角色幻裝介面進行穿戴。"], "35979": ["紅葉的鐵扇", 4, "", "副武器・法書幻裝，可在角色幻裝介面進行穿戴。"], "35980": ["獻納靈燈", 4, "", "副武器・法球幻裝，可在角色幻裝介面進行穿戴。"], "35972": ["鬼公主", 4, "", "服飾幻裝，可在角色幻裝介面進行穿戴。"], "35985": ["朱菜的髮型", 4, "", "髮型幻裝，可在角色幻裝介面進行穿戴。"], "35970": ["大將軍", 4, "", "服飾幻裝，可在角色幻裝介面進行穿戴。"], "35983": ["紅丸的髮型", 4, "", "髮型幻裝，可在角色幻裝介面進行穿戴。"], "3624": ["利姆路_嘻嘻", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「利姆路_嘻嘻」。"], "3625": ["利姆路_驕傲", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「利姆路_驕傲」。"], "3626": ["利姆路_呆滯", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「利姆路_呆滯」。"], "3627": ["史萊姆_拜託了", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「史萊姆_拜託了」。"], "3628": ["史萊姆_疑惑", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「史萊姆_疑惑」。"], "3629": ["史萊姆_思考", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「史萊姆_思考」。"], "3630": ["蜜莉姆_賣萌", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「蜜莉姆_賣萌」。"], "3631": ["蜜莉姆_威壓", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「蜜莉姆_威壓」。"], "3632": ["蜜莉姆_怎麼這樣", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「蜜莉姆_怎麼這樣」。"], "3633": ["朱菜_開心", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「朱菜_開心」。"], "3634": ["朱菜_害羞", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「朱菜_害羞」。"], "3635": ["朱菜_黑化", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「朱菜_黑化」。"], "3636": ["紅丸_噴水", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「紅丸_噴水」。"], "3637": ["紅丸_暴怒", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「紅丸_暴怒」。"], "3638": ["紅丸_震驚", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「紅丸_震驚」。"], "3639": ["聯動限定_好朋友", 4, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「聯動限定_好朋友」。"], "1475": ["利姆路的手帳", 4, "記錄了利姆路記憶的手帳。使用後可把利姆路加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「利姆路」。"], "1476": ["蜜莉姆的手帳", 4, "記錄了蜜莉姆記憶的手帳。使用後可把蜜莉姆加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「蜜莉姆」。"], "1477": ["朱菜的手帳", 4, "記錄了朱菜記憶的手帳。使用後可把朱菜加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「朱菜」。"], "1478": ["紅丸的手帳", 4, "記錄了紅丸記憶的手帳。使用後可把紅丸加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖聯動夥伴「紅丸」。"], "1493": ["佩蘿的手帳", 4, "記錄了佩蘿冒險經歷的手帳。使用後可把佩蘿加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖特殊夥伴「佩蘿」。"], "1499": ["落櫻・花山鈴的手帳", 4, "記錄了落櫻・花山鈴冒險經歷的手帳。使用後可把落櫻・花山鈴加入通訊錄，開啟更多互動與劇情。", "用於在夥伴系統內解鎖特殊夥伴「落櫻・花山鈴」。"], "1622": ["繃繃南瓜", 4, "輸出型幻獸，可同時提供輸出與治療效果。", "幻獸本體，簽到第 14 天與結緣抽取得。"], "61419": ["搗蛋籃子", 5, "", "奇蹟古遺物，佩蘿專屬。"], "61120": ["紫櫻花飾", 5, "", "奇蹟古遺物，落櫻・花山鈴專屬。"], "61819": ["杯中櫻", 4, "", "傳說古遺物"], "35746": ["月影狼嚎", 3, "今晚不追人，只追月亮。", "服飾幻裝（男性），可在角色幻裝介面進行穿戴，替換服飾形象。"], "35747": ["月影狼嚎", 3, "今晚不追人，只追月亮。", "服飾幻裝（女性），可在角色幻裝介面進行穿戴，替換服飾形象。"], "35748": ["夜巡狼耳", 3, "是誰在背後偷偷拆糖果包裝！", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "35749": ["灰狼假面", 3, "尖牙已經準備好了，狼嚎還得再練兩遍。", "臉飾幻裝，可在角色幻裝介面進行穿戴。"], "35750": ["暮野狼首", 3, "嗷嗚──翻譯一下大概是：糖呢？", "髮型幻裝，可在角色幻裝介面進行穿戴，替換髮型外觀。"], "35753": ["貓耳髮箍", 3, "戴上它，我就是本店最可愛的侍者——不准反駁喵！", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "35754": ["落櫻物語", 3, "落櫻咖啡廳限定特典：櫻花常開，甜夢不打烊。", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "35755": ["你好2027", 3, "新的一年，願好事都能不『7』而遇，煩惱都能後會無『7』。", "頭飾幻裝，可在角色幻裝介面進行穿戴。"], "36048": ["怪奇巡遊", 4, "緞帶繫好，斗篷披穩──反正都遲到了，登場總得漂亮一點吧。", "服飾幻裝（男性），可在角色幻裝介面進行穿戴，替換服飾形象。"], "36148": ["怪奇巡遊", 4, "緞帶繫好，斗篷披穩──反正都遲到了，登場總得漂亮一點吧。", "服飾幻裝（女性），可在角色幻裝介面進行穿戴，替換服飾形象。"], "36049": ["甜夢侍者", 4, "歡迎光臨！今天也要元氣滿滿地享受甜點哦！", "服飾幻裝（男性），可在角色幻裝介面進行穿戴，替換服飾形象。"], "36149": ["甜夢侍者", 4, "歡迎光臨！今天也要元氣滿滿地享受甜點哦！", "服飾幻裝（女性），可在角色幻裝介面進行穿戴，替換服飾形象。"], "3714": ["大力招財貓・心動", 3, "記錄著情感表達的卡片，能在冒險者與其他人的交流中提供便利。", "獲得後可解鎖聊天貼圖「大力招財貓・心動」。"], "4257": ["月夜酣眠", 4, "", "家園家具·床幻彩，點圖可看預覽。"], "4258": ["祕藥奇想", 4, "", "家園家具·工作台幻彩，點圖可看預覽。"], "4259": ["暮夜之宴", 4, "", "家園家具·餐桌幻彩，點圖可看預覽。"], "4260": ["巫師魔爐", 4, "", "家園家具·煉金爐幻彩，點圖可看預覽。"], "4261": ["怪奇寶盒", 4, "", "家園家具·儲物箱幻彩，點圖可看預覽。"], "4262": ["月影遠望", 4, "", "家園家具·望遠鏡幻彩，點圖可看預覽。"], "4263": ["詭樹怪談", 4, "", "家園家具·命運之樹幻彩，點圖可看預覽。"], "4264": ["搗蛋驚喜", 4, "", "家園家具·扭蛋機幻彩，點圖可看預覽。"], "4265": ["南瓜小舖", 4, "", "家園家具·行動雜貨車幻彩，點圖可看預覽。"], "4266": ["落櫻小車", 4, "", "家園家具·小推車幻彩，點圖可看預覽。"], "4502": ["夜幕之途", 4, "", "家園家具·近景，點圖可看預覽。"], "4604": ["暮夜古堡", 4, "", "家園家具·房屋外飾，點圖可看預覽。"], "4705": ["暮夜內飾", 4, "", "家園家具·房屋內飾，點圖可看預覽。"], "4805": ["月下詭影", 4, "", "家園家具·外景裝飾，點圖可看預覽。"], "4902": ["怪奇永夜", 4, "", "家園家具·天氣環境，點圖可看預覽。"]});
+Object.assign(ITEMS,{"1120":["翡翠幻夢",4,"","用於贈予夥伴的禮物，贈送後可增加好感。"],"1111":["金質王冠",4,"","用於贈予夥伴的禮物，贈送後可增加好感。"]});
 (function(){
   function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
   function itemName(id,fallback){var it=ITEMS[id];return it?it[0]:(fallback||'');}
@@ -999,7 +1111,7 @@ var ITEMS={"67": ["怪奇蠟燭", 2, "", ""],"106": ["結緣之契", 4, "", ""],
   function R(id,cnt){var it=ITEMS[id];return [id,it?it[0]:'',cnt||1,it?it[1]:3];}
   function __ensureRender(name){
     var g=window.__assetGroup(name);if(!g)return;
-    if(!__rendered[g]){__rendered[g]=true;({railgun:__renderRailgun,bocchi:__renderBocchi,events:__renderEvents})[g]();}
+    if(!__rendered[g]){__rendered[g]=true;({railgun:__renderRailgun,bocchi:__renderBocchi,events:__renderEvents,slime:__renderSlime})[g]();}
     window.__loadViewAssets(name).then(function(){
       var el=document.getElementById('view-'+name);
       if(el)window.__fillAssets(el);
@@ -1283,97 +1395,144 @@ var ITEMS={"67": ["怪奇蠟燭", 2, "", ""],"106": ["結緣之契", 4, "", ""],
       return '<div class="row">'+(r[2]?slot(R(r[2],r[3]||1),true):'')+'<div class="grow"><div class="t">'+r[0]+'</div>'+(r[1]?'<div class="s">'+r[1]+'</div>':'')+'</div>'+(r[4]?'<span class="v">'+r[4]+'</span>':'')+'</div>';
     }).join('');
   }
+  function packRows(list){
+    return list.map(function(p){
+      return '<div class="row"><div class="grow"><div class="t">'+p[0]+'</div><div class="rewards" style="margin-top:7px">'+slots(p[2].map(function(r){return R(r[0],r[1]);}),true)+'</div>'+(p[3]?'<div class="s">'+p[3]+'</div>':'')+'</div><span class="v">'+p[1]+'</span></div>';
+    }).join('');
+  }
   function setHtml(id,html){var el=document.getElementById(id);if(el)el.innerHTML=html;}
+  function totalRow(t,v){return '<div class="row total"><div class="grow"><div class="t">'+t+'</div></div><span class="v">'+v+'</span></div>';}
   // 萬聖節
   setHtml('halloweenSignRows',evRows([
     ['第 1 天','星之願 ×1',110,1,''],['第 2 天','史詩女神牌 ×10',302,10,''],['第 3 天','輪盤抽獎券 ×5',23,5,''],
     ['第 4 天','亮銅羊毛 ×1',1541,1,''],['第 5 天','《舌尖上的坎斯汀》 ×1',1103,1,''],['第 6 天','晶瑩玉佩 ×1',1113,1,''],
-    ['第 7 天','怪奇永夜（家園環境幻彩）',4902,1,'第 7 天'],['第 8 天','清新精油 ×2',1530,2,''],['第 9 天','羽毛筆 ×1',1123,1,''],
+    ['第 7 天','怪奇永夜（家園天氣環境）',4902,1,'第 7 天'],['第 8 天','清新精油 ×2',1530,2,''],['第 9 天','羽毛筆 ×1',1123,1,''],
     ['第 10 天','史詩女神牌 ×10',302,10,''],['第 11 天','輪盤抽獎券 ×5',23,5,''],['第 12 天','茶杯 ×2',1124,2,''],
     ['第 13 天','暖絨綿羊 ×1',421,1,''],['第 14 天','繃繃南瓜（幻獸）',1622,1,'第 14 天']
-  ]));
+  ])+totalRow('簽到合計','輪盤抽獎券 10 張・史詩女神牌 20'));
   setHtml('halloweenShopRows',evRows([
-    ['輪盤抽獎券 ×1','0 糖・限 2；100 糖・限 8',23,1,''],['結緣之契 ×1','0 糖・限 2；160 糖・限 8',106,1,''],
-    ['月影狼嚎（幻裝）','600 糖・限 1',35746,1,'600 糖'],['月影狼嚎（幻裝）','600 糖・限 1',35747,1,'600 糖'],
-    ['夜巡狼耳','幻裝・600 糖・限 1',35748,1,'600 糖'],['灰狼假面','幻裝・600 糖・限 1',35749,1,'600 糖'],
-    ['暮野狼首','幻裝・600 糖・限 1',35750,1,'600 糖'],
-    ['搗蛋驚喜','家具幻彩・600 糖・限 1',4264,1,'600 糖'],['隨機怪奇炮彈 ×1','200 糖・限 9',3045,1,'200 糖'],
+    ['輪盤抽獎券 ×1','0 糖・限 2；100 糖・限 8',23,1,'共 10 張'],['結緣之契 ×1','0 糖・限 2；160 糖・限 8',106,1,'共 10 個'],
+    ['月影狼嚎（服飾・男性）','600 糖・限 1',35746,1,'600 糖'],['月影狼嚎（服飾・女性）','600 糖・限 1',35747,1,'600 糖'],
+    ['夜巡狼耳（頭飾）','600 糖・限 1',35748,1,'600 糖'],['灰狼假面（臉飾）','600 糖・限 1',35749,1,'600 糖'],
+    ['暮野狼首（髮型）','600 糖・限 1',35750,1,'600 糖'],
+    ['搗蛋驚喜（家具・扭蛋機幻彩）','600 糖・限 1',4264,1,'600 糖'],['隨機怪奇炮彈 ×1','200 糖・限 9',3045,1,'200 糖'],
     ['希望之蕾 ×1','400 糖・限 2',411,1,'400 糖'],['史詩女神牌 ×10','150 糖・限 5',302,10,'150 糖'],
     ['星之願 ×1','100 糖・限 5',110,1,'100 糖'],['凝神精油 ×1','40 糖・限 5',1531,1,'40 糖'],
     ['暖陽 ×1','30 糖・限 5',1134,1,'30 糖'],['土雞蛋 ×1','10 糖・限 5',1550,1,'10 糖'],
     ['清新精油 ×1','10 糖・限 5',1530,1,'10 糖'],['魔力羊毛 ×1','10 糖・限 5',1540,1,'10 糖'],
     ['羅拉 ×1000','20 糖・不限',1,1000,'20 糖']
-  ]));
+  ])+totalRow('限量商品全買','搗蛋糖果 10,030'));
   setHtml('halloweenStoryRows',evRows([1,2,3,4,5].map(function(n){return ['劇情第 '+n+' 關','獎勵搗蛋糖果 ×50',3044,50,'糖果 ×50'];}))
   +evRows([
-    ['消消樂 14 關','每 24 小時解鎖一關・每關輪盤抽獎券 ×1＋搗蛋糖果 ×50',23,1,''],
-    ['消消樂分數獎','6000～50000 分共 13 檔・每檔搗蛋糖果 ×50',3044,50,''],
-    ['捉迷藏／詭變舞會','抓人、躲藏給搗蛋糖果・參與有上限',3044,1,''],
-    ['領域首領','每日挑戰 1 次・每日獎勵搗蛋糖果 ×50・難度獎勵輪盤券與結緣之契',3044,50,''],
-    ['相簿任務','2 組 × 6 任務・每任務輪盤抽獎券 ×1＋搗蛋糖果 ×50・分享晨星 ×100',110,1,'']
-  ]));
+    ['糖果消消夜 14 關','每 24 小時解鎖一關・每關輪盤抽獎券 ×1＋搗蛋糖果 ×50',23,1,'券 14・糖果 700'],
+    ['消消夜分數獎','6,000～50,000 分共 13 檔・每檔搗蛋糖果 ×50',3044,50,'糖果 650'],
+    ['靈幻攝影相簿','2 組 × 6 任務・每任務輪盤抽獎券 ×1＋搗蛋糖果 ×50・每冊首次分享晨星 ×100',23,1,'券 12・糖果 600・晨星 200'],
+    ['搗蛋大作戰（領域首領）','每日參與搗蛋糖果 ×50・難度 0 券 2＋結緣之契 3、難度 1～7 各券 2＋結緣之契 2、難度 8～13 各糖果 50',23,1,'券 16・結緣之契 17'],
+    ['詭變舞會／鬼怪躲貓貓','活動期間給搗蛋糖果（舞會上限 1,000、隨機怪奇炮彈上限 20）',3044,1,'上限見說明']
+  ])+totalRow('劇情合計','搗蛋糖果 250'));
   setHtml('halloweenPassRows',evRows([
-    ['戰令 70 級','進階版 NT$1,580・經驗怪奇蠟燭・每級 100',67,1,'NT$1,580'],
-    ['南瓜小鋪','50 級・普通獎勵',4265,1,'普通'],['詭樹怪談','50 級・進階獎勵（另含傳說女神牌 ×30）',4263,1,'進階'],
-    ['普通獎勵合計（1～50 級）','晨星 120・搗蛋糖果 1950・精鍛石 60・史詩女神牌 30・星之願 2',2,1,''],
-    ['進階獎勵合計（1～50 級）','耀星 680・晨星 2960・傳說女神牌 50・結緣繩 9・星之契 10 等',15,1,''],
-    ['51～70 級','每級普通晨星 ×10・進階晨星 ×30',2,10,''],
-    ['戰令任務','登入、消消樂、捉迷藏、活動挑戰・合計怪奇蠟燭 6000',67,6000,'']
-  ]));
+    ['戰令 70 級','進階版 NT$1,580・經驗怪奇蠟燭・每級 100・70 級需 6,900',67,1,'NT$1,580'],
+    ['南瓜小鋪（家具・行動雜貨車幻彩）','50 級・普通獎勵',4265,1,'普通'],['詭樹怪談（家具・命運之樹幻彩）','50 級・進階獎勵',4263,1,'進階'],
+    ['普通獎勵合計（1～50 級）','晨星 120・搗蛋糖果 1,950・精鍛石 60・史詩女神牌 30・星之願 2・南瓜小鋪',2,1,''],
+    ['進階獎勵合計（1～50 級）','耀星 680・晨星 2,960・傳說女神牌 50・稀有女神牌 120・結緣繩 9・星之契 10・命運果實 20・精鍛石 630・鐵礦錘 18・金礦鎬 18・陳舊拳套 12・砂礦鏟 12・土雞蛋 20・清新精油 20・魔力羊毛 20・堅韌之芽 2・磐石綿羊 2・堅毅羽雞 2・黃金甲蟲 3・幸運獎券 1・委託卷軸 1・時間結晶 1・詭樹怪談',15,1,''],
+    ['51～70 級','每級普通晨星 ×10・進階晨星 ×30',2,10,'普通 200・進階 600'],
+    ['戰令任務','一次性怪奇蠟燭 5,950＋每日登入 50（21 天推算 1,050）',67,6000,'合計 7,000（推算）']
+  ])+totalRow('全 70 級晨星','普通 320・進階 3,560'));
   setHtml('halloweenWheelRows',evRows([
-    ['佩蘿的手帳','輪盤大獎・最多 1 個',1493,1,'保底 60 抽'],['搗蛋籃子','輪盤大獎・最多 4 個',61419,1,'保底 60 抽'],
-    ['隨機怪奇炮彈','每 10 抽保底',3045,1,'保底 10 抽'],
-    ['星之願','一般獎品',110,1,''],['傳說女神牌','一般獎品',303,1,''],['史詩女神牌','一般獎品',302,1,''],
-    ['稀有女神牌','一般獎品',301,1,''],['結緣繩','一般獎品',107,1,''],['隨機傳說禮物','一般獎品',53002,1,''],
-    ['隨機史詩禮物','一般獎品',53001,1,''],['委託卷軸','一般獎品',117,1,''],
-    ['結緣抽','消耗結緣之契・獎池含繃繃南瓜與碎片、隨機幻獸等',1622,1,'']
+    ['佩蘿的手帳','輪盤大獎・最多 1 個・點圖看夥伴',1493,1,'保底 60 抽'],['搗蛋籃子','輪盤大獎・最多 4 個・點圖看古遺物屬性',61419,1,'保底 60 抽'],
+    ['隨機怪奇炮彈','每 10 抽保底・最多 30 個',3045,1,'保底 10 抽'],
+    ['星之願 ×3','一般獎品',110,3,''],['傳說女神牌 ×5','一般獎品',303,5,''],['結緣繩 ×2','一般獎品',107,2,''],
+    ['隨機傳說禮物 ×1','一般獎品',53002,1,''],['委託卷軸 ×1','一般獎品',117,1,''],['史詩女神牌 ×10','一般獎品',302,10,''],
+    ['隨機史詩禮物 ×1','一般獎品',53001,1,''],['稀有女神牌 ×5','一般獎品',301,5,''],['《叢林童話》 ×1','一般獎品',1104,1,''],
+    ['銀質杯盞 ×1','一般獎品',1114,1,''],['茶杯 ×1','一般獎品',1124,1,''],['暖陽 ×1','一般獎品',1134,1,''],
+    ['結緣抽','消耗結緣之契・獎池含繃繃南瓜、隨機史詩幻獸、繃繃南瓜碎片 ×3、隨機史詩幻獸拼圖、隨機材料與結緣水晶',1622,1,'']
   ]));
-  setHtml('halloweenPackFurniture',slots([4705,4261,4262,4258,4259,4260,4257,4604,4502,4805].map(function(id){return R(id,1);})));
-  setHtml('halloweenPackRows',evRows([
-    ['家具鏈式禮包 19 階','奇數階家具／家園幻彩・偶數階付費包 NT$160～2,380',null,1,'19 階'],
-    ['結緣禮包 6 檔','NT$160／790／2,380／4,780／7,880／15,800・含結緣之契與繃繃南瓜碎片',106,1,''],
-    ['輪盤禮包 6 檔（11/01 起）','NT$160～4,780・輪盤抽獎券 2／6／12／18／25／40 張',23,1,''],
-    ['限時禮包 7 天','每日一檔 NT$160～790・每日免費晨星 ×30',2,30,''],
-    ['怪奇巡遊（服飾）','NT$790・限 1',36048,1,'NT$790'],['怪奇巡遊（武器）','NT$480・限 1',36148,1,'NT$480']
+  setHtml('halloweenTicketRows',evRows([
+    ['簽到','第 3、11 天各 5 張',23,5,'10 張'],['商店免費領取','0 糖・限 2',23,1,'2 張'],
+    ['糖果消消夜','14 關各 1 張',23,1,'14 張'],['靈幻攝影相簿','12 任務各 1 張',23,1,'12 張'],
+    ['搗蛋大作戰','難度 0～7 各 2 張',23,2,'16 張'],['商店搗蛋糖果購買','100 糖／張・限 8',23,1,'8 張']
+  ])+totalRow('不花現金合計（免費 54 張）','62 張'));
+  setHtml('halloweenPackFurniture',packRows([
+    ['第 1 階','免費',[[4705,1]]],['第 2 階','NT$160',[[15,60],[112,1],[115,2]]],['第 3 階','免費',[[4261,1]]],
+    ['第 4 階','NT$160',[[15,60],[722,15],[57,25]]],['第 5 階','免費',[[4262,1]]],['第 6 階','NT$320',[[15,120],[722,15],[301,50]]],
+    ['第 7 階','免費',[[4258,1]]],['第 8 階','NT$320',[[15,120],[53002,2],[53000,6]]],['第 9 階','免費',[[4259,1]]],
+    ['第 10 階','NT$480',[[15,180],[742,60],[100,20],[101,20]]],['第 11 階','免費',[[4260,1]]],['第 12 階','NT$790',[[15,300],[120,1],[110,12]]],
+    ['第 13 階','免費',[[4257,1]]],['第 14 階','NT$1,580',[[15,680],[107,12],[115,20]]],['第 15 階','免費',[[4604,1]]],
+    ['第 16 階','NT$1,580',[[15,680],[4,1],[110,27]]],['第 17 階','免費',[[4502,1]]],['第 18 階','NT$2,380',[[15,980],[723,40],[302,150]]],
+    ['第 19 階','免費',[[4805,1]]]
+  ])+totalRow('付費 9 階全買','NT$7,770・家具 10 件'));
+  setHtml('halloweenBondPacks',packRows([
+    ['禮包 1・限購 2','NT$160',[[15,60],[106,2],[1722,5]]],['禮包 2・限購 2','NT$790',[[15,300],[106,8],[1722,10]]],
+    ['禮包 3・限購 2','NT$2,380',[[15,980],[106,18],[1722,15]]],['禮包 4・限購 2','NT$4,780',[[15,1980],[106,30],[1722,20]]],
+    ['禮包 5・限購 3','NT$7,880',[[15,3280],[106,40],[1722,30]]],['禮包 6・限購 12','NT$15,800',[[15,6480],[106,50],[1722,60]]]
+  ])+totalRow('買滿合計','結緣之契 836・碎片 910'));
+  var wheelPacks=[
+    ['禮包 1・限購 1','NT$160',[[15,60],[23,2],[112,1]]],['禮包 2・限購 1','NT$790',[[15,300],[23,6],[53001,5],[53000,10]]],
+    ['禮包 3・限購 2','NT$1,580',[[15,680],[23,12],[302,70],[301,120]]],['禮包 4・限購 2','NT$2,380',[[15,980],[23,18],[107,12]]],
+    ['禮包 5・限購 2','NT$3,180',[[15,1280],[23,25],[118,20]]],['禮包 6・限購 4','NT$4,780',[[15,1980],[23,40],[303,40]]]
+  ];
+  setHtml('halloweenWheelPacks',packRows(wheelPacks)+totalRow('各買 1 次 103 張・買滿','278 張'));
+  setHtml('maidWheelPacks',packRows(wheelPacks)+totalRow('各買 1 次 103 張・買滿','278 張'));
+  setHtml('halloweenLimitedPacks',packRows([
+    ['第 1 天','NT$320',[[15,120],[118,8]]],['第 2 天','NT$320',[[15,120],[722,40]]],['第 3 天','NT$160',[[15,60],[118,4]]],
+    ['第 4 天','NT$160',[[15,60],[4,1]]],['第 5 天','NT$320',[[15,120],[57,100],[112,1]]],['第 6 天','NT$480',[[15,180],[722,60]]],
+    ['第 7 天','NT$790',[[15,300],[303,40]]]
+  ])+totalRow('每日免費晨星 30・付費全買','晨星 210・NT$2,550'));
+  setHtml('halloweenPackRows',packRows([
+    ['怪奇巡遊（服飾）・限購 1','NT$790',[[36048,1],[36148,1],[36848,1],[36948,1]],'男女服飾＋男女髮型'],
+    ['怪奇巡遊（武器）・限購 1','NT$480',[[36248,1],[36348,1],[36448,1],[36548,1],[36648,1],[36748,1]],'劍／杖／盾牌／拳套／法書／法球']
   ]));
   setHtml('halloweenFurnitureRows',evRows([
-    [4257,'家具禮包'],[4258,'家具禮包'],[4259,'家具禮包'],[4260,'家具禮包'],[4261,'家具禮包'],[4262,'家具禮包'],
-    [4263,'戰令 50 級・進階獎勵'],[4264,'商店・搗蛋糖果兌換'],[4265,'戰令 50 級・普通獎勵'],
-    [4502,'家具禮包'],[4604,'家具禮包'],[4705,'家具禮包'],[4805,'家具禮包'],[4902,'簽到獎勵']
+    [4257,'家具禮包第 13 階'],[4258,'家具禮包第 7 階'],[4259,'家具禮包第 9 階'],[4260,'家具禮包第 11 階'],[4261,'家具禮包第 3 階'],[4262,'家具禮包第 5 階'],
+    [4263,'戰令 50 級・進階獎勵'],[4264,'商店・600 搗蛋糖果'],[4265,'戰令 50 級・普通獎勵'],
+    [4502,'家具禮包第 17 階'],[4604,'家具禮包第 15 階'],[4705,'家具禮包第 1 階'],[4805,'家具禮包第 19 階'],[4902,'簽到第 7 天']
   ].map(function(a){var it=ITEMS[a[0]];return [it?it[0]:'',a[1],a[0],1,''];})));
   setHtml('halloweenOutfitRows',evRows([
-    ['月影狼嚎','商店・600 搗蛋糖果',35746,1,'600 糖'],['月影狼嚎','商店・600 搗蛋糖果',35747,1,'600 糖'],
-    ['夜巡狼耳','商店・600 搗蛋糖果',35748,1,'600 糖'],['灰狼假面','商店・600 搗蛋糖果',35749,1,'600 糖'],
-    ['暮野狼首','商店・600 搗蛋糖果',35750,1,'600 糖'],
-    ['怪奇巡遊（服飾）','NT$790',36048,1,'NT$790'],['怪奇巡遊（武器）','NT$480',36148,1,'NT$480'],
-    ['繃繃南瓜','簽到第 14 天',1622,1,'第 14 天']
+    ['月影狼嚎','服飾・男性・商店 600 搗蛋糖果',35746,1,'600 糖'],['月影狼嚎','服飾・女性・商店 600 搗蛋糖果',35747,1,'600 糖'],
+    ['夜巡狼耳','頭飾・男女皆可・商店 600 搗蛋糖果',35748,1,'600 糖'],['灰狼假面','臉飾・男女皆可・商店 600 搗蛋糖果',35749,1,'600 糖'],
+    ['暮野狼首','髮型・男女皆可・商店 600 搗蛋糖果',35750,1,'600 糖'],
+    ['怪奇巡遊','服飾・男性・禮包 NT$790',36048,1,'NT$790'],['怪奇巡遊','服飾・女性・禮包 NT$790',36148,1,'NT$790'],
+    ['燭影絨髮','髮型・男性・禮包 NT$790',36848,1,'NT$790'],['燭影絨髮','髮型・女性・禮包 NT$790',36948,1,'NT$790'],
+    ['詭宅夜語','主武器・劍・禮包 NT$480',36248,1,'NT$480'],['星燭魔杖','主武器・杖・禮包 NT$480',36348,1,'NT$480'],
+    ['幽堡鐘鳴','副武器・盾牌・禮包 NT$480',36448,1,'NT$480'],['怪誕狂歡','副武器・拳套・禮包 NT$480',36548,1,'NT$480'],
+    ['糖果滿載','副武器・法書・禮包 NT$480',36648,1,'NT$480'],['蝠翼鬼燈','副武器・法球・禮包 NT$480',36748,1,'NT$480']
   ]));
-  // 福袋（正式名查不到）
+  setHtml('halloweenPetRows',evRows([
+    ['繃繃南瓜','輸出型幻獸・傳說品質・簽到第 14 天／結緣抽・點圖看技能',1622,1,'第 14 天']
+  ]));
+  // 森森的福袋
   setHtml('luckyBagSignRewards',evRows([
     ['第 1 天','魔力羊毛 ×20',1540,20,''],['第 2 天','結緣繩 ×3',107,3,''],['第 3 天','史詩女神牌 ×20',302,20,''],
     ['第 4 天','幸運獎券 ×1',112,1,''],['第 5 天','《舌尖上的坎斯汀》 ×3',1103,3,''],['第 6 天','銀質杯盞 ×10',1114,10,''],
     ['第 7 天','星之願 ×5＋星之契 ×5',110,5,'第 7 天'],['免費獎勵','晨星 ×30',2,30,'']
+  ])+totalRow('簽到合計','星之願 5・星之契 5・史詩女神牌 20'));
+  setHtml('luckyBagPackRows',packRows([
+    ['禮包・限購 1','NT$790',[[15,300],[120,1],[107,3],[421,2]]],
+    ['禮包・限購 1','NT$7,880',[[15,3280],[6869,1],[304,30],[303,80]]]
   ]));
-  setHtml('luckyBagPackRows',evRows([
-    ['禮包 NT$790','耀星 300・時間結晶 1・結緣繩 3・暖絨綿羊 2・限 1',15,300,'NT$790'],
-    ['禮包 NT$7,880','耀星 3280・自選奇蹟古遺物箱 1・奇蹟女神牌 30・傳說女神牌 80・限 1',6869,1,'NT$7,880']
-  ]));
+  // 感恩回饋季
   setHtml('thanksgivingRows',evRows([
     ['星之願 ×5','完成所有任務必得',110,5,'必得'],
-    ['限定周邊趴趴玩偶盲盒','完成指定任務抽獎',null,1,'抽獎'],
+    ['限定周邊趴趴玩偶盲盒／整盒','完成指定任務抽獎',null,1,'抽獎'],
+    ['代金券 ×4,999／×499','抽獎獎品',null,1,'抽獎'],
     ['晨星 ×30','免費獎勵',2,30,'']
+  ]));
+  setHtml('thanksgivingPackRows',packRows([
+    ['免費包','免費',[[62017,1]]],
+    ['禮包・限購 1','NT$2,380',[[61519,1]]],
+    ['禮包・限購 1','NT$7,880',[[6869,1]]]
   ]));
   // 歲末慶典
   setHtml('yearEndPiggyRows',evRows([
-    ['每日存入','晨星・每日活動晨星可額外領一份存入',2,50,'50'],
-    ['存入次數','7 次・2 倍・額外 100',2,1,'2 倍'],
-    ['取出日','跨年後領取全部',2,1,'2027/01/01'],
-    ['存錢罐任務','到達日期、史萊姆／電磁砲手帳與劇情、消耗道具、派對遊戲等・獎勵存錢罐晨星',2,1,'']
-  ]));
+    ['存錢罐任務 28 個','到達日期 4×100・史萊姆手帳 80+80・劇情 4×50・消耗魔力結晶四階各 60・電磁砲戰令 20／30／40／50 級各 50・電磁砲夥伴 80+80・消耗遊戲廳代幣四階各 60・派對遊戲 1／3／5／10 次各 50',2,1,'晨星 1,800'],
+    ['跨年驚喜','2027 年 1 月 1 日領取',2,888,'晨星 888'],
+    ['每日複製存入','每日／每週活動晨星額外複製一份存入，金額依日常進度',2,1,'不定'],
+    ['升級門檻','存入累計 1,000／3,000／6,000 升 1／2／3 階',2,1,'隨機晨星']
+  ])+totalRow('可確定合計（任務＋跨年）','晨星 2,688'));
   setHtml('yearEndPiggyRewards',evRows([
-    ['大力招財貓','表情卡・存錢罐升級獎勵',3714,1,'貼圖'],
-    ['晨星','存錢罐獎勵',2,888,'×888'],
-    ['你好2027','幻裝',35755,1,'幻裝']
+    ['大力招財貓表情卡組','升級 1／2／3 階各一組，另隨機晨星 100–500／500–900／900–1,400',3744,1,'三階'],
+    ['晨星','跨年驚喜',2,888,'×888'],
+    ['你好2027','頭飾幻裝・跨年驚喜',35755,1,'幻裝']
   ]));
   setHtml('yearEndDoubleRows',evRows([
     ['第一階段','歲末助力・雙倍產出',null,1,'2026/12/24 ～ 2026/12/31'],
@@ -1385,49 +1544,187 @@ var ITEMS={"67": ["怪奇蠟燭", 2, "", ""],"106": ["結緣之契", 4, "", ""],
   setHtml('adventureSignRows',evRows([
     ['第 1 天','魔力羊毛 ×20',1540,20,''],['第 2 天','史詩女神牌 ×20',302,20,''],['第 3 天','星之願 ×4',110,4,''],
     ['第 4 天','輝銀蛋 ×2',1552,2,''],['第 5 天','結緣水晶 ×2',25,2,''],['免費獎勵','晨星 ×30',2,30,'']
+  ])+totalRow('簽到合計','星之願 4・史詩女神牌 20・結緣水晶 2'));
+  setHtml('adventurePuzzleRewards',slots([R(303,10)])
+    +evRows([
+    ['消耗友情幣 100','星之願 ×4＋土雞蛋 ×20',110,4,''],['開寶箱 30','星之願 ×4＋金葉子 ×7',1115,7,''],
+    ['消耗公會幣 800','史詩女神牌 ×30＋暖陽 ×5',302,30,''],['祕境新紀錄 6 階','精緻睡枕 ×3＋稀有女神牌 ×20',1122,3,''],
+    ['副本新紀錄 3','結緣繩 ×3＋磐石綿羊 ×1',107,3,''],['探索新紀錄 15','結緣繩 ×3＋清新精油 ×10',1530,10,''],
+    ['全完成大獎','傳說女神牌 ×10',303,10,'大獎']
   ]));
-  setHtml('adventurePuzzleRewards',slots([R(303,10)]));
   setHtml('adventureTaskRows',evRows([
-    ['活動任務 9 個','登入、商店購買、開寶箱、秘寶抽、幻獸抽、消耗體力／命運果實、副本新紀錄、活動掃蕩・各冒險獎券 ×1',42,1,'9 個'],
-    ['拼圖任務 6 個','消耗友情幣／公會幣、開寶箱、祕境、副本新紀錄、探索・完成傳說女神牌 ×10',303,10,'']
+    ['每日任務 5 個','登入、商店購買 6 次、開寶箱、秘寶抽、幻獸抽・各冒險獎券 ×1・7 天',42,1,'35 張'],
+    ['累計任務 4 個','消耗體力 100×15 階、命運果實 20×10 階、副本新紀錄 3×15 階、活動掃蕩 50×10 階・各階冒險獎券 ×1',42,1,'50 張']
+  ])+totalRow('冒險獎券合計','85 張'));
+  setHtml('adventureDigRows',evRows([
+    ['第 1 層大獎','幸運獎券・每層 36 格',112,1,'36 抽'],['第 2 層大獎','魔能鑽頭',322,1,'36 抽'],
+    ['第 3 層大獎','閃耀鑽石',1110,1,'36 抽'],['第 4 層大獎','技能碎片兌換券',4,1,'36 抽'],
+    ['第 5 層大獎','奇蹟女神牌 ×2',304,2,'36 抽']
+  ])+totalRow('5 層共 180 抽・免費獎券','85 張'));
+  setHtml('adventurePackRows',packRows([
+    ['禮包・限購 1','NT$790',[[15,300],[107,8],[25,1],[6950,2]]],
+    ['禮包・限購 1','NT$7,880',[[15,3280],[4,3],[118,20],[110,45]]]
   ]));
-  setHtml('adventurePackRows',evRows([
-    ['禮包 NT$790','耀星 300・結緣繩 8・結緣水晶 1・自選普通幻獸材料箱 2・限 1',15,300,'NT$790'],
-    ['禮包 NT$7,880','耀星 3280・技能碎片兌換券 3・星之契 20・星之願 45・限 1',15,1,'NT$7,880']
-  ]));
-  // 女僕咖啡廳
+  // 落櫻咖啡廳
   setHtml('maidSignRows',evRows([
     ['第 1 天','鳶尾 ×5',1135,5,''],['第 2 天','史詩女神牌 ×10',302,10,''],['第 3 天','亮銅蛋 ×3',1551,3,''],
     ['第 4 天','亮銅羊毛 ×3',1541,3,''],['第 5 天','《叢林童話》 ×3',1104,3,''],['第 6 天','暖絨綿羊 ×1',421,1,''],
-    ['第 7 天','落櫻小車（家具幻彩）',4266,1,'第 7 天'],['第 8 天','羽毛筆 ×1',1123,1,''],['第 9 天','清新精油 ×10',1530,10,''],
+    ['第 7 天','落櫻小車（家具・小推車幻彩）',4266,1,'第 7 天'],['第 8 天','羽毛筆 ×1',1123,1,''],['第 9 天','清新精油 ×10',1530,10,''],
     ['第 10 天','晶瑩玉佩 ×1',1113,1,''],['第 11 天','史詩女神牌 ×10',302,10,''],['第 12 天','《舌尖上的坎斯汀》 ×1',1103,1,''],
     ['第 13 天','《熱血英雄》 ×1',1102,1,''],['第 14 天','輪盤抽獎券 ×10',23,10,'第 14 天']
-  ]));
+  ])+totalRow('簽到合計','輪盤抽獎券 10 張・史詩女神牌 20'));
   setHtml('maidShopRows',evRows([
-    ['輪盤抽獎券 ×1','0 券・限 2；100 券・限 8',23,1,''],['落櫻物語（幻裝）','600 飲品券・限 1',35754,1,'600 券'],
-    ['貓耳髮箍（幻裝）','600 飲品券・限 1',35753,1,'600 券'],['緋色薔薇 ×1','450 券・限 2',1131,1,'450 券'],
+    ['輪盤抽獎券 ×1','0 飲品券・限 2；100 飲品券・限 8',23,1,'共 10 張'],['落櫻物語（頭飾）','600 飲品券・限 1',35754,1,'600 券'],
+    ['貓耳髮箍（頭飾）','600 飲品券・限 1',35753,1,'600 券'],['緋色薔薇 ×1','450 券・限 2',1131,1,'450 券'],
     ['曦壤羽雞 ×1','400 券・限 2',431,1,'400 券'],['精緻睡枕 ×2','300 券・限 10',1122,2,'300 券'],
     ['曼陀羅 ×2','300 券・限 10',1132,2,'300 券'],['櫻花 ×2','300 券・限 10',1133,2,'300 券'],
     ['史詩女神牌 ×10','150 券・限 10',302,10,'150 券'],['金葉子 ×3','90 券・限 5',1115,3,'90 券'],
     ['茶杯 ×3','90 券・限 5',1124,3,'90 券'],
     ['清新精油 ×3','30 券・限 5',1530,3,'30 券'],['羅拉 ×1000','20 券・不限',1,1000,'20 券']
-  ]));
+  ])+totalRow('限量商品全買','飲品券 15,250'));
   setHtml('maidWheelRows',evRows([
-    ['落櫻・花山鈴的手帳','輪盤大獎・最多 1 個',1499,1,'保底 60 抽'],['紫櫻花飾','輪盤大獎・最多 4 個',61120,1,'保底 60 抽'],
-    ['星之願','一般獎品',110,1,''],['傳說女神牌','一般獎品',303,1,''],['史詩女神牌','一般獎品',302,1,''],
-    ['結緣繩','一般獎品',107,1,''],['隨機傳說禮物','一般獎品',53002,1,''],['委託卷軸','一般獎品',117,1,'']
+    ['落櫻・花山鈴的手帳','輪盤大獎・最多 1 個・點圖看夥伴',1499,1,'保底 60 抽'],['紫櫻花飾','輪盤大獎・最多 4 個・點圖看古遺物屬性',61120,1,'保底 60 抽'],
+    ['女神元素牌 ×10','一般獎品',311,10,''],['自選中級幻獸材料箱 ×1','一般獎品',6951,1,''],
+    ['星之願 ×3','一般獎品',110,3,''],['傳說女神牌 ×5','一般獎品',303,5,''],['結緣繩 ×2','一般獎品',107,2,''],
+    ['隨機傳說禮物 ×1','一般獎品',53002,1,''],['委託卷軸 ×1','一般獎品',117,1,''],['史詩女神牌 ×10','一般獎品',302,10,''],
+    ['隨機史詩禮物 ×1','一般獎品',53001,1,''],['《叢林童話》 ×1','一般獎品',1104,1,''],['銀質杯盞 ×1','一般獎品',1114,1,''],
+    ['稀有女神牌 ×5','一般獎品',301,5,''],['茶杯 ×1','一般獎品',1124,1,'']
   ]));
+  setHtml('maidTicketRows',evRows([
+    ['簽到','第 14 天 10 張',23,10,'10 張'],['商店免費領取','0 飲品券・限 2',23,1,'2 張'],
+    ['甜點消消樂','14 關各 1 張',23,1,'14 張'],['櫻夢記憶拼圖','7 關 × 3 難度',23,1,'28 張'],
+    ['商店飲品券購買','100 飲品券／張・限 8',23,1,'8 張']
+  ])+totalRow('不花現金合計（免費 54 張）','62 張'));
   setHtml('maidGameRows',evRows([
-    ['甜點消消樂 14 關','每 24 小時解鎖一關・每關飲品券 ×350＋輪盤抽獎券 ×1',3046,350,''],
-    ['分數獎','6000～60000 分共 14 檔・每檔飲品券 ×50',3046,50,''],
-    ['活動任務 9 個','登入、開寶箱、秘寶抽、幻獸抽、消耗體力／命運果實等・獎勵飲品券',3046,1,'9 個']
+    ['甜點消消樂 14 關','每 24 小時解鎖一關・每關飲品券 ×350＋輪盤抽獎券 ×1',3046,350,'券 14・飲品券 4,900'],
+    ['消消樂分數獎','6,000～60,000 分共 14 檔・每檔飲品券 ×50',3046,50,'飲品券 700'],
+    ['櫻夢記憶拼圖','7 關 × 3 難度・輪盤抽獎券與飲品券',23,1,'券 28・飲品券 4,200'],
+    ['每日任務 5 個','登入、取得指定道具、開寶箱、秘寶抽、幻獸抽・飲品券 140／日',3046,140,'21 天推算 2,940'],
+    ['累計任務 4 個','消耗體力／命運果實、副本新紀錄、活動掃蕩・各階飲品券 ×80',3046,80,'飲品券 4,000']
   ]));
-  setHtml('maidPackRows',evRows([
-    ['第一組禮包（03/03）','免費包＋NT$160＋NT$2,380（含杯中櫻）',61819,1,''],
-    ['第二組禮包（03/10）','免費包＋NT$790＋NT$4,780',null,1,''],
-    ['第三組禮包（03/17）','免費包＋NT$1,580＋NT$7,880（含落櫻咖啡機）',null,1,''],
-    ['輪盤禮包 6 檔（03/10 起）','NT$160～4,780・輪盤抽獎券 2／6／12／18／25／40 張',23,1,''],
-    ['甜夢侍者（服飾）','NT$790・限 1',36049,1,'NT$790'],['營業時刻（武器）','NT$480・限 1',36149,1,'NT$480']
+  setHtml('maidPackRows',packRows([
+    ['第一組免費包（03/03）','免費',[[107,3],[2,200],[302,10],[1104,3]]],
+    ['第一組禮包・限購 1','NT$160',[[15,60],[1101,1],[1103,1],[1105,3]]],
+    ['第一組禮包・限購 1','NT$2,380',[[15,980],[61819,1],[1133,10],[115,25]]],
+    ['第二組免費包（03/10）','免費',[[110,5],[2,200],[1115,5],[1114,3]]],
+    ['第二組禮包・限購 1','NT$790',[[15,300],[120,1],[107,3],[411,2]]],
+    ['第二組禮包・限購 1','NT$4,780',[[15,1980],[742,90],[118,15],[110,35]]],
+    ['第三組免費包（03/17）','免費',[[1133,3],[2,200],[115,2],[1115,3]]],
+    ['第三組禮包・限購 1','NT$1,580',[[15,680],[311,40],[302,40],[301,100]]],
+    ['第三組禮包・限購 1','NT$7,880',[[15,3280],[61224,1],[304,30],[302,120]]]
+  ])+totalRow('三組免費包合計','晨星 600'));
+  setHtml('maidOutfitPacks',packRows([
+    ['甜夢侍者・限購 1','NT$790',[[36049,1],[36149,1],[36849,1],[36949,1],[37049,1],[37149,1]],'男女服飾＋男女髮型＋男女頭飾'],
+    ['營業時刻・限購 1','NT$480',[[36249,1],[36349,1],[36449,1],[36549,1],[36649,1],[36749,1]],'劍／杖／盾牌／拳套／法書／法球']
+  ]));
+  }
+  function __renderSlime(){
+  function evRows(list){
+    return list.map(function(r){
+      return '<div class="row">'+(r[2]?slot(R(r[2],r[3]||1),true):'')+'<div class="grow"><div class="t">'+r[0]+'</div>'+(r[1]?'<div class="s">'+r[1]+'</div>':'')+'</div>'+(r[4]?'<span class="v">'+r[4]+'</span>':'')+'</div>';
+    }).join('');
+  }
+  function packRows(list){
+    return list.map(function(p){
+      return '<div class="row"><div class="grow"><div class="t">'+p[0]+'</div><div class="rewards" style="margin-top:7px">'+slots(p[2].map(function(r){return R(r[0],r[1]);}),true)+'</div>'+(p[3]?'<div class="s">'+p[3]+'</div>':'')+'</div><span class="v">'+p[1]+'</span></div>';
+    }).join('');
+  }
+  function setHtml(id,html){var el=document.getElementById(id);if(el)el.innerHTML=html;}
+  function totalRow(t,v){return '<div class="row total"><div class="grow"><div class="t">'+t+'</div></div><span class="v">'+v+'</span></div>';}
+  var partnerList=[[1475,11015,'利姆路','魔力輪盤大獎'],[1476,11016,'蜜莉姆','魔力輪盤大獎'],[1477,11017,'朱菜','魔力輪盤大獎'],[1478,11018,'紅丸','簽到第 7 天']];
+  document.getElementById('slimePartners').innerHTML=partnerList.map(function(p){
+    return '<button class="bp" data-item="'+p[0]+'" aria-label="'+p[2]+'的手帳說明"><img loading="lazy" decoding="async" data-asset="assets/slime-role-'+p[1]+'.webp" data-lsrc="data:," alt=""><div class="n">'+p[2]+'</div><div class="s">'+p[3]+'</div></button>';
+  }).join('');
+  setHtml('slimeSignRows',evRows([
+    ['第 1 天','國王的禮服（服飾幻裝）',35968,1,''],['第 2 天','堅毅羽雞 ×2',430,2,''],['第 3 天','吾王在上（頭飾幻裝）',35986,1,''],
+    ['第 4 天','輝銀蛋 ×3',1552,3,''],['第 5 天','抗魔面具（臉飾幻裝）',35987,1,''],['第 6 天','曦壤羽雞 ×2',431,2,''],
+    ['第 7 天','紅丸的手帳',1478,1,'第 7 天']
+  ]));
+  setHtml('slimeStageRows',evRows([
+    ['劇情 10 關','每關轉盤抽獎券 ×2＋魔力結晶 ×100・每天開 2 關',23,2,'券 20・結晶 1,000'],
+    ['挑戰 10 關','每關轉盤抽獎券 ×2＋魔力結晶 ×100・第 6 天起每天開 2 關',23,2,'券 20・結晶 1,000']
+  ])+totalRow('關卡合計','券 40 張・魔力結晶 2,000'));
+  setHtml('slimeShopRows',evRows([
+    ['盲盒幣 ×1','120 結晶・限 2',24,1,'120 結晶'],['轉盤抽獎券 ×1','100 結晶・限 2',23,1,'100 結晶'],
+    ['盲盒幣 ×1','120 結晶・限 8',24,1,'120 結晶'],['轉盤抽獎券 ×1','100 結晶・限 8',23,1,'100 結晶'],
+    ['國王的髮型（髮型）','600 結晶・限 1',35981,1,'600 結晶'],['利姆路的劍（主武器・劍）','600 結晶・限 1',35973,1,'600 結晶'],
+    ['水渦槍（主武器・杖）','600 結晶・限 1',35975,1,'600 結晶'],
+    ['聯動限定_好朋友（貼圖）','400 結晶・限 1',3639,1,'400 結晶'],['紅丸_噴水（貼圖）','400 結晶・限 1',3636,1,'400 結晶'],
+    ['紅丸_暴怒（貼圖）','200 結晶・限 1',3637,1,'200 結晶'],['紅丸_震驚（貼圖）','200 結晶・限 1',3638,1,'200 結晶'],
+    ['翡翠幻夢 ×1','450 結晶・限 3',1120,1,'450 結晶'],['金質王冠 ×1','450 結晶・限 3',1111,1,'450 結晶'],
+    ['自選普通幻獸材料箱 ×1','200 結晶・限 3',6950,1,'200 結晶'],['晶瑩玉佩 ×1','150 結晶・限 3',1113,1,'150 結晶'],
+    ['暖陽 ×1','30 結晶・限 3',1134,1,'30 結晶'],['羅拉 ×1000','20 結晶・不限',1,1000,'20 結晶']
+  ])+totalRow('限量商品全買','魔力結晶 9,040'));
+  setHtml('slimeWheelRows',evRows([
+    ['利姆路的手帳','輪盤大獎・最多 1 個・點圖看夥伴',1475,1,'保底 60 抽'],['蜜莉姆的手帳','輪盤大獎・最多 1 個・點圖看夥伴',1476,1,'保底 60 抽'],
+    ['朱菜的手帳','輪盤大獎・最多 1 個・點圖看夥伴',1477,1,'保底 60 抽'],
+    ['隨機貼圖（傳說）','每 10 抽保底・最多 4 張',3641,1,'保底 10 抽'],['隨機貼圖（史詩）','每 10 抽保底・最多 8 張',3640,1,'保底 10 抽'],
+    ['星之願 ×3','一般獎品',110,3,''],['傳說女神牌 ×5','一般獎品',303,5,''],['結緣繩 ×2','一般獎品',107,2,''],
+    ['隨機傳說禮物 ×1','一般獎品',53002,1,''],['委託卷軸 ×1','一般獎品',117,1,''],['史詩女神牌 ×10','一般獎品',302,10,''],
+    ['隨機史詩禮物 ×1','一般獎品',53001,1,''],['《不再為羅拉煩惱》 ×1','一般獎品',1105,1,''],['金葉子 ×1','一般獎品',1115,1,''],
+    ['稀有女神牌 ×5','一般獎品',301,5,''],['鳶尾 ×1','一般獎品',1135,1,'']
+  ]));
+  setHtml('slimeTicketRows',evRows([
+    ['史萊姆大冒險','劇情＋挑戰 20 關・每關 2 張',23,2,'40 張'],['魔物討伐','1～4 層擊破各 3 張',23,3,'12 張'],
+    ['坦派斯特交易所','100 魔力結晶／張・限 10',23,1,'10 張']
+  ])+totalRow('不花現金合計（免費 52 張）','62 張'));
+  setHtml('slimeBlindRows',evRows([
+    ['魔王池','利姆路的髮型＋魔王（服飾）',35969,1,'保底 10 抽'],['破壞的暴君池','蜜莉姆的髮型＋破壞的暴君（服飾）',35971,1,'保底 10 抽'],
+    ['異世界兵刃池','魔劍·天魔＋龍爪拳套＋龍紋盾',35974,1,'保底 10 抽'],['異世界法器池','巫女之杖＋紅葉的鐵扇＋獻納靈燈',35976,1,'保底 10 抽'],
+    ['一般獎品','鐵礦錘／金礦鎬／陳舊拳套／砂礦鏟各 ×3、精油／羊毛／土雞蛋各 ×6、禮物書與杯盞等各 ×2',100,3,'']
+  ]));
+  setHtml('slimeCoinRows',evRows([
+    ['跳躍小遊戲','10 關各 1 枚',24,1,'10 枚'],['坦派斯特交易所','120 魔力結晶／枚・限 10',24,1,'10 枚']
+  ])+totalRow('不花現金合計（免費 10 枚）','20 枚'));
+  setHtml('slimePuzzleRows',evRows([
+    ['照片修復 9 圖 × 3 難度','每圖 3×2 星之願 ×1＋結晶 100、4×3 星之願 ×1＋結晶 200、6×4 星之願 ×1＋結晶 250・每天開 1 圖',110,1,'星之願 27・結晶 4,950']
+  ]));
+  setHtml('slimeJumpRows',evRows([
+    ['跳躍 10 關','每關達目標分給盲盒幣 ×1＋魔力結晶 ×100・每天開 2 關',24,1,'盲盒幣 10・結晶 1,000'],
+    ['累計分獎勵','4,000～44,000 分共 27 階・每階魔力結晶 ×50',3034,50,'結晶 1,350']
+  ]));
+  setHtml('slimeBossRows',evRows([
+    ['魔物討伐 1～4 層','擊破各轉盤抽獎券 ×3＋魔力結晶 ×100',23,3,'券 12・結晶 400'],
+    ['魔物討伐 5 層','可重複挑戰・擊破魔力結晶 ×100',3034,100,'結晶 100'],
+    ['每日獎勵','每層每日魔力結晶 ×200',3034,200,'']
+  ]));
+  setHtml('slimeWheelPacks',packRows([
+    ['禮包 1・限購 1','NT$33',[[15,60],[23,2],[112,1]]],['禮包 2・限購 1','NT$170',[[15,300],[23,6],[53001,5],[53000,10]]],
+    ['禮包 3・限購 2','NT$330',[[15,680],[23,12],[302,70],[301,120]]],['禮包 4・限購 2','NT$490',[[15,980],[23,18],[107,12]]],
+    ['禮包 5・限購 1','NT$690',[[15,1280],[23,25],[118,20]]],['禮包 6・限購 2','NT$990',[[15,1980],[23,40],[303,40]]]
+  ])+totalRow('各買 1 次 103 張・買滿','173 張・NT$4,513'));
+  setHtml('slimeBlindPacks',packRows([
+    ['禮包 1・限購 1','NT$33',[[15,60],[24,3]]],['禮包 2・限購 1','NT$170',[[15,300],[24,6],[110,10]]],
+    ['禮包 3・限購 1','NT$330',[[15,680],[24,12],[302,50],[301,120]]],['禮包 4・限購 2','NT$490',[[15,980],[24,15],[53002,2],[53001,7]]],
+    ['禮包 5・限購 2','NT$690',[[15,1280],[24,20],[107,12]]],['禮包 6・限購 1','NT$990',[[15,1980],[24,24],[303,40],[302,60]]]
+  ])+totalRow('各買 1 次 80 枚・買滿','115 枚・NT$3,883'));
+  setHtml('slimeOutfitPacks',packRows([
+    ['鬼公主・限購 1','NT$170',[[35972,1],[35985,1]],'服飾＋髮型（女性）・另送晨星 30'],
+    ['大將軍・限購 1','NT$170',[[35970,1],[35983,1]],'服飾＋髮型（男性）・另送晨星 30'],
+    ['史萊姆雕像（網頁販售）・限購 1','NT$170',[[15,300],[4243,1],[118,5],[107,3]],'家具造型・神像幻彩']
+  ]));
+  var appList=[
+    [35968,'服飾・男女皆可・簽到第 1 天'],[35986,'頭飾・男女皆可・簽到第 3 天'],[35987,'臉飾・男女皆可・簽到第 5 天'],
+    [35981,'髮型・男女皆可・商店 600 結晶'],[35973,'主武器・劍・商店 600 結晶'],[35975,'主武器・杖・商店 600 結晶'],
+    [35982,'髮型・盲盒魔王池'],[35969,'服飾・盲盒魔王池'],[35984,'髮型・女性・盲盒破壞的暴君池'],[35971,'服飾・女性・盲盒破壞的暴君池'],
+    [35974,'主武器・劍・盲盒異世界兵刃池'],[35978,'副武器・拳套・盲盒異世界兵刃池'],[35977,'副武器・盾牌・盲盒異世界兵刃池'],
+    [35976,'主武器・杖・盲盒異世界法器池'],[35979,'副武器・法書・盲盒異世界法器池'],[35980,'副武器・法球・盲盒異世界法器池'],
+    [35972,'服飾・女性・幻裝禮包 NT$170'],[35985,'髮型・女性・幻裝禮包 NT$170'],[35970,'服飾・男性・幻裝禮包 NT$170'],[35983,'髮型・男性・幻裝禮包 NT$170']
+  ];
+  setHtml('slimeAppearanceRows',evRows(appList.map(function(a){var it=ITEMS[a[0]];return [it?it[0]:'',a[1],a[0],1,''];})));
+  var emojiGroups=[
+    ['魔力輪盤・傳說隨機貼圖',[3624,3627,3630,3633]],
+    ['魔力輪盤・史詩隨機貼圖',[3625,3626,3628,3629,3631,3632,3634,3635]],
+    ['坦派斯特交易所',[3639,3636,3637,3638]]
+  ];
+  document.getElementById('slimeEmojiGroups').innerHTML=emojiGroups.map(function(g){
+    return '<div class="emoji-group"><p class="emoji-src">'+g[0]+'（'+g[1].length+' 張）</p><div class="emoji-grid">'+g[1].map(function(id){
+      var it=ITEMS[id];
+      return '<button class="sticker-btn" data-item="'+id+'" aria-label="'+esc(it[0])+'說明"><img loading="lazy" decoding="async" data-asset="assets/emoji/'+id+'.webp" data-lsrc="data:," alt=""></button>';
+    }).join('')+'</div></div>';
+  }).join('');
+  setHtml('slimeFurnitureRows',evRows([
+    ['史萊姆雕像','神像幻彩・網頁販售禮包 NT$170・點圖看預覽',4243,1,'NT$170']
   ]));
   }
   // 切頁＋手機返回逐層處理：彈窗開著先關彈窗，子頁先回主畫面，主畫面才離開
@@ -1470,7 +1767,8 @@ var ITEMS={"67": ["怪奇蠟燭", 2, "", ""],"106": ["結緣之契", 4, "", ""],
     'adventure-encounter':'main','adventure-encounter-signin':'adventure-encounter','adventure-encounter-puzzle':'adventure-encounter',
     'adventure-encounter-tasks':'adventure-encounter','adventure-encounter-packs':'adventure-encounter',
     'maid-cafe':'main','maid-cafe-signin':'maid-cafe','maid-cafe-shop':'maid-cafe','maid-cafe-wheel':'maid-cafe',
-    'maid-cafe-game':'maid-cafe','maid-cafe-packs':'maid-cafe'
+    'maid-cafe-game':'maid-cafe','maid-cafe-packs':'maid-cafe',
+    'slime':'main','slime-signin':'slime','slime-adventure':'slime','slime-shop':'slime','slime-wheel':'slime','slime-blindbox':'slime','slime-tasks':'slime','slime-packs':'slime','slime-appearance':'slime'
   };
   document.querySelectorAll('[data-go]').forEach(function(b){
     b.addEventListener('click',function(){
@@ -1521,16 +1819,28 @@ var ITEMS={"67": ["怪奇蠟燭", 2, "", ""],"106": ["結緣之契", 4, "", ""],
     }
   })();
   // 道具說明彈窗
-  var PARTNERS={"1850": {"name": "御坂美琴", "pid": "11049", "attr": "速度% +21%／爆擊率 +2%／傷害加成 +2%", "comm": "奇蹟女神牌 ×5", "skills": [["戰技", "雷擊之槍", "在自身3格範圍內選擇1個地塊，對其1格範圍內的所有敵方目標造成1次光元素傷害，並有100%基礎機率附加電磁標記，效果持續2回合。", 0, "傷害倍率 98%"], ["戰技", "超電磁砲", "對身前1×8格範圍內的所有敵方目標造成1次光元素傷害。", 2, "傷害倍率 882%"], ["被動", "電擊使", "每次施放戰技對敵方目標造成傷害時，若目標生命低於50%，則對其1格範圍內的所有敵方目標額外造成1次光元素傷害。", null, "傷害倍率 147%"]]}, "1851": {"name": "白井黑子", "pid": "11050", "attr": "防禦% +19%／格擋率 +2%／傷害抵抗 +2%", "comm": "晨星 ×150、星之願 ×3", "skills": [["戰技", "金屬箭矢", "對自身4格範圍內的1個敵方目標造成3次物理傷害，並有15%基礎機率附加風紀委員的壓制，效果持續2回合。", 0, "破韌 30／傷害倍率 147%"], ["戰技", "空間移動", "傳送至自身5格範圍內的任意空地，對自身3格範圍內的所有敵方目標造成1次物理傷害，並有50%基礎機率附加風紀委員的壓制，效果持續2回合，同時將命中的敵方目標拉至自身周圍。", 1, "破韌 30／傷害倍率 392%"], ["被動", "風紀委員", "帶有風紀委員的壓制的敵方目標對自身造成的傷害降低。", null, "傷害降低 60%"]]}, "1852": {"name": "食蜂操祈", "pid": "11051", "attr": "生命% +21%／爆擊抵抗 +1%／治療加成 +1%／傷害抵抗 +2%", "comm": "結緣之契 ×3", "skills": [["戰技", "精神衝擊", "在自身3格範圍內選擇1個地塊，對其1格方形範圍內的所有敵方目標造成1次光元素傷害。", 0, "傷害倍率 73.5%"], ["戰技", "心理掌握", "對自身5格範圍內的1個敵方目標造成1次光元素傷害，並有100%機率附加狂亂，效果持續1回合。", 1, "破韌 60／傷害倍率 637%"], ["被動", "常盤台的女王", "每次施放戰技對敵方目標造成傷害時，有50%基礎機率隨機附加1個負面效果（虛弱2、破甲2、減速2），效果持續2回合。", null, ""]]}, "1484": {"name": "後藤一里", "pid": "11019", "attr": "防禦% +21%／格擋率 +2%／傷害抵抗 +2%", "comm": "星之願 ×5", "skills": [["戰技", "吉他演奏", "對自身1格範圍內的所有敵方目標造成1次物理傷害。", 0, "技能倍率 98%"], ["戰技", "吉他英雄", "對自身3格範圍內的所有敵方目標造成6次物理傷害，並提升自身防禦，效果持續1回合。", 1, "每段倍率 98%／防禦提升 50%"], ["被動", "孤獨搖滾！", "自身回合結束時，若自身3格範圍內存在敵方目標，則為自身施加一個依自身防禦數值而定的護盾，持續2回合。", null, "護盾（依防禦） 60%"]]}, "1485": {"name": "伊地知虹夏", "pid": "11020", "attr": "生命% +21%／爆擊抵抗 +1%／治療加成 +1%／傷害抵抗 +2%", "comm": "命運果實 ×8", "skills": [["戰技", "鼓點演奏", "提升場上所有友方角色的速度，效果持續1回合。", 0, "速度提升 15%"], ["戰技", "爆裂節拍", "為場上所有友方角色施加爆裂節拍，效果持續2回合。", 2, "附加傷害 14.7%"], ["被動", "樂團統籌者", "在戰鬥開始前，為場上所有友方角色施加團長的支援，無法被驅散。", null, "回復生命 12%"]]}, "1486": {"name": "山田涼", "pid": "11021", "attr": "速度% +21%／爆擊率 +2%／傷害加成 +2%", "comm": "紫羅蘭 ×1", "skills": [["戰技", "貝斯演奏", "對身前3×3格內的所有敵方目標造成2次水元素傷害，並根據造成傷害的次數獲得對應層數的零用錢。", 0, "每段倍率 122.5%"], ["戰技", "全力演奏", "消耗所有零用錢，對身前3×4格內的所有敵方目標造成3次水元素傷害，每消耗1層零用錢，該技能造成的傷害提升10%。", 1, "每段倍率 98%"], ["被動", "能吃的野草", "自身回合結束時，若沒有零用錢，則對自身進行1次治療。", null, "回復生命 12%"]]}, "1487": {"name": "喜多郁代", "pid": "11022", "attr": "攻擊% +19%／精準 +2%／傷害加成 +2%", "comm": "奇蹟女神牌 ×5", "skills": [["戰技", "彈唱表演", "對自身4格範圍內的1個敵方目標造成3次火元素傷害。", 0, "每段倍率 34.3%"], ["戰技", "熱情旋律", "施放8個音符，每個音符都將對自身6格範圍內的1個隨機敵方目標造成1次火元素傷害。", 1, "每段倍率 73.5%"], ["被動", "SNS大臣", "每次施放戰技後，有40%機率重置冷卻再次施放，每回合最多觸發1次。若施放戰技後未成功觸發，則觸發機率增加20%，成功觸發後重置。", null, "觸發機率 40%／未觸發提升 20%"]]}};
+  var PARTNERS={"1850": {"name": "御坂美琴", "pid": "11049", "attr": "速度% +21%／爆擊率 +2%／傷害加成 +2%", "comm": "奇蹟女神牌 ×5", "skills": [["戰技", "雷擊之槍", "在自身3格範圍內選擇1個地塊，對其1格範圍內的所有敵方目標造成1次光元素傷害，並有100%基礎機率附加電磁標記，效果持續2回合。", 0, "傷害倍率 98%"], ["戰技", "超電磁砲", "對身前1×8格範圍內的所有敵方目標造成1次光元素傷害。", 2, "傷害倍率 882%"], ["被動", "電擊使", "每次施放戰技對敵方目標造成傷害時，若目標生命低於50%，則對其1格範圍內的所有敵方目標額外造成1次光元素傷害。", null, "傷害倍率 147%"]]}, "1851": {"name": "白井黑子", "pid": "11050", "attr": "防禦% +19%／格擋率 +2%／傷害抵抗 +2%", "comm": "晨星 ×150、星之願 ×3", "skills": [["戰技", "金屬箭矢", "對自身4格範圍內的1個敵方目標造成3次物理傷害，並有15%基礎機率附加風紀委員的壓制，效果持續2回合。", 0, "破韌 30／傷害倍率 147%"], ["戰技", "空間移動", "傳送至自身5格範圍內的任意空地，對自身3格範圍內的所有敵方目標造成1次物理傷害，並有50%基礎機率附加風紀委員的壓制，效果持續2回合，同時將命中的敵方目標拉至自身周圍。", 1, "破韌 30／傷害倍率 392%"], ["被動", "風紀委員", "帶有風紀委員的壓制的敵方目標對自身造成的傷害降低。", null, "傷害降低 60%"]]}, "1852": {"name": "食蜂操祈", "pid": "11051", "attr": "生命% +21%／爆擊抵抗 +1%／治療加成 +1%／傷害抵抗 +2%", "comm": "結緣之契 ×3", "skills": [["戰技", "精神衝擊", "在自身3格範圍內選擇1個地塊，對其1格方形範圍內的所有敵方目標造成1次光元素傷害。", 0, "傷害倍率 73.5%"], ["戰技", "心理掌握", "對自身5格範圍內的1個敵方目標造成1次光元素傷害，並有100%機率附加狂亂，效果持續1回合。", 1, "破韌 60／傷害倍率 637%"], ["被動", "常盤台的女王", "每次施放戰技對敵方目標造成傷害時，有50%基礎機率隨機附加1個負面效果（虛弱2、破甲2、減速2），效果持續2回合。", null, ""]]}, "1484": {"name": "後藤一里", "pid": "11019", "attr": "防禦% +21%／格擋率 +2%／傷害抵抗 +2%", "comm": "星之願 ×5", "skills": [["戰技", "吉他演奏", "對自身1格範圍內的所有敵方目標造成1次物理傷害。", 0, "技能倍率 98%"], ["戰技", "吉他英雄", "對自身3格範圍內的所有敵方目標造成6次物理傷害，並提升自身防禦，效果持續1回合。", 1, "每段倍率 98%／防禦提升 50%"], ["被動", "孤獨搖滾！", "自身回合結束時，若自身3格範圍內存在敵方目標，則為自身施加一個依自身防禦數值而定的護盾，持續2回合。", null, "護盾（依防禦） 60%"]]}, "1485": {"name": "伊地知虹夏", "pid": "11020", "attr": "生命% +21%／爆擊抵抗 +1%／治療加成 +1%／傷害抵抗 +2%", "comm": "命運果實 ×8", "skills": [["戰技", "鼓點演奏", "提升場上所有友方角色的速度，效果持續1回合。", 0, "速度提升 15%"], ["戰技", "爆裂節拍", "為場上所有友方角色施加爆裂節拍，效果持續2回合。", 2, "附加傷害 14.7%"], ["被動", "樂團統籌者", "在戰鬥開始前，為場上所有友方角色施加團長的支援，無法被驅散。", null, "回復生命 12%"]]}, "1486": {"name": "山田涼", "pid": "11021", "attr": "速度% +21%／爆擊率 +2%／傷害加成 +2%", "comm": "紫羅蘭 ×1", "skills": [["戰技", "貝斯演奏", "對身前3×3格內的所有敵方目標造成2次水元素傷害，並根據造成傷害的次數獲得對應層數的零用錢。", 0, "每段倍率 122.5%"], ["戰技", "全力演奏", "消耗所有零用錢，對身前3×4格內的所有敵方目標造成3次水元素傷害，每消耗1層零用錢，該技能造成的傷害提升10%。", 1, "每段倍率 98%"], ["被動", "能吃的野草", "自身回合結束時，若沒有零用錢，則對自身進行1次治療。", null, "回復生命 12%"]]}, "1487": {"name": "喜多郁代", "pid": "11022", "attr": "攻擊% +19%／精準 +2%／傷害加成 +2%", "comm": "奇蹟女神牌 ×5", "skills": [["戰技", "彈唱表演", "對自身4格範圍內的1個敵方目標造成3次火元素傷害。", 0, "每段倍率 34.3%"], ["戰技", "熱情旋律", "施放8個音符，每個音符都將對自身6格範圍內的1個隨機敵方目標造成1次火元素傷害。", 1, "每段倍率 73.5%"], ["被動", "SNS大臣", "每次施放戰技後，有40%機率重置冷卻再次施放，每回合最多觸發1次。若施放戰技後未成功觸發，則觸發機率增加20%，成功觸發後重置。", null, "觸發機率 40%／未觸發提升 20%"]]},"1493":{"name": "佩蘿", "attr": "速度% +21%／爆擊率 +2%／傷害加成 +2%", "text": [["通訊獎勵（3 段對話）", "命運果實 ×5＋星之願 ×1；結緣繩 ×2＋晨星 ×100；技能碎片兌換券 ×1"], ["檔案獎勵", "好感 20／40／60／80 各結緣繩 ×3；好感 100 狩獵童謠（主武器・劍幻裝）×1"], ["專屬被動・小·紅·帽", "生命首次降低至 60%／30%／受到致命傷害時，強制保留 60%／30%／1 點生命，進入狩獵 1／2／3 狀態，每次觸發對所有友方角色施加 1 層魔物獵人，最多 3 層，持續整場，無法驅散。"], ["技能", "隨職業階級成長（1～9 階各 4 戰技＋4 被動）。1 階戰技：弧光靈盾、跳劈、墜風衝擊、崩山。"], ["專屬古遺物", "搗蛋籃子（奇蹟，輪盤大獎）"]]},"1499":{"name": "落櫻・花山鈴", "attr": "速度% +21%／爆擊率 +2%／傷害加成 +2%", "text": [["通訊獎勵（3 段對話）", "結緣繩 ×2＋銀質杯盞 ×5；晨星 ×200＋星之願 ×3；《女神祕聞錄》×1＋晨星 ×50"], ["檔案獎勵", "好感 20／40／60 各結緣繩 ×3；好感 80 紫櫻慕斯（副武器幻裝）；好感 100 半甜落櫻（主武器・劍幻裝）"], ["專屬被動・請慢用～", "戰鬥開始前，為自身 4 格範圍內所有友方角色施加攻擊加成，持續整場，無法驅散。"], ["技能", "隨職業階級成長（1～9 階各 4 戰技＋4 被動）。1 階戰技：龍捲、水彈、冰錐術、水龍術。"], ["專屬古遺物", "紫櫻花飾（奇蹟，輪盤大獎）"]]},"1475":{"name": "利姆路", "pid": "11015", "attr": "速度% +21%／爆擊率 +2%／傷害加成 +2%", "comm": "紫羅蘭 ×1＋晨星 ×50", "skills": [["戰技", "暴食之王", "對自身 6 格範圍內的 1 個敵方目標造成 1 次暗元素傷害，附加 10% 生命汲取；每次施放攻擊提升 10%，最多 10 層，無法驅散。", 0, "傷害倍率 147%"], ["戰技", "神之怒", "在自身 5 格範圍內選擇 1 個地塊，對其 3 格方形範圍內所有敵方目標造成 10 次水元素傷害，無視 100% 防禦。", 2, "每段倍率 49%"], ["被動", "智慧之王", "每回合開始標記攻擊最高的敵方 2 回合，使其受到傷害增加 30% 且被優先攻擊，無法驅散。", null, ""]]},"1476":{"name": "蜜莉姆", "pid": "11016", "attr": "速度% +21%／爆擊率 +2%／傷害加成 +2%", "comm": "技能碎片兌換券 ×1", "skills": [["戰技", "出拳", "對自身 1 格範圍內的 1 個敵方目標造成 1 次物理傷害，30% 基礎機率附加破甲2，效果持續 2 回合。", 0, "傷害倍率 245%"], ["戰技", "龍星擴散爆", "對身前 5×5 格範圍內所有敵方目標造成 1 次火元素傷害，100% 附加破甲2，效果持續 2 回合。", 2, "傷害倍率 441%"], ["被動", "龍眼", "擁有超高的精準屬性。", null, ""]]},"1477":{"name": "朱菜", "pid": "11017", "attr": "生命% +21%／爆擊抵抗 +1%／治療加成 +1%／傷害抵抗 +2%", "comm": "《坎斯汀大主廚》×1＋星之願 ×3", "skills": [["戰技", "神聖福音", "在自身 6 格範圍內選擇 1 個地塊，對其 1 格範圍內所有敵方目標造成 1 次光元素傷害，隨機驅散 1 個增益效果。初始冷卻完畢。", 1, "傷害倍率 392%"], ["戰技", "巫女的祈禱", "戰鬥開始前施放 1 次：周圍 4 格範圍內選擇 1 個地塊，2 格內友方角色精準提升 25%，持續 3 回合；生命低於 100% 時額外治療。", 2, "治療倍率 18%"], ["被動", "鬼公主", "回合結束時，自身 4 格範圍內友方角色爆擊率提升 30%，持續 1 回合；生命低於 50% 時額外治療。", null, "治療倍率 6%"]]},"1478":{"name": "紅丸", "pid": "11018", "attr": "防禦% +19%／格擋率 +2%／傷害抵抗 +2%", "comm": "女神元素牌 ×10", "skills": [["戰技", "黑炎", "對自身 1 格範圍內的 1 個敵方目標造成 1 次火元素傷害，附加 1 層黑炎（每層格擋率降低 3%，最多 5 層）。", 0, "傷害倍率 122.5%"], ["戰技", "黑炎獄", "在自身 3 格範圍內選擇 1 個地塊，對其 2 格方形範圍內所有敵方目標造成 1 次火元素傷害，附加黑炎。初始冷卻完畢。", 1, "傷害倍率 490%"], ["被動", "大元帥", "存活時，全體友方角色傷害提升 10%。", null, ""]]}};
   var RELICS={
     '61026':{tag:'奇蹟古遺物',rows:[['等級屬性','基礎攻擊百分比'],['升星屬性','光元素抗性'],['最高星階','6 星'],['輪盤取得','每次 ×1，每池最多 4 個']]},
     '61027':{tag:'奇蹟古遺物',rows:[['等級屬性','速度'],['升星屬性','光元素抗性'],['最高星階','6 星'],['輪盤取得','每次 ×1，每池最多 4 個']]},
     '62217':{tag:'史詩古遺物',rows:[['等級屬性','速度'],['升星屬性','風元素親和'],['最高星階','6 星']]},
-    '64217':{tag:'史詩古遺物碎片',rows:[['對應古遺物','風紀委員的袖章'],['等級屬性','速度'],['升星屬性','風元素親和']]}
+    '64217':{tag:'史詩古遺物碎片',rows:[['對應古遺物','風紀委員的袖章'],['等級屬性','速度'],['升星屬性','風元素親和']]},
+    '61419':{tag:'奇蹟古遺物',rows:[['等級屬性','基礎攻擊百分比'],['升星屬性','火元素抗性'],['最高星階','6 星'],['輪盤取得','每次 ×1，最多 4 個'],['專屬夥伴','佩蘿']]},
+    '61120':{tag:'奇蹟古遺物',rows:[['等級屬性','基礎生命百分比'],['升星屬性','暗元素抗性'],['最高星階','6 星'],['輪盤取得','每次 ×1，最多 4 個'],['專屬夥伴','落櫻・花山鈴']]},
+    '61819':{tag:'傳說古遺物',rows:[['等級屬性','攻擊'],['升星屬性','水元素親和'],['最高星階','6 星']]},
+    '61224':{tag:'奇蹟古遺物',rows:[['等級屬性','爆擊抵抗'],['升星屬性','風元素親和'],['最高星階','6 星']]},
+    '62017':{tag:'史詩古遺物',rows:[['等級屬性','基礎生命百分比'],['升星屬性','光元素親和'],['最高星階','6 星']]},
+    '61519':{tag:'傳說古遺物',rows:[['等級屬性','基礎攻擊百分比'],['升星屬性','光元素抗性'],['最高星階','6 星']]}
   };
-  var RANDOM_STICKERS={'3739':[3722,3726,3730,3736],'3738':[3723,3725,3727,3728,3731,3732,3734,3735],'3677':[3660,3664,3668],'3676':[3661,3662,3663,3665,3666,3667,3669,3670,3671]};
+  var PETS={'1622':{name:'繃繃南瓜',kind:'輸出型幻獸・傳說品質',rows:[
+    ['繃帶與南瓜（支援）','角色施放傷害戰技時，對 1 個敵方及其 1 格範圍造成物理傷害並治療角色，每 2 回合最多觸發 2 次。傷害倍率藍 39.2%～彩 82.5%，治療倍率藍 1.6%～彩 3.5%。'],
+    ['實體化-繃繃南瓜（成年）','累積幻獸能量（初始 800／上限 1,000），滿時在角色身前實體化本體加入戰場。'],
+    ['失魂撞擊（成年）','對自身 1 格範圍內的 1 個敵方造成 1 次物理傷害。傷害倍率藍 60%～彩 210%。'],
+    ['哀嚎之聲（成年）','對自身 2 格範圍內所有敵方造成 1 次物理傷害，80% 基礎機率附加血源 1 回合，冷卻 1 回合。傷害倍率藍 66.8%～彩 233.9%。'],
+    ['合成','繃繃南瓜碎片 ×60']]}};
+  var RANDOM_STICKERS={'3739':[3722,3726,3730,3736],'3738':[3723,3725,3727,3728,3731,3732,3734,3735],'3677':[3660,3664,3668],'3676':[3661,3662,3663,3665,3666,3667,3669,3670,3671],'3641':[3624,3627,3630,3633],'3640':[3625,3626,3628,3629,3631,3632,3634,3635]};
   var QNAME={1:'普通',2:'稀有',3:'史詩',4:'傳說',5:'奇蹟'};
-  var FURNITURE_PREVIEW={'4267':'assets/furniture-4267.webp','4257':'assets/furniture-4257.webp','4258':'assets/furniture-4258.webp','4259':'assets/furniture-4259.webp','4260':'assets/furniture-4260.webp','4261':'assets/furniture-4261.webp','4262':'assets/furniture-4262.webp','4263':'assets/furniture-4263.webp','4264':'assets/furniture-4264.webp','4265':'assets/furniture-4265.webp','4266':'assets/furniture-4266.webp','4502':'assets/furniture-4502.webp','4604':'assets/furniture-4604.webp','4705':'assets/furniture-4705.webp','4805':'assets/furniture-4805.webp','4902':'assets/furniture-4902.webp'};
+  var FURNITURE_PREVIEW={'4267':'assets/furniture-4267.webp','4257':'assets/furniture-4257.webp','4258':'assets/furniture-4258.webp','4259':'assets/furniture-4259.webp','4260':'assets/furniture-4260.webp','4261':'assets/furniture-4261.webp','4262':'assets/furniture-4262.webp','4263':'assets/furniture-4263.webp','4264':'assets/furniture-4264.webp','4265':'assets/furniture-4265.webp','4266':'assets/furniture-4266.webp','4502':'assets/furniture-4502.webp','4604':'assets/furniture-4604.webp','4705':'assets/furniture-4705.webp','4805':'assets/furniture-4805.webp','4902':'assets/furniture-4902.webp','4243':'assets/furniture-4243.webp'};
   function renderItem(id){
     var it=ITEMS[id];if(!it)return;
     var q=it[1]||3;
@@ -1548,7 +1858,15 @@ var ITEMS={"67": ["怪奇蠟燭", 2, "", ""],"106": ["結緣之契", 4, "", ""],
     u.textContent=it[3]||'';u.style.display=it[3]?'block':'none';
     var extra=document.getElementById('popExtra');
     var partner=PARTNERS[id];
-    if(partner){
+    if(partner&&partner.text){
+      extra.innerHTML='<div class="et">夥伴「'+partner.name+'」好感度 100 級屬性</div><div class="erow"><span>'+partner.attr+'</span></div>'
+        +partner.text.map(function(r){return '<div class="et">'+r[0]+'</div><div class="erow"><span>'+r[1]+'</span></div>';}).join('');
+      extra.style.display='block';
+    }else if(PETS[id]){
+      var pet=PETS[id];
+      extra.innerHTML='<div class="et">'+pet.kind+'・技能</div>'+pet.rows.map(function(r){return '<div class="erow"><span><b>'+r[0]+'</b><br>'+r[1]+'</span></div>';}).join('');
+      extra.style.display='block';
+    }else if(partner){
       extra.innerHTML='<div class="et">夥伴「'+partner.name+'」好感度 100 級屬性</div><div class="erow"><span>'+partner.attr+'</span></div>'
         +'<div class="et">通訊獎勵</div><div class="erow"><span>通訊對話完成</span><b>'+partner.comm+'</b></div>'
         +'<div class="et">技能</div><div class="skill-row">'
