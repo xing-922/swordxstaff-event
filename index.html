@@ -1435,7 +1435,6 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
     document.querySelectorAll('.view').forEach(function(v){v.classList.remove('active');});
     var t=document.getElementById('view-'+name);
     if(t)t.classList.add('active');
-    if(window.__releaseImgs)document.querySelectorAll('.view:not(.active)').forEach(function(v){window.__releaseImgs(v);});
     window.scrollTo(0,restore?(scrollPos[name]||0):0);
   }
   function histBack(){
@@ -1496,7 +1495,6 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
     }else if(termOpen){
       termOpen=false;curTerm=null;
       document.getElementById('termPop').classList.remove('open');
-      document.getElementById('termDesc').innerHTML='';
     }
   });
   // 重整還原：用 hash 記住目前頁面，停在重整前那頁；沿 PARENT 補齊返回堆疊（主頁→聯動主頁→子頁）
@@ -1644,12 +1642,12 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
     if(termOpen){curTerm=t;histReplace({v:curView,pop:curPopId,skill:curSkill,term:t});}
     else{termOpen=true;curTerm=t;histPush({v:curView,pop:curPopId,skill:curSkill,term:t});}
   }
-  function releasePop(){var i=document.getElementById('popIcon');if(i)i.removeAttribute('src');var x=document.getElementById('popExtra');if(x)x.innerHTML='';}
-  function releaseSkill(){var i=document.getElementById('skillIcon');if(i)i.removeAttribute('src');['skillRows','skillRange','skillDesc'].forEach(function(id){var e=document.getElementById(id);if(e)e.innerHTML='';});}
+  function releasePop(){} /* 關閉保留已載圖片與內容，重開不重載 */
+  function releaseSkill(){} /* 關閉保留已載圖片與內容，重開不重載 */
   function closeTop(){
     if(termOpen||skillOpen||popOpen){
       if(histOK)histBack();
-      else if(termOpen){termOpen=false;curTerm=null;document.getElementById('termPop').classList.remove('open');document.getElementById('termDesc').innerHTML='';}
+      else if(termOpen){termOpen=false;curTerm=null;document.getElementById('termPop').classList.remove('open');}
       else if(skillOpen){skillOpen=false;curSkill=null;skillMask.classList.remove('open');releaseSkill();}
       else{popOpen=false;curPopId=null;mask.classList.remove('open');releasePop();}
       return true;
@@ -1752,7 +1750,7 @@ const FASHION=[{"name":"機械之心","start":"2026-12-07","end":"2026-12-20","i
      loadFanim(f.name,sex).then(data=>{if(token!==fpvAnimToken||curFashion!==f.name)return;
       swap('.fpv-char',data[sex+'-'+prof]||'');
      }).catch(()=>{});
-     if(!f.groups){loadFashionGroups().then(g=>{if(fashionOpen&&curFashion===f.name){f.groups=g[f.name];upd();}else{delete window.__FASHION_GROUPS;fashionGroupsPromise=null;}}).catch(()=>{});}
+     if(!f.groups){loadFashionGroups().then(g=>{f.groups=g[f.name];if(fashionOpen&&curFashion===f.name)upd();}).catch(()=>{});}
      const weapons=(f.groups?f.groups[2][1]:[]).filter(it=>it[1]==='武器');
      const items=FPV_PAIR[fpvProf].map(i=>weapons[i]).filter(Boolean);
      box.querySelector('.fpv-label').textContent='可獲得全職業武器幻裝';
@@ -1761,32 +1759,27 @@ const FASHION=[{"name":"機械之心","start":"2026-12-07","end":"2026-12-20","i
    box.querySelectorAll('[data-prof]').forEach(b=>b.onclick=()=>{fpvProf=b.dataset.prof;upd();});
    box.querySelector('.fpv-back').onclick=()=>closeFashion();
    upd();};
-  const releaseFashion=()=>{const _rf=FASHION.find(x=>x.name===curFashion);if(_rf)delete _rf.groups;delete window.__FASHION_GROUPS;fashionGroupsPromise=null;fpvAnimToken++;const name=curFashion;modal.querySelector('.fashion-box').innerHTML='';if(name){if(window.__FANIM)delete window.__FANIM[name];Object.keys(fpvAnimCache).forEach(k=>{if(k===name||k.indexOf(name+'-')===0)delete fpvAnimCache[k];});}};
+  const releaseFashion=()=>{fpvAnimToken++;}; /* 關閉保留時裝資料、動畫與已渲染圖片，重開不重載 */
   const closeFashion=()=>{if(!fashionOpen)return;if(history.state&&history.state.fashion)history.back();else{fashionOpen=false;modal.classList.remove('open');releaseFashion();curFashion=null;}};
  modal.onclick=e=>{if(e.target===modal)closeFashion()};document.body.appendChild(modal);
  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeFashion()});
- window.addEventListener('popstate',e=>{const name=e.state&&e.state.fashion;if(name){const f=FASHION.find(x=>x.name===name);if(f){if(!fashionOpen||curFashion!==name)renderFashion(f);fashionOpen=true;curFashion=name;modal.classList.add('open');}}else if(fashionOpen){fashionOpen=false;modal.classList.remove('open');releaseFashion();curFashion=null;}});
- window.openFashion=f=>{renderFashion(f);modal.classList.add('open');if(fashionOpen&&curFashion===f.name)return;try{if(fashionOpen)history.replaceState({v:'main',fashion:f.name},'','#main');else history.pushState({v:'main',fashion:f.name},'','#main');}catch(e){}fashionOpen=true;curFashion=f.name;};
+ window.addEventListener('popstate',e=>{const name=e.state&&e.state.fashion;if(name){const f=FASHION.find(x=>x.name===name);if(f){if(lastFashion!==name||!modal.querySelector('.fashion-box').children.length){renderFashion(f);lastFashion=name;}fashionOpen=true;curFashion=name;modal.classList.add('open');}}else if(fashionOpen){fashionOpen=false;modal.classList.remove('open');releaseFashion();curFashion=null;}});
+ let lastFashion=null;
+ window.openFashion=f=>{if(lastFashion!==f.name||!modal.querySelector('.fashion-box').children.length){renderFashion(f);lastFashion=f.name;}modal.classList.add('open');if(fashionOpen&&curFashion===f.name)return;try{if(fashionOpen)history.replaceState({v:'main',fashion:f.name},'','#main');else history.pushState({v:'main',fashion:f.name},'','#main');}catch(e){}fashionOpen=true;curFashion=f.name;};
 })();
 </script>
 
 <script>
-/* 圖片懶載入＋釋放：進畫面附近才給 src 解碼，離遠/切頁/關彈窗就清掉 src 釋放解碼記憶體 */
+/* 圖片懶載入：進畫面附近才給 src 解碼；載好後保留，離開頁面/滑遠/關彈窗都不刪 */
 (function(){
   var near=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)activate(e.target);});},{rootMargin:'300px 0px'});
-  var far=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)deactivate(e.target);});},{rootMargin:'900px 0px'});
   function activate(el){
     if(el.tagName==='IMG'){var cur=el.getAttribute('src');if(el.dataset.lsrc&&(!cur||cur==='data:,'))el.src=el.dataset.lsrc;}
     else if(el.dataset.bg&&!el.style.backgroundImage)el.style.backgroundImage='url("'+el.dataset.bg+'")';
   }
-  function deactivate(el){
-    if(el.closest('.fashion-modal.open,.pop-mask.open'))return;
-    if(el.tagName==='IMG'){if(el.dataset.lsrc&&el.getAttribute('src'))el.removeAttribute('src');}
-    else if(el.dataset.bg&&el.style.backgroundImage)el.style.backgroundImage='';
-  }
-  function register(el){near.observe(el);far.observe(el);}
+  function register(el){near.observe(el);}
   function scan(root){(root.querySelectorAll?root.querySelectorAll('img[data-lsrc],[data-bg]'):[]).forEach(register);}
-  window.__releaseImgs=function(root){if(!root)return;root.querySelectorAll('img[data-lsrc]').forEach(function(i){i.removeAttribute('src');});root.querySelectorAll('[data-bg]').forEach(function(e){e.style.backgroundImage='';});};
+  window.__releaseImgs=function(){}; /* 已載圖片保留快取，不釋放 */
   scan(document);
   new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches&&n.matches('img[data-lsrc],[data-bg]'))register(n);scan(n);});});}).observe(document.body,{childList:true,subtree:true});
 })();
