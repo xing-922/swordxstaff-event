@@ -731,6 +731,9 @@ img{display:block;max-width:100%}
     <div class="panel"><h3>結緣抽（限時幻獸結緣）</h3>
     <p class="lead" style="margin-top:0">消耗<b>結緣之契 ×1</b>抽 1 次，在命運之樹進行限時結緣，隨機獲得限定幻獸與養成材料。保底：每 10 次必出<b>結緣水晶</b>、每 30 次必出<b>史詩或更高品質幻獸</b>、每 80 次必出<b>限定傳說幻獸（繃繃南瓜）</b>，獲得對應品質幻獸後保底次數重置。重複幻獸自動轉碎片（史詩 30 個、傳說 60 個）。</p>
     <div class="rows" id="halloweenBondRows"></div></div>
+    <div class="panel"><h3>結緣之契來源（不花現金 27 個）</h3>
+    <p class="lead" style="margin-top:0">結緣之契<b>不是輪盤獎品</b>，輪盤獎池裡沒有。取得方式如下：</p>
+    <div class="rows" id="halloweenBondSourceRows"></div></div>
     <div class="panel"><h3>輪盤抽獎券來源（不花現金 62 張）</h3><div class="rows" id="halloweenTicketRows"></div></div>
   </div>
 </section>
@@ -1471,6 +1474,12 @@ Object.assign(ITEMS,{"1120":["翡翠幻夢",4,"","用於贈予夥伴的禮物，
     ['隨機史詩材料 ×1','史詩品質幻獸天賦材料',53324,1,'16%'],
     ['結緣水晶 ×1','10 次保底',25,1,'4.2%']
   ])+totalRow('每次消耗','結緣之契 ×1'));
+  setHtml('halloweenBondSourceRows',evRows([
+    ['商店免費領取','0 糖・限 2',106,1,'2 個'],
+    ['搗蛋大作戰（領域首領）','難度 0 給 3 個\n難度 1～7 各給 2 個',106,2,'17 個'],
+    ['商店搗蛋糖果購買','160 糖／個・限 8',106,1,'8 個'],
+    ['結緣禮包（付費・6 檔）','禮包頁有逐檔內容',106,1,'買滿 836 個']
+  ])+totalRow('不花現金合計（免費 19 個）','27 個'));
   setHtml('halloweenTicketRows',evRows([
     ['簽到','第 3、11 天各 5 張',23,5,'10 張'],['商店免費領取','0 糖・限 2',23,1,'2 張'],
     ['糖果消消夜','14 關各 1 張',23,1,'14 張'],['靈幻攝影相簿','12 任務各 1 張',23,1,'12 張'],
