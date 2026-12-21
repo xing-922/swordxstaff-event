@@ -1057,6 +1057,9 @@ var ITEMS={"1": ["羅拉", 1, "坎斯汀世界中流通的金屬貨幣，銘刻�
     }else if(relic){
       extra.innerHTML='<div class="et">古遺物屬性</div>'+relic.rows.map(function(r){return '<div class="erow"><span>'+r[0]+'</span><b>'+r[1]+'</b></div>';}).join('');
       extra.style.display='block';
+    }else if(id==='4267'){
+      extra.innerHTML='<div class="et">家具造型預覽</div><img loading="lazy" decoding="async" data-lsrc="'+ASSETS['assets/furniture-4267.webp']+'" alt="某座公園的自動販賣機預覽" style="width:200px;max-width:80%;margin:6px auto 2px">';
+      extra.style.display='block';
     }else if(RANDOM_STICKERS[id]){
       extra.innerHTML='<div class="et">可獲得的貼圖（每次 ×1，最多 '+RANDOM_STICKERS[id].length+' 張）</div><div class="sticker-grid">'+RANDOM_STICKERS[id].map(function(sid){
         var sit=ITEMS[sid];
