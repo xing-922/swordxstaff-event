@@ -1096,7 +1096,7 @@ window.__loadViewAssets=function(name){
   window.__assetPromises[file]=new Promise(function(resolve,reject){
     /* 只對改過的圖包加版本參數強制更新；其他圖包走快取，
        全部加版本會讓手機網路慢時每頁都重抓大圖包、整頁空白 */
-    var bust=(name==='halloween-wheel'||name==='maid-cafe-wheel')?'?v=202612232010':'';
+    var bust=(name==='a-certain-scientific-railgun'||name==='bocchi-the-rock'||name==='slime'||name==='halloween-wheel'||name==='maid-cafe-wheel')?'?v=202612232040':'';
     var tries=0;
     (function attempt(){
       var sc=document.createElement('script');sc.src=file+bust;
