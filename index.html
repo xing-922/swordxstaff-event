@@ -1094,10 +1094,19 @@ window.__loadViewAssets=function(name){
   var file='assets-view-'+name+'.js';
   if(window.__assetPromises[file])return window.__assetPromises[file];
   window.__assetPromises[file]=new Promise(function(resolve,reject){
-    var sc=document.createElement('script');sc.src=file+'?v=202612232010';
-    sc.onload=function(){resolve();};
-    sc.onerror=function(){delete window.__assetPromises[file];reject(new Error(file+' load failed'));};
-    document.head.appendChild(sc);
+    /* 只對改過的圖包加版本參數強制更新；其他圖包走快取，
+       全部加版本會讓手機網路慢時每頁都重抓大圖包、整頁空白 */
+    var bust=(name==='halloween-wheel'||name==='maid-cafe-wheel')?'?v=202612232010':'';
+    var tries=0;
+    (function attempt(){
+      var sc=document.createElement('script');sc.src=file+bust;
+      sc.onload=function(){resolve();};
+      sc.onerror=function(){
+        if(++tries<2){setTimeout(attempt,800);return;}
+        delete window.__assetPromises[file];reject(new Error(file+' load failed'));
+      };
+      document.head.appendChild(sc);
+    })();
   });
   return window.__assetPromises[file];
 };
