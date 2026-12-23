@@ -170,7 +170,7 @@ img{display:block;max-width:100%}
 .skill-row.cols4 .skill-tile img{width:54px;height:54px}
 .skill-tile{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:10px 4px 8px;color:#f6e8d2;font-size:13px;font-weight:800;line-height:1.35;cursor:pointer}
 .skill-tile img{width:72px;height:72px;max-width:100%;object-fit:contain;display:block;margin:0 auto 6px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(0,0,0,.2)}
-.skill-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.skill-head .et{margin-bottom:8px}.role-head-btn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,184,77,.14);border:1px solid rgba(255,184,77,.6);border-radius:999px;padding:3px 12px 3px 3px;color:#ffd9a8;font-size:12.5px;font-weight:900;cursor:pointer;margin-bottom:8px}.role-head-btn img{width:28px;height:28px;border-radius:50%;object-fit:cover;pointer-events:none}.role-head-btn span{pointer-events:none}
+.skill-head{display:flex;align-items:center;justify-content:space-between;gap:10px}.skill-head .et{margin-bottom:8px}.role-head-btn{display:inline-flex;align-items:center;gap:7px;background:rgba(255,184,77,.14);border:1px solid rgba(255,184,77,.6);border-radius:999px;padding:5px 14px;color:#ffd9a8;font-size:12.5px;font-weight:900;cursor:pointer;margin-bottom:8px}.role-head-btn img{width:28px;height:28px;border-radius:50%;object-fit:cover;pointer-events:none}.role-head-btn span{pointer-events:none}
 .skill-tile.on{border-color:#ffb84d;background:rgba(255,184,77,.15)} .skill-tile img,.skill-tile .skn{pointer-events:none} .role-tile{border-color:rgba(255,184,77,.55)} .role-mask{position:fixed;inset:0;z-index:70;background:rgba(24,14,6,.72);display:none;align-items:center;justify-content:center;padding:20px} .role-mask.open{display:flex} .role-pop{background:linear-gradient(170deg,#3d2d1f,#2b2016);border:2px solid #ffb03a;border-radius:16px;padding:16px;color:#fff;box-shadow:0 18px 44px rgba(0,0,0,.5);animation:popin .16s ease-out;max-height:88dvh;overflow:auto;text-align:center;width:min(340px,100%);box-sizing:border-box} .role-pop{width:min(420px,100%)!important;overflow:hidden!important} #roleZoom{overflow:hidden;touch-action:none;cursor:grab;border-radius:12px} #roleZoom img{transform-origin:center center;will-change:transform;user-select:none;-webkit-user-drag:none} .role-pop img{max-width:100%;max-height:70dvh;object-fit:contain;display:block;margin:0 auto} .role-pop .rname{font-size:18px;font-weight:900;margin-top:10px} .role-pop .hint{margin:8px 0 0;text-align:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.55)}
 .skill-mask{position:fixed;inset:0;z-index:60;background:transparent;display:none;align-items:center;justify-content:center;padding:16px}
 .skill-mask.open{display:flex}
@@ -1072,7 +1072,7 @@ img{display:block;max-width:100%}
 </div>
 <div class="role-mask" id="roleMask" role="dialog" aria-modal="true" aria-labelledby="roleName">
   <div class="role-pop" id="roleCard">
-    <div id="roleZoom"><img loading="lazy" decoding="async" id="roleImg" src="data:," alt=""></div>
+    <div id="roleZoom"><img decoding="async" id="roleImg" src="data:," alt=""></div>
     <div class="rname" id="roleName"></div>
     <p class="hint">捏合／滾輪／雙擊縮放，拖曳移動，點外面或按返回關閉</p>
   </div>
@@ -1094,7 +1094,7 @@ window.__loadViewAssets=function(name){
   var file='assets-view-'+name+'.js';
   if(window.__assetPromises[file])return window.__assetPromises[file];
   window.__assetPromises[file]=new Promise(function(resolve,reject){
-    var sc=document.createElement('script');sc.src=file;
+    var sc=document.createElement('script');sc.src=file+'?v=202612232010';
     sc.onload=function(){resolve();};
     sc.onerror=function(){delete window.__assetPromises[file];reject(new Error(file+' load failed'));};
     document.head.appendChild(sc);
@@ -1914,9 +1914,9 @@ Object.assign(ITEMS,{"1120":["翡翠幻夢",4,"一瓶能夠營造夢幻香味的
       var headRole=role&&src.skills.length>4;
       var total=src.skills.length+(role&&!headRole?1:0);
       return '<div class="skill-head"><div class="et">'+(src.skillLabel||'技能')+'</div>'
-        +(headRole?'<button type="button" class="role-head-btn" data-role="'+id+'" aria-label="看'+src.name+'立繪"><img loading="lazy" decoding="async" data-asset="'+role[0]+'" data-lsrc="data:," alt=""><span>立繪</span></button>':'')
+        +(headRole?'<button type="button" class="role-head-btn" data-role="'+id+'" aria-label="看'+src.name+'立繪"><span>立繪</span></button>':'')
         +'</div><div class="skill-row'+(total>3?' cols4':'')+'">'
-        +(role&&!headRole?'<button type="button" class="skill-tile role-tile" data-role="'+id+'" aria-label="看'+src.name+'立繪"><img loading="lazy" decoding="async" data-asset="'+role[0]+'" data-lsrc="data:," alt=""><span class="skn">立繪</span></button>':'')
+        +(role&&!headRole?'<button type="button" class="skill-tile role-tile" data-role="'+id+'" aria-label="看'+src.name+'立繪"><span class="skn">立繪</span></button>':'')
         +src.skills.map(function(sk,i){return '<button type="button" class="skill-tile" data-skill="'+i+'" data-owner="'+id+'"><img loading="lazy" decoding="async" data-asset="assets/skill-'+src.pid+'-'+i+'.webp" data-lsrc="data:," alt=""><span class="skn">'+sk[1]+'</span></button>';}).join('')
         +'</div>';
     }
