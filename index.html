@@ -387,7 +387,7 @@ img{display:block;max-width:100%}
   <section class="scene">
     <img loading="lazy" decoding="async" class="sil" data-asset="inline/c227543ec764.webp" data-lsrc="data:," alt="">
     <div class="title"><span class="collab" data-state-start="2026-12-23" data-state-end="2027-01-12" data-state-label="聯動">聯動開催中</span><h1>科學超電磁砲<br>× 杖劍傳說</h1><p>學園都市的超能力者們來了</p></div>
-    <img loading="lazy" decoding="async" class="chars" data-dupref="1" src="data:," alt="御坂美琴與食蜂操祈">
+    <img loading="lazy" decoding="async" class="chars" data-asset="assets/railgun-main-npc.webp" data-lsrc="data:," alt="">
     <button class="back" data-go="main" style="position:absolute;left:12px;top:12px;z-index:3">‹ 活動列表</button><span class="time">2026/12/23 08:00 ～ 2027/01/12 23:59</span>
   </section>
   <div class="ticket-bar"><button class="slot q4" data-item="23" aria-label="輪盤抽獎券說明"><img loading="lazy" decoding="async" data-dupimg="3" data-asset="inline/43028ad090d4.webp" data-lsrc="data:," alt=""></button><div><div class="big">輪盤抽獎券 62 張</div></div></div>
@@ -1249,6 +1249,11 @@ Object.assign(ITEMS,{"1120":["翡翠幻夢",4,"一瓶能夠營造夢幻香味的
   var __tk=document.querySelector('img[data-dupimg="3"]');
   if(__tk&&__tk.dataset.lsrc)document.querySelectorAll('.view:not([id^="view-bocchi"]) .slot[data-item="23"] img').forEach(function(i){i.dataset.lsrc=__tk.dataset.lsrc;if(i.getAttribute('src'))i.src=__tk.dataset.lsrc;});
 
+  // 電磁砲夥伴手帳入口
+  var railgunPartnerList=[[1850,11049,'御坂美琴','能力者輪盤大獎'],[1851,11050,'白井黑子','簽到第 7 天'],[1852,11051,'食蜂操祈','能力者輪盤大獎']];
+  document.getElementById('railgunPartners').innerHTML=railgunPartnerList.map(function(p){
+    return '<button class="bp" data-item="'+p[0]+'" aria-label="'+p[2]+'的手帳說明"><img loading="lazy" decoding="async" data-asset="assets/railgun-role-'+p[1]+'.webp" data-lsrc="data:," alt=""><div class="n">'+p[2]+'</div><div class="s">'+p[3]+'</div></button>';
+  }).join('');
   // ---- 孤獨搖滾 ----
   }
   function __renderBocchi(){
@@ -1257,11 +1262,6 @@ Object.assign(ITEMS,{"1120":["翡翠幻夢",4,"一瓶能夠營造夢幻香味的
       return '<div class="row"><div class="grow"><div class="t">'+r[0]+'</div>'+(r[1]?'<div class="s">'+r[1]+'</div>':'')+'</div>'+(r[2]?'<div class="rewards">'+slots(r[2],true)+'</div>':'')+(r[3]?'<span class="v">'+r[3]+'</span>':'')+'</div>';
     }).join('');
   }
-  // 電磁砲夥伴手帳入口
-  var railgunPartnerList=[[1850,11049,'御坂美琴','能力者輪盤大獎'],[1851,11050,'白井黑子','簽到第 7 天'],[1852,11051,'食蜂操祈','能力者輪盤大獎']];
-  document.getElementById('railgunPartners').innerHTML=railgunPartnerList.map(function(p){
-    return '<button class="bp" data-item="'+p[0]+'" aria-label="'+p[2]+'的手帳說明"><img loading="lazy" decoding="async" data-asset="assets/railgun-role-'+p[1]+'.webp" data-lsrc="data:," alt=""><div class="n">'+p[2]+'</div><div class="s">'+p[3]+'</div></button>';
-  }).join('');
   // 夥伴手帳入口
   var bocchiPartnerList=[[1484,11019,'後藤一里','紐帶輪盤大獎'],[1485,11020,'伊地知虹夏','紐帶輪盤大獎'],[1486,11021,'山田涼','紐帶輪盤大獎'],[1487,11022,'喜多郁代','簽到第 14 天']];
   document.getElementById('bocchiPartners').innerHTML=bocchiPartnerList.map(function(p){
