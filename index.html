@@ -2318,7 +2318,7 @@ const FASHION=[{"name":"機械之心","start":"2026-12-07","end":"2026-12-20","i
   function scan(root){(root.querySelectorAll?root.querySelectorAll('img[data-lsrc],[data-bg]'):[]).forEach(register);}
   window.__releaseImgs=function(){}; /* 已載圖片保留快取，不釋放 */
   scan(document);
-  new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches&&n.matches('img[data-lsrc],[data-bg]'))register(n);scan(n);});});}).observe(document.body,{childList:true,subtree:true});
+  new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='attributes'){near.unobserve(m.target);register(m.target);return;}m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.matches&&n.matches('img[data-lsrc],[data-bg]'))register(n);scan(n);});});}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['data-bg','data-lsrc']});
 })();
 </script>
 <script>
