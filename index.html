@@ -1368,6 +1368,7 @@ Object.assign(ITEMS,{"1120":["翡翠幻夢",4,"一瓶能夠營造夢幻香味的
   // ---- 孤獨搖滾 ----
   }
   function __renderBocchi(){
+  document.querySelectorAll('[data-items]').forEach(function(el){if(!el.innerHTML)el.innerHTML=el.getAttribute('data-items').split(',').map(function(id){var it=ITEMS[id];return slot([+id,it?it[0]:'',1,it?it[1]:4]);}).join('');});
   function bocchiRows(list){
     return list.map(function(r){
       return '<div class="row"><div class="grow"><div class="t">'+r[0]+'</div>'+(r[1]?'<div class="s">'+r[1]+'</div>':'')+'</div>'+(r[2]?'<div class="rewards">'+slots(r[2],true)+'</div>':'')+(r[3]?'<span class="v">'+r[3]+'</span>':'')+'</div>';
